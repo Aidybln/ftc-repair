@@ -1,0 +1,70 @@
+import exam from './ai-exam.json'
+import { PROBLEMS, proof } from './problems.ts'
+import { Robot } from './Robot.tsx'
+import { t } from './t.ts'
+import trained from './trained.json'
+import { STAGE } from './ui.tsx'
+
+// Some checks stand in several problems. Here each counts once.
+const checks = [...new Map(PROBLEMS.flatMap((p) => p.checks).map((c) => [c.do, c])).values()]
+const percent = (part: number, all: number) => Math.round((100 * part) / all)
+const kind = (sure: ReturnType<typeof proof>) => checks.filter((c) => proof(c) === sure).length
+
+export function About() {
+  return (
+    <div className="flex flex-col lg:block">
+      <div className="space-y-11 px-4.5 pb-16 lg:relative lg:z-10 lg:ml-10 lg:w-[42rem] lg:px-0 lg:pt-6 [&_h2]:text-2xl [&_p]:mt-3">
+        <title>{`${t('About')} - Solid Green`}</title>
+        <section>
+          <h1 tabIndex={-1} data-focus className="text-[2.5rem] leading-none tracking-tight outline-none lg:text-6xl">
+            Solid Green
+          </h1>
+          <p className="!mt-6 text-xl">{t('A healthy Control Hub shows a solid green light. This site helps an FTC team to get back to it.')}</p>
+        </section>
+        <section>
+          <h2>{t('Where the checks come from')}</h2>
+          <p>
+            {t(
+              'There are {all} different checks. {official} come straight from the documentation of FIRST and REV Robotics, {based} are our conclusions from these pages, {forum} are tips from the FTC forum and {own} are our own advice. Every check says which kind it is. Only the first kind is verified.',
+              { all: checks.length, official: kind('official'), based: kind('based'), forum: kind('forum'), own: kind('own') },
+            )}
+          </p>
+          <p>{t('A script opens every page and looks for every quote on it. A few quotes stand in pictures and PDF files, so we compared them by eye.')}</p>
+        </section>
+        <section>
+          <h2>{t('Cone 160K, our AI')}</h2>
+          <p>{t('It reads your words and chooses up to three problems from our list. It never writes advice, so it cannot invent any. It can still choose the wrong problem, so the last word is yours.')}</p>
+          <p>{t('Cone 160K is not a chatbot but a small model of our own, trained from zero. It has 160 thousand numbers inside and has learned from {n} sentences in three languages. It works in your browser, also without internet, and your words are not sent anywhere.', { n: trained.sentences })}</p>
+          <p>
+            {t(
+              'It passed a sealed exam of {of} questions that nobody who taught it has read: {real} are from the FTC forum and GitHub, the others were written by an AI examiner. The right problem came first in {first} percent and was among the three in {three} percent. In Kazakh it is weaker: first in {kk} percent.',
+              { of: exam.all.of, real: exam.real.of, first: percent(exam.all.first, exam.all.of), three: percent(exam.all.three, exam.all.of), kk: percent(exam.kk.first, exam.kk.of) },
+            )}
+          </p>
+          <p>
+            {t(
+              'When it says that it is not sure, believe it. When it was sure, it was right in {right} of {sure} questions. With the questions that people had asked on the forum and on GitHub it is weaker: first in {first} percent, and right in {forumRight} of {forumSure} when it was sure. If your fault is not in our list, it can still name a wrong one: it was sure in {wrong} of {others} such questions.',
+              { right: exam.all.sureRight, sure: exam.all.sure, first: percent(exam.real.first, exam.real.of), forumRight: exam.real.sureRight, forumSure: exam.real.sure, wrong: exam.others.sure, others: exam.others.of },
+            )}
+          </p>
+          <p>{t('A plain list of words looks for smoke, fire and injuries before the AI does, and opens a page with the first steps. It does not know every word, so the red link on the first page opens it too.')}</p>
+        </section>
+        <section>
+          <h2>{t('What the site cannot do')}</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-6">
+            <li>{t('It does not see your robot. It cannot confirm a cause, only help you to look for it.')}</li>
+            <li>{t('No FTC mentor has checked its advice yet.')}</li>
+            <li>{t('The robot on the screen is a typical one. Your parts stand in other places.')}</li>
+            <li>{t('The checks are for the REV Control Hub, Expansion Hub and Driver Hub.')}</li>
+            <li>{t('The history stays on one device until you save it to a file. Safari can delete it when nobody opens the site for a week.')}</li>
+            <li>{t('The rules change every season. The Competition Manual always comes first.')}</li>
+          </ul>
+        </section>
+        <p className="text-base text-soft">{t('This is a student project for the 4TUNA Hackathon, made together with the AI assistant Claude. FIRST and REV Robotics did not make or approve it. It uses React and the font Commissioner, both free and open.')}</p>
+      </div>
+      <div className={`max-lg:-order-1 ${STAGE}`}>
+        <Robot beside={46} className="relative h-64 lg:h-full" />
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Commissioner';
+  src: url('./fonts/Commissioner.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  /* The letters of Commissioner sit low in their line, which shows in buttons. */
+  ascent-override: 93%;
+  descent-override: 29%;
+}
+
+/* Dark while the robot is broken. Green is the light of a healthy hub: it marks the next step, and fills the whole screen when the robot is fixed. */
+/* On a phone the answers stand at the bottom of the screen, unless the reader uses such large letters that they would hide the text. */
+@custom-variant docked (@media (width < 40rem) and (height >= 34rem));
+
+@theme static {
+  --font-sans: 'Commissioner', system-ui, sans-serif;
+  --color-*: initial;
+  --color-ground: #0f1113;
+  --color-floor: #24282e;
+  --color-sheet: #1b1e22;
+  --color-raise: #2a2e34;
+  --color-line: #3a3f46;
+  --color-edge: #7a818b;
+  --color-soft: #c3c8cf;
+  --color-ink: #f6f7f8;
+  --color-go: #22c96b;
+  --color-on-go: #06140b;
+  --color-bad: #ff8b7e;
+  --color-warn: #ffc83d;
+  --color-on-warn: #17130a;
+  --radius-*: initial;
+  --radius: 6px;
+}
+:root {
+  --top: 5.5rem; /* the height of the header on a wide screen */
+}
+.news {
+  --top: 8.25rem; /* with the line about a new version above it */
+}
+.solid-green {
+  --color-ground: #1dbb63;
+  --color-floor: #17a857;
+  --color-sheet: #ffffff;
+  --color-raise: #ffffff;
+  --color-line: #0b5e31;
+  --color-edge: #0d0f10;
+  --color-soft: #0d0f10;
+  --color-ink: #0d0f10;
+  --color-go: #0d0f10;
+  --color-on-go: #ffffff;
+  --color-bad: #7a0c04;
+  --color-warn: #0d0f10;
+}
+/* Smoke, fire or a hurt person: nothing else matters now. */
+.danger {
+  --color-bad: #ffffff;
+  --color-ground: #a8170d;
+  --color-raise: #7e0f07;
+  --color-line: #e2685f;
+  --color-edge: #ffffff;
+  --color-soft: #ffffff;
+  --color-ink: #ffffff;
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color-scheme: dark;
+  }
+  html.solid-green {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-ground font-sans text-lg leading-normal text-ink antialiased;
+    word-spacing: 0.05em; /* The space of Commissioner is narrow: "1 of" read as "1of". */
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold text-balance;
+    overflow-wrap: anywhere;
+  }
+  a,
+  button,
+  label,
+  canvas {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Names on the robot. On a small picture only the chosen part keeps its name, the others are dots. */
+  .tag {
+    @apply absolute top-0 left-0 rounded bg-raise px-2.5 py-2 text-base leading-none font-semibold whitespace-nowrap;
+  }
+  a.tag:hover:not([data-on]) {
+    @apply bg-line;
+  }
+  .tag[data-on] {
+    @apply z-1 bg-go text-on-go;
+  }
+  .tag[data-under]:not([data-on]) {
+    @apply bg-ink text-ground;
+  }
+  /* The names come when the light from the hub reaches them. */
+  [data-wakes] .tag {
+    animation: tag 0.3s calc(1.75s + var(--i) * 45ms) both;
+  }
+  [data-wakes] .lines {
+    animation: tag 0.3s 2.3s both;
+  }
+  [data-small] .tag:not([data-on]) {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 3px solid var(--color-ground);
+    background: var(--color-ink);
+    color: transparent;
+  }
+  /* Until the robot is there, its names stand in a list. It shows only when the robot takes longer than a moment. */
+  .late {
+    animation: late 0.8s steps(1);
+  }
+}
+@keyframes tag {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes late {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A panel comes from the side where it stands. */
+.sheet {
+  animation: sheet 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+/* The new page grows out of the status light. */
+.flood::view-transition-old(root) {
+  animation: none;
+}
+.flood::view-transition-new(root) {
+  animation: flood 0.75s cubic-bezier(0.3, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+@keyframes flood {
+  from {
+    clip-path: circle(0 at var(--lamp));
+  }
+  to {
+    clip-path: circle(150vmax at var(--lamp));
+  }
+}
+
+/* The light on the hub blinks, so the lamp on the screen does too: once a second, and without end, because its rhythm is what the reader compares. */
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  [data-wakes] .tag,
+  [data-wakes] .lines {
+    animation: none;
+  }
+  .blink {
+    animation: none;
+    clip-path: inset(0 50% 0 0);
+  }
+}

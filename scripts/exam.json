@@ -1,0 +1,2941 @@
+[
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "екі адам итеріп тұрғандай, жүк алса болды робот мыж-мыж болып қалады, бос жүргенде жақсы",
+  "right": [
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "кішкентай інім роботтың дөңгелегін шешіп алып ойнап жүр, қайтіп орнына саламыз",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "3д принтерде баспадан шыккан деталь сынып калды, пластик кандай алган дурыс",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Getting Error: BUSY on pair",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "рычаг өте қатты жүреді, қолмен әзер бұраймыз",
+  "right": [
+   "stuck"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "жму вперед, а он думает секунду и потом едет",
+  "right": [
+   "late"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "My teams robot is having extreme static electricity problems, which our state FTA has seen many times, and doesn’t know what to do to fix it.",
+  "right": [
+   "static"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "our robot died in the middle of the match thank goodness we had enough points.",
+  "right": [
+   "no-power",
+   "drops-out",
+   "power-cut",
+   "static",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "при запуске вылетает NullPointerException строка 47",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "лифт жоғарыда қысылып қалды, екі бала тартып түсіре алмадық",
+  "right": [
+   "stuck"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "логитек перестал определяться планшетом",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Pre Colored Drone Paper",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "ойынның екінші минутында байланыс 10 секундқа жоғалып, өзі қайтып келді",
+  "right": [
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "\"Webcam 1\" gives an error and there is no stream preview",
+  "right": [
+   "camera",
+   "device-name"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "отпускаю все кнопки, робот все равно чуть чуть едет вбок",
+  "right": [
+   "drives-alone",
+   "late"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "посреди матча отвалилась вся верхняя часть, рука и лифт. ездить ездит. оказалось все это сидит на втором хабе. кабель между ними шевелили",
+  "right": [
+   "expansion-hub",
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "the REV tablet dies after 20 minutes even tho it was on the charger all night",
+  "right": [
+   "driver-hub"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Battery Charger help!",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "пишет что не может найти мотор \"leftBack\" хотя он точно подключен",
+  "right": [
+   "device-name",
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "дайындық батырмасын басқанда-ақ қолы төменге сарт етіп түседі, әлі старт берілген жоқ",
+  "right": [
+   "moves-on-init"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "выключательді бассақ та ештеңе болмайды, тып-тыныш",
+  "right": [
+   "no-power"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "поменяли аккумулятор и теперь вообще тишина, хаб темный",
+  "right": [
+   "no-power",
+   "power-cut"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "планшет роботпен бес минут сөйлеседі де ұмытып кетеді, қайта қосуға тура келеді",
+  "right": [
+   "drops-out",
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Sdk not working (Grade Error)",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "драйвер хаб потух и не врубается. держали кнопку 30 сек",
+  "right": [
+   "driver-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "жартылай финалда байланыс үш рет үзілді, үйде жаттыққанда бірде-бір рет болмаған. залда адам көп еді",
+  "right": [
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "nobody is touching the controller and it slowly creeps to the left",
+  "right": [
+   "drives-alone"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "интейкке екі доп бірден кіріп тығылып қалды",
+  "right": [
+   "stuck"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Crash with TensorFlow",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "кисть у робота дрожит мелко мелко и пищит как комар",
+  "right": [
+   "servo"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Camera Stream option not available on Driver Station menu",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "сол мен оң шатасып кеткен, солға десем оңға бұрылады",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "claw servo jumps the moment the init button is pressed and we go over 18 inches because of it",
+  "right": [
+   "moves-on-init",
+   "servo"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "ftc drive train",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "New Variables Declared Locally to Functions",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "Сәлеметсіз бе, біздің команданың роботы бүгін таңертең мүлдем оянбай қойды. Аккумуляторы толық, вольтметр 13 көрсетеді. Неден бастап тексерген дұрыс?",
+  "right": [
+   "no-power"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "бир мотор кызып кетти сосын айналмай койды, баскалары норм",
+  "right": [
+   "one-motor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "лаг өте көп, басқару кешеуілдеп келеді, әсіресе жарыста",
+  "right": [
+   "late",
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "меканум донгалак кайдан сатып алуга болады, жеткизу канша кун",
+  "right": []
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Paper drone material for 2023",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "30 секунд автономки кончились, а он продолжает собирать шары, хотя на планшете уже нажали остановку",
+  "right": [
+   "wont-stop"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "jdkdkdkdeejeehhghehejejjeeeneene",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "ps4 controller isnt getting picked up",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "рев планшетинин экраны капкара, кеше зарядкага койганбыз, ойнаганда керек еди",
+  "right": [
+   "driver-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "перепутались стороны: левые колеса едут когда должны правые",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "после обновления прошивки горит голубым не мигая и дальше не грузится",
+  "right": [
+   "solid-blue"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "рычаг ходит очень туго, рукой еле провернешь",
+  "right": [
+   "stuck"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "захват тұратын акрил сынып қалды",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "какие моторы взять 312 или 435 об мин",
+  "right": []
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "I’ve noticed that the maximum speed it reaches is quite low, even after increasing the Drive_Speed value.",
+  "right": [
+   "position",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "коннект отваливается пару раз за игру, без ударов, просто так",
+  "right": [
+   "drops-out",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "led just sits there blue not blinking n the driver hub cant see any network from it",
+  "right": [
+   "solid-blue",
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "сильные лаги в управлении на соревах, дома всё чётко",
+  "right": [
+   "late",
+   "drops-out"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "No program is running",
+  "right": [
+   "red-error",
+   "not-in-list"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "How to code mecanum wheels?",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "На второй минуте управляемого периода пропала связь секунд на 15, потом сама вернулась. В мастерской такого ни разу не было",
+  "right": [
+   "drops-out"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Blocks Program Randomly Dissapear",
+  "right": [
+   "not-in-list"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "encoder readout stays at 0 even when i turn the wheel by hand",
+  "right": [
+   "position",
+   "sensor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "у нас треснула пластина из акрила на которой держится захват",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Unexpected exception thrown during lynx communication",
+  "right": [
+   "red-error",
+   "expansion-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "ileri bassam artka ketedi, artka bassam ileri",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "шынжыр тістен шығып кете береді",
+  "right": []
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Driver Hub is reporting \"The Driver Station app is obsolete\" with 10.1",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "всё что подключено к доп хабу периодически отрубается, а на главном работает",
+  "right": [
+   "expansion-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "жогаргы бөлиги тугел ошип калды, бәри екинши хабта отыр екен, оны робот коре алмай жатыр",
+  "right": [
+   "expansion-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "стоял себе стоял и вдруг начал крутиться, джойстики на столе лежат!!",
+  "right": [
+   "drives-alone"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "бағытын жоғалтады: айналып келген соң джойстикпен алға десем оңға кетеді, опмодты қайта қоссам түзеледі",
+  "right": [
+   "imu"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "Halfway through teleop in Q14 and again in Q22 our driver station lost the bot for about ten seconds. The FTA told us it's on our side. We have no idea what to check before next weekend.",
+  "right": [
+   "drops-out",
+   "static"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "TensorFlow Crash on VuforiaFrameGenerator.run",
+  "right": [
+   "red-error",
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "my auto disappeared from the drop down after i renamed the class",
+  "right": [
+   "not-in-list"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "экспеншн не определяется, желтый проводок между хабами переткнули, толку нет",
+  "right": [
+   "expansion-hub",
+   "device-name"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "концевик не срабатывает, на экране все время false",
+  "right": [
+   "sensor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "қашықтық өлшегіш бәріне бірдей сан береді, қолымды жақындатсам да өзгермейді",
+  "right": [
+   "sensor"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "IMU (BNO055) doesn't return valid data immediately after initialization.",
+  "right": [
+   "imu"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "привет ты бот?",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Inner classes cannot be ran as OpModes",
+  "right": [
+   "not-in-list",
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "жмем инит и рука сразу дергается вверх, судья ругается",
+  "right": [
+   "moves-on-init"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "робот озинен ози айналып кетти, джойстик столда жатыр еди",
+  "right": [
+   "drives-alone"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "батареяны ауыстырдық содан кейін хаб қап-қараңғы, ештене жоқ",
+  "right": [
+   "no-power",
+   "power-cut"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Unable to use USB Webcam with Control Hub",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "залил код, билд успешный, а на планшете только старые опмоды",
+  "right": [
+   "not-in-list"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "robot olip kaldi, birde bir lampochka janbaidi",
+  "right": [
+   "no-power"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "ds says connected, telemetry updates, but the drivetrain wont budge at all. all four.",
+  "right": [
+   "no-motors"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "мама сказала спросить у вас во сколько начинаются соревнования",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "the c270 shows up on my laptop but the robot acts like its not even plugged in",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "серво на кисти не реагирует на кнопку, порт вроде тот",
+  "right": [
+   "servo",
+   "device-name"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Driver Station radio loss while TeleOp is still running (last stick command kept driving the robot until the official ~2 s disconnect stopped the OpMode)",
+  "right": [
+   "drops-out",
+   "late"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "захват текшені ұстай алмай, өзі ашылып кетеді",
+  "right": [
+   "servo"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "blue flash... pause... blue flash... forever. we even let it sit thru lunch",
+  "right": [
+   "blinking-blue"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Can't Use Gradlew on Linux",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "меня бьет током от робота когда он покатается по матам, это норм?",
+  "right": [
+   "static"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "қызғылт шам жыпылдайды, көк те емес қызыл да емес, розовый",
+  "right": [
+   "light/blink-magenta"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "жму вперед а он вертится на месте как юла",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "сол жақтағы грибок өлі, оңы тірі",
+  "right": [
+   "left-stick",
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Захват не держит кубик, разжимается сам через пару секунд",
+  "right": [
+   "servo"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "слайдтын моторы тык тык етеди бирак тартпайды",
+  "right": [
+   "one-motor",
+   "stuck"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Robot Controller crashes when attempting to use Everyday Object TensorFlow model",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "хабтын шамы лимон туси сиякты сап сары, жанып ошеди",
+  "right": [
+   "light/blink-yellow"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "the arm slams down as soon as we init, ref already warned us",
+  "right": [
+   "moves-on-init"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Expansion Hub Disconnecting/Becoming Unresponsive",
+  "right": [
+   "expansion-hub",
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "рахмет бәрі істеп кетті",
+  "right": []
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Cable Management for Viper Slider",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Driver Station displays wrong WiFi-Direct channel number",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "соңында арқанға тартылғанда экран сөніп робот қайта іске қосылды, финалда ұпай жоғалттық, қатты ренжідік",
+  "right": [
+   "brown-out",
+   "drops-out"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Can't push code on MacBook",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "қол 90 градусқа көтерілуі керек, 60-қа жетеді де тұрып алады",
+  "right": [
+   "position",
+   "stuck"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "OnBotJava font size setting seems to have no effect",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "if i wiggle the xt30 the whole bot goes off and comes back",
+  "right": [
+   "power-cut"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "агай робот шұңқырдан өтсе болды сөнеді, аккумулятордың ашасы бос тұр ма деп ойлаймын",
+  "right": [
+   "power-cut"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Get gain control returns a null pointer for a switchable camera",
+  "right": [
+   "camera",
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "робот 18 дюймге сыймай тұр",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "control hub kok bolip turip aldi, wifi shykpaidi",
+  "right": [
+   "solid-blue",
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "everything plugged in the second hub vanished from the config this morning",
+  "right": [
+   "expansion-hub",
+   "device-name"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Problem with \"create variable\" in blocks (rev 6.0)",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "в интейк засосало два мяча сразу и он встал",
+  "right": [
+   "stuck"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "robot wifiyn izdesem telefonda mulde shykpaidy, korshi komandanyki shygady",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "сын сломал пластиковую шестерню когда ронял робота, можно ли её напечатать на 3д принтере и из чего",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "dpad drives the robot and the left thumbstick doesnt do squat, right is ok. is it a mode thing",
+  "right": [
+   "left-stick",
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "после пары поворотов вперед становится вбок, хотя филд центрик включен",
+  "right": [
+   "imu"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Init errors if we don't run a Blocks OpMode before a OBJ OpMode",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "(SOLVED) MJPEG mode cameras won't call processFrame() sometimes",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "акб хватает буквально на один матч потом скорость падает в два раза",
+  "right": [
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "15 минуттан бері күтіп отырмыз хаб бір түсте қатып қалған, көгілдір, жасылға ауыспайды",
+  "right": [
+   "solid-blue"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Returning null in a function provided to telemetry.addData causes NPE",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "серво ызылдайды, жылып кеткен, бұрышы өзгермейді",
+  "right": [
+   "servo"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "hey",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "металл қоршауға тиіп кеткеннен кейін мінезі өзгеріп, өз бетінше дірілдеп тұрып алды",
+  "right": [
+   "static"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "can someone explain how to write a PID loop",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "expansion ды робот танымайды, екі хаб арасындағы сымды ауыстырып көрдік",
+  "right": [
+   "expansion-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "its broken pls fix",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "auto is supposed to turn 90 but ends up somewhere like 70 and then misses everything",
+  "right": [
+   "imu",
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "включили, ждем уже минуты три, лампа синяя и все, зеленой так и нет",
+  "right": [
+   "solid-blue"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "results were very bad. For 50 mm distance, reading from distance sensor varied from 31mm to 47mm.",
+  "right": [
+   "sensor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "after 1 min of driving field centric \"forward\" isnt forward any more",
+  "right": [
+   "imu"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "ойын ортасында қызыл жазу шықты да бәрі тоқтады",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "New IMU API angular velocity wraps around",
+  "right": [
+   "imu"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "How to stop servos",
+  "right": [
+   "servo",
+   "wont-stop"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "тоқта деп стикті ортаға қойдым, ал ол мұзда сырғанағандай кете береді",
+  "right": [
+   "late"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Один из двигателей горячий как утюг и не вращается, местами с соседом поменяли — та же история.",
+  "right": [
+   "one-motor"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Android Studio problem after project built (not on robot Wi-Fi)",
+  "right": []
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Need Recommendation for Linear Slide",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Driver Station Crashes with v1 PS4 Controller",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "связь кетип калады матч ортасында, себебин таппай журмиз агай да билмейди",
+  "right": [
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "new driver hub out of the box, how come our robots network doesnt show up when i scan",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "asdkjh",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "mecanum bot strafes diagonal instead of sideways",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "көмектесіңізші",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "логитек пультинде сол стиктин орнына крестовина айдайды",
+  "right": [
+   "left-stick",
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "One of our omni wheel rollers popped off and we can't find the little pin anywhere. Is there a spare part number?",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "bot was fine, then we carried it to the field and now its completely dead, no lights anywhere",
+  "right": [
+   "no-power",
+   "power-cut"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "When we try to test it we get an error message that it is not detected and to check wiring or configuration.",
+  "right": [
+   "sensor",
+   "device-name"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "сағат екіден бері отырмыз, планшет роботты көреді, опмод жүріп тұр, бірақ бір дөңгелек те қыбыр етпейді",
+  "right": [
+   "no-motors"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "қорапшаның көзі көк боп қысып тұр, қосқаннан бері солай, тоқтар емес",
+  "right": [
+   "blinking-blue"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "8.1.1 showing wrong battery voltage, huge delay from controllers",
+  "right": [
+   "late",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "How to create function using block programming with Parameters",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "джойстик сымын екі рет ауыстырдық, планшеттің бұрышындағы белгісі бәрібір сұр",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "version mismatch: Version 6.1 FtcRobotController vs Version 6.0 FtcDriverStation",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "мотор слайдов щелкает и не тянет",
+  "right": [
+   "one-motor",
+   "stuck"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "рев планшетіне зарядка қосамыз, пайызы өспейді",
+  "right": [
+   "driver-hub"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Using EasyOpenCV and AprilTags in autonomous frequently (25% of the time) causes the WebCam to disappear until a physical power cycle of the robot",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "VisionPortal OpenCV pipeline requires robot power cycle to function after running once",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "No 5ghz available for direct wifi pairing",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "UVC Webcam functional on Control Hub USB 2.0 port but fails to initialize on 3.0 port",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "our wrist wont hold the sample up, it droops and makes a humming noise",
+  "right": [
+   "servo",
+   "stuck"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "How to use PIDF",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "уақыт бітті, тоқтату батырмасын бастым, ал жинағыш айналып тұр, төреші қарап тұр ұят болды",
+  "right": [
+   "wont-stop"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Добрый день. Я тренер школьной команды, в пятницу робот был исправен, сегодня пришли — не подаёт никаких признаков жизни, ни одной лампочки. Аккум показывает 12.9. С чего начать проверку?",
+  "right": [
+   "no-power"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "старттан бурын init кезинде робот 10 см жылжып кетеди",
+  "right": [
+   "moves-on-init"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "датчик цвета путает красный и синий",
+  "right": [
+   "sensor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "как написать автономку чтоб ехал по линии",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "болтики все время раскручиваются от вибрации",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "планшет водителей за час садится в ноль, хотя стоял на зарядке",
+  "right": [
+   "driver-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "торт донгалактын биреуи жумыс истемейди, сымын баска портка салсак та солай",
+  "right": [
+   "one-motor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "kamera kosyp edik, suret shykpaidy, robot kamera jok deidi",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Keep Robot in the pit at Multi-Day Events",
+  "right": []
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Wirelessly Uploading Code From Android Studio?",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "рука должна подниматься на 90 градусов а поднимается на 60 и стоит",
+  "right": [
+   "position",
+   "stuck"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "robot is 18.5 inches wide and inspection is tomorrow",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "забыли пароль от вайфая робота а старшие уже выпустились",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "cant find device imu деп шыгады бул не",
+  "right": [
+   "device-name",
+   "red-error",
+   "imu"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Kotlin support?",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "NullPointerException about 3 sec after pressing play every time",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "pressed the square button and the intake was still spinning, had to kill the power",
+  "right": [
+   "wont-stop"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "хабта сарғыш-қызыл шам жанып өшіп тұр, апельсин түстес",
+  "right": [
+   "blinking-orange"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "do you guys know when kazakhstan qualifiers are",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "косымша хабтагы нарселер анда санда ошип калады, негизгиси дурыс",
+  "right": [
+   "expansion-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "какой язык лучше для новичка блоки или джава",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "планшет роботка косылмай жатыр, wifi тизиминде жок",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Fatal Exceptions During RC Startup. Is this normal?",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Error getting native address from native library: task_vision_jnl",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "щелкаю тумблером туда сюда и ноль реакции",
+  "right": [
+   "no-power"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "\"leftBack\" моторын таба алмадым деп жазады, ол қосулы ғой",
+  "right": [
+   "device-name",
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "нужна помощь",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "открутилось колесо и укатилось под трибуны хахаха",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "the hub is blinking pink?? kinda pretty but should i worry",
+  "right": [
+   "light/blink-magenta"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Using a Voltage Sensor",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "как только поднимаем слайды и одновременно едем, робот тупит и еле ползет",
+  "right": [
+   "brown-out"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Support of XSS/XSX gamepad controllers",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "best way to do an engineering portfolio?",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Null error with generic usb webcam",
+  "right": [
+   "camera",
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "лифт заклинило наверху, вниз не идет даже руками",
+  "right": [
+   "stuck"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "бірнеше рет бұрылғаннан кейін \"алға\" деген бүйірге айналып кетеді, field centric қосулы",
+  "right": [
+   "imu"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "flipped the main switch 5 times. nada. not even an LED",
+  "right": [
+   "no-power"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "автономкам кайда кетти?? менюде жок",
+  "right": [
+   "not-in-list"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "в зале где 30 команд пинг скачет до 500 и нас выкидывает",
+  "right": [
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "меканум вбок едет по диагонали почему то",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Power Distribution Blocks",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "қарсылас келіп соғып еді біздікі бірден сөніп қалды",
+  "right": [
+   "power-cut",
+   "static"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "cant drive forward because the left joystick is ignored but i can still turn with the right one",
+  "right": [
+   "left-stick",
+   "gamepad"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "the joystick controller didnt work at all and instead the Dpad worked to control the robot.",
+  "right": [
+   "gamepad",
+   "left-stick"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "сколько человек может быть в команде",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "винттер бурала бермейди, ключ сырғып кетеди, қандай клей жагамыз",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "бузылып калды не истейм",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "когда уже выложат видео с прошлых соревнований",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "потерлись о бортик поля и робот замер как вкопанный",
+  "right": [
+   "static"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "2nd hub cuts out randomly, the little rs485 wire looks fine??",
+  "right": [
+   "expansion-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "айдап жүрген жерде планшетке ұзын қызыл мәтін шықты, ағылшынша, null деген сөз бар, робот тұрып қалды",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "көк шам жыпық-жыпық етеді де тоқтамайды, жарты сағат болды",
+  "right": [
+   "blinking-blue"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "However, our strafing is not working.",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "312 мен 435 айналымдық мотордың қайсысы дұрыс",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "эйприл тегтерди танымайды, экранда кара квадрат",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Gradle project sync fails in Android Studio",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "баска роботпен жанасып калсак биздики жынданып кетеди, сосын отпей калады",
+  "right": [
+   "static",
+   "power-cut"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "командада неше адам бола алады",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "An exception in a VisionProcessor's onDrawFrame(...) method causes unstable robot behavior",
+  "right": [
+   "red-error",
+   "camera",
+   "wont-stop"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "uploaded the new teleop from android studio, it built with no errors, but theres nothing new to pick on the driver hub",
+  "right": [
+   "not-in-list"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "сызыкпен журетин автономды калай жазамыз",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "жүкті көтергенде робот артқа аударылып қалады, ауырлық центрін қалай түсіреміз",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Teleop Crashes Randomly",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Legal for dark mode in competitions?",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Download Offline Blocks Editor and Download All OpModes return \"Internal Error\"",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "we go to hang at the end and the whole thing reboots lol. happens like 1 in 3 matches",
+  "right": [
+   "brown-out",
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Здравствуйте, пишет папа участника. Дети жалуются что робот первую минуту бодрый, а к концу еле тащится и лифт не дожимает, хотя программу не меняли. Аккумулятору года три. Может в нём дело?",
+  "right": [
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "бұл маусымда паркингке қанша ұпай береді",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "на квалификации всё работало, приехали домой включили и планшет пишет нет связи с роботом. уже и перезагружали и ближе подносили",
+  "right": [
+   "cannot-connect",
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "телеметрия жүріп жатыр, стик сандары өзгереді, ал робот орнынан қозғалмайды",
+  "right": [
+   "no-motors"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Event Loop Manager throwing IndexOutOfBoundsException",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "пульт от плойки воткнули, кнопки жмем - робот как стоял так и стоит, значок джойстика серый",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "нажали стоп а колеса крутятся дальше",
+  "right": [
+   "wont-stop"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "в автономке проезжает то 60 см то 75 при одном и том же коде",
+  "right": [
+   "position",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "батырма-датчик басылса да экранда false болып тұр",
+  "right": [
+   "sensor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "планшет не цепляется к роботу, сети в списке просто нету",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "purple-ish flashing led on my control hub since the update",
+  "right": [
+   "light/blink-magenta"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "на кочке вырубился. поставили на пол легонько вроде норм, а уронишь с 2 см - гаснет",
+  "right": [
+   "power-cut"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Field breakage - yellow bars on the truss",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "тики на моторе не считаются, крутим руками а число на экране не меняется",
+  "right": [
+   "position",
+   "sensor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "distance sensor always says 819 cm. ALWAYS",
+  "right": [
+   "sensor"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Webcams with leading zeros in their serialNumber are not found when loading config from res/xml",
+  "right": [
+   "camera",
+   "device-name"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Контрол хаб постоянно подмигивает синим, перезагрузка не помогает, что это такое???",
+  "right": [
+   "blinking-blue"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "bintray is gone!",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "ребят у нас второй день хаб синим туда сюда, мигнет и потухнет, мигнет и потухнет, к планшету не цепляется вообще",
+  "right": [
+   "blinking-blue",
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "салем калайсын",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "REV Controller won't vibrate or have touchpad function",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "левый стик алдыга артка журмейди, правыймен бурылады",
+  "right": [
+   "left-stick",
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Если пошевелить провод от батарейки, всё гаснет и загорается заново",
+  "right": [
+   "power-cut"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "шутер то 3000 оборотов то 2200, попасть невозможно",
+  "right": [
+   "position",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "robot unemi solga tartip ketedi, stikti tuzu ustap tursam da",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "chain keeps skipping teeth on the arm sprocket",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "v8.1 critical dependancy errors",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "big red text about \"leftFront\" on the driver hub when we hit init, says it cant find it",
+  "right": [
+   "red-error",
+   "device-name"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "автономкада бирде 60 см бирде 75 см журеди, код бир",
+  "right": [
+   "position",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "ағай портфолио қанша бет болу керек",
+  "right": []
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Rookie teams can't use IMU in new Control Hubs",
+  "right": [
+   "imu"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "akb jana zariadtalgan, biraq 2 minuttan keiin robot shabandap ketedi",
+  "right": [
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "CH led wont quit flashing blue, and we cant get the DS to pair with it either",
+  "right": [
+   "blinking-blue",
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "у хаба моргает лампочка цвета жвачки, тренер говорит такого не видел никогда",
+  "right": [
+   "light/blink-magenta"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "выдает cant find device imu ... че делать",
+  "right": [
+   "device-name",
+   "red-error",
+   "imu"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "акб тез отырып қалады бір ойынға зорға жетеді",
+  "right": [
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "i let go and it just.. keeps rolling for a bit?? driver says its like driving on ice",
+  "right": [
+   "late"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "посреди игры вылезла красная надпись и все встало",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "в автономе командуем повернуть на 90 а он крутит на 110 и врезается",
+  "right": [
+   "imu",
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "по полю едем от себя, развернулись пару раз и теперь вперед это куда то в угол, приходится перезапускать опмод",
+  "right": [
+   "imu"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "after we hit INIT after a few seconds we get the following error “Robot Status: EMERGENCY STATUS To attempt to recover, please restart the robot, error: User code threw an uncaught exception",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "is getting intermittent crashes (“cannot get .width() on a null sample”, generally after acquiring and then losing sight of a sample;",
+  "right": [
+   "red-error",
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "Control hub never goes green. Been staring at a plain blue light for five minutes now.",
+  "right": [
+   "solid-blue"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "цепь слетает со звездочки",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "шутердің айналымы бірде 3000 бірде 2200, дәл түсіре алмаймыз",
+  "right": [
+   "position",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Starting Team and Basic Resource Needs",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "блоктармен жазған оңай ма әлде джава ма",
+  "right": []
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "the robot moves forward/backward when we move the left stick horizontally , rather than vertically.",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "logitech kamera spisokta shykpaidy",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "вольт 6.7 болып тур, хабтын жарыгы оранжевый миг миг",
+  "right": [
+   "blinking-orange",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "whats a flashing yellow light on the rev hub, the manual only talks about green and blue",
+  "right": [
+   "light/blink-yellow"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "на подвесе робот перезагружается, прям каждый раз когда тянет себя вверх",
+  "right": [
+   "brown-out",
+   "drops-out"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "why isn't there an option to use nacon ps4 gamepad?",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "дальномер выдает какую то дичь, 8190 мм при стене в упор",
+  "right": [
+   "sensor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "робот не влезает в 18 дюймов, на 1 см больше",
+  "right": []
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Model crashes hub. Need more time to train a new model",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Does anyone know the maximum dimension for Centerstage?",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "хабтың шамы күлгін түспен жыпылықтап тұр бұрын мұндай болмаған",
+  "right": [
+   "light/blink-magenta"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Null Point Exception Error with Telemetry in FTCDashboard Class",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "стикті итерем, бір секундтан кейін барып қозғалады",
+  "right": [
+   "late"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "драйвер орёт что робот не слушается: он уже отпустил, а тот всё ещё катится и врезается в корзину",
+  "right": [
+   "late"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "опмодты өшірген соң программа қатып қалады, роботты қайта қосуға тура келеді",
+  "right": [
+   "wont-stop"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "что писать в инженерной книге",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "роботты ұстасам тоқ ұрады, матта жүргеннен кейін",
+  "right": [
+   "static"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Drivers Hub connects to another robot with a hub already connected",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "пульттің батырмаларын басамын, робот мән бермейді",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "вебка подключена по юсб а робот в упор не видит",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "the Driver Station, or Driver Hub will crash on startup, but on restart be fine.",
+  "right": [
+   "driver-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "how many motors are we allowed to have this season",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "сцепились с соперником боками и наш начал дергаться сам по себе, потом вообще встал",
+  "right": [
+   "static",
+   "power-cut"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Ещё до старта, на инициализации, робот сам сдвигается сантиметров на десять",
+  "right": [
+   "moves-on-init",
+   "drives-alone"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "i keep getting zapped when i touch the frame after practice on the foam tiles, and then the hub acts weird",
+  "right": [
+   "static"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "set screws on the hub of our wheel came loose again and the wheel fell off mid match",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Купили новый драйвер хаб, как его привязать к нашему роботу? Пишет что робот не найден",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Driver Station Disconnects from Control Hub",
+  "right": [
+   "drops-out"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "втыкаем зарядку в планшет от рев, а проценты не растут",
+  "right": [
+   "driver-hub"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "any call of track pose generates this error message",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "робот сдох полностью, батарея полная, через 15 мин матч ПАМАГИТЕ",
+  "right": [
+   "no-power"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "HuskyLens Package - com.qualcomm.hardware.dfrobot",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "келесі жылғы ойынның тақырыбы қандай болады",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "our timing belt shredded itself right before finals",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "жана опмод жаздым, планшеттен издеп таппадым, ескилери ғана тұр",
+  "right": [
+   "not-in-list"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "на экспеншене моргает рыжая лампочка",
+  "right": [
+   "blinking-orange"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "qysqyshtyn servosy buiryqty tyndamaidy",
+  "right": [
+   "servo"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "arm motor told to go to 1200 ticks but quits around 900 every single time",
+  "right": [
+   "position",
+   "stuck"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "чуть стукнулись об чужого и всё, погас. пришлось выключатель дергать",
+  "right": [
+   "power-cut",
+   "static"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "exp hub flashes orange, control hub doesnt",
+  "right": [
+   "blinking-orange"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Gradle Build Fails on Android Studio Ladybug",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "хаб көк түспен жанып-сөне береді, планшет желісін көрмейді",
+  "right": [
+   "blinking-blue",
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "I eat pizza 🍕🍕🍕🍕",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "yellow blink yellow blink yellow blink. new one for us",
+  "right": [
+   "light/blink-yellow"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "Code runs. Sticks show numbers on the screen. Wheels: zero movement.",
+  "right": [
+   "no-motors"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "robot has a mind of its own today, starts spinning with hands off the sticks",
+  "right": [
+   "drives-alone",
+   "late"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "спасибо всё заработало!",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "driver hub screen went black in queue and holding the button does nothing help we play in 3 matches",
+  "right": [
+   "driver-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "можно ли красить робота баллончиком",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "меканум бүйірге емес қиғаш кетеді",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "it goes \"stuck in stop\" and then the robot controller app restarts",
+  "right": [
+   "wont-stop",
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "theres a flashing amber led on the control hub after about 10 min of practice what does it mean",
+  "right": [
+   "blinking-orange",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "RobotLog.setGlobalErrorMsg disables the DS stop button, but does not stop the robot",
+  "right": [
+   "wont-stop",
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "куда делась моя автономка?? в выпадающем меню ее нет",
+  "right": [
+   "not-in-list"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "SDK 9.0 \"Driver Station is Obsolete\" warning message if date is greater than October 1, 2023",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "воткнул джойстик в хаб, он даже не пикнул. другой такой же работает. кабель менял",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "йцукен",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "синяя лампочка морг морг морг уже полчаса",
+  "right": [
+   "blinking-blue"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "Sloth Load Not Working",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "дальномер откен шыкканды корсетеди, кабырга жанында турса да 8190",
+  "right": [
+   "sensor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "на логитеке крестовина рулит вместо левого грибка, правый грибок нормальный",
+  "right": [
+   "left-stick",
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Робота всё время уводит влево, хотя стик держу ровно. Колёса проверили, вроде крутятся все.",
+  "right": [
+   "wrong-way"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "хаб замигал оранжевеньким, вольт на экране 6.8",
+  "right": [
+   "blinking-orange",
+   "brown-out"
+  ]
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "How to reach a spike mark?",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "хаб мигает фиолетовым, это что за режим",
+  "right": [
+   "light/blink-magenta"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "сколько очков дают за парковку в этом сезоне",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "камера логитек c920 в списке устройств не появляется",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "прошивкадан кейін хаб синий болып қатып қалды, ары қарай жүктелмейді",
+  "right": [
+   "solid-blue"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "Where is the FTC robot controller APK file",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "кішкене секіріп түссе болды, тоқ кетіп қалады. қайта қосу керек",
+  "right": [
+   "power-cut"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "`ServoImpl#getPosition` incorrectly reversing a scaled servo.",
+  "right": [
+   "servo"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "старт бастык стикти итеремиз робот былк етпейди, подключен деп тур",
+  "right": [
+   "no-motors",
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "телеметрия идет, цифры со стиков меняются, но шасси мертвое",
+  "right": [
+   "no-motors"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "қолымды стиктен алсам да аздап бүйірге жылжи береді",
+  "right": [
+   "drives-alone",
+   "late"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "dualshock ti planshet kormeidi",
+  "right": [
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "тэги на поле не распознаются, вместо картинки черный квадрат",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Перевешивает назад и робот опрокидывается, когда поднимаем груз. Как сделать центр тяжести ниже?",
+  "right": []
+ },
+ {
+  "part": "forum",
+  "lang": "en",
+  "text": "The first webcam always opens but the second always gets stuck with a status of OPENING_CAMERA_DEVICE.",
+  "right": [
+   "camera"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "контрол хаб завис на синем свете и вайфай от него не появляется",
+  "right": [
+   "solid-blue",
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "вперед назад не едет от левого джойстика, поворачивать правым могу",
+  "right": [
+   "left-stick",
+   "gamepad"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "хабта сары шам жанып-сөніп тұр, интернеттен ештеңе таппадым",
+  "right": [
+   "light/blink-yellow"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "короче я нажал на кнопку включения и хаб вместо зеленого начал моргать как поворотник у машины, рыжим таким",
+  "right": [
+   "blinking-orange"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "фывапролд",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "front right wheel is just being dragged along while the other three spin",
+  "right": [
+   "one-motor"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "поставили на поле, руки в карманах, а он поехал к чужим. судья спросил кто трогал, никто",
+  "right": [
+   "drives-alone"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "желтый огонек моргает на хабе, в инете ничего не нашел",
+  "right": [
+   "light/blink-yellow"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "қосып қойып шай ішуге кеттік, келсек робот бұрышқа барып тығылып тұр))) ешкім пульт ұстамаған",
+  "right": [
+   "drives-alone"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "DCMotorEx getVelocity overflow",
+  "right": [
+   "position"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "серва гудит и теплая, а угол не меняет",
+  "right": [
+   "servo"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "жүргізушілердің планшеті бір сағатта отырып қалады, түні бойы зарядкада тұрса да",
+  "right": [
+   "driver-hub"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "Всё утро сидим: программа стартует, ошибок нет, батарея заряжена, а ни одно колесо даже не дёрнулось. Вчера на том же коде катались.",
+  "right": [
+   "no-motors"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "PwmControl.isPwmEnabled crashes",
+  "right": [
+   "servo",
+   "red-error"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "ремень кесилип калды, запасной жок, жип байласак бола ма",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "презентацияда қазақша сөйлесек бола ма, судьялар түсіне ме",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "kk",
+  "text": "қуаттау шамы сияқты сарғылт-қызыл боп жымыңдайды мына қорап",
+  "right": [
+   "blinking-orange"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "лампочка на контрол хабе желтая, то горит то нет",
+  "right": [
+   "light/blink-yellow"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "New LED function does not work with Blocks 6.2",
+  "right": []
+ },
+ {
+  "part": "written",
+  "lang": "ru",
+  "text": "три колеса норм, четвертое как мертвое, рукой крутится свободно а от кода нет",
+  "right": [
+   "one-motor"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "\"ConceptTensorFlowObjectDetectionWebcam\" throws error when trying to run",
+  "right": [
+   "red-error"
+  ]
+ },
+ {
+  "part": "github",
+  "lang": "en",
+  "text": "No 5G wifi after Control Hub Operating System update to 1.1.2",
+  "right": [
+   "cannot-connect"
+  ]
+ },
+ {
+  "part": "written",
+  "lang": "en",
+  "text": "the motor on our intake got really hot and now it only clicks",
+  "right": [
+   "one-motor",
+   "stuck"
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+# Data, not code: it would only blur the map.
+src/trained.json
+src/ai-exam.json
+src/robot/
+src/fonts/
+scripts/questions.json
+scripts/exam.json
+scripts/sentences.json
+package-lock.json
+.taste-skill/
+index.html
+public/

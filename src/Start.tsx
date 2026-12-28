@@ -1,0 +1,254 @@
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react'
+import { danger } from './danger.ts'
+import { Hub } from './Hub.tsx'
+import { type Repair, showDate, tr } from './log.ts'
+import { inLog } from './log-reader.ts'
+import { rank } from './match.ts'
+import { onRobot, PARTS, partOf } from './parts.ts'
+import { lightOf, LIGHTS, problem } from './problems.ts'
+import { useRelease } from './release.ts'
+import { Robot } from './Robot.tsx'
+import { PART_IDS, readyRobot } from './robot.ts'
+import { go, link } from './route.ts'
+import { t, type Text } from './t.ts'
+import { Bulb, Button, ButtonLink, Evidence, Rows, STAGE, useMedia, Ways, WIDE } from './ui.tsx'
+
+/** Under this the first guess of the AI was right in only half of the test questions, over it in nine of ten (npm run ai). So it says that it is not sure. */
+const SURE = 0.7
+
+/** The start page. The robot stays in place, and what the user picked opens beside it: a part, a light or an answer of the AI. */
+export function Start({ view, id, log }: { view: string; id: string; log: Repair[] }) {
+  const part = view === 'part' && Object.hasOwn(PARTS, id) ? (id as keyof typeof PARTS) : undefined
+  const chosen = view === 'light' ? LIGHTS.find((l) => l.id === id) : undefined
+  const query = view === 'find' ? id : ''
+  const found = query ? rank(query).slice(0, 3) : []
+  const open = !!(part || chosen || query)
+  const beside = open ? 'hidden' : ''
+  const wide = useMedia(WIDE)
+  const saved = useRelease() !== 'saving'
+
+  // The AI listens while the user writes. As soon as it is sure, the robot shows the fault.
+  const [asked, setAsked] = useState(query)
+  const [words, setWords] = useState(query)
+  if (asked !== query) {
+    setAsked(query)
+    setWords(query)
+  }
+  const [heard, setHeard] = useState('')
+  useEffect(() => {
+    const pause = setTimeout(() => setHeard(words), 150)
+    return () => clearTimeout(pause)
+  }, [words])
+  // Smoke or a caught hand comes before every guess: the robot goes dark, and only the way to the red page is left.
+  const alarm = open ? undefined : danger(heard)
+  const guess = !open && !alarm && heard.trim() ? rank(heard)[0] : undefined
+  const fault = open ? found[0]?.id : guess && guess.score >= SURE ? guess.id : undefined
+  const light = chosen ?? (fault ? lightOf(fault) : undefined)
+  const act = alarm ? 'off' : light ? light.fault : fault
+  const home = fault ? partOf(fault) : undefined
+  // A fault of the program shows on the part that its first check names, most often on the screen of the Driver Hub.
+  const shown = alarm ? 'switch' : chosen ? 'hub' : part ? onRobot(part) : home === 'program' ? problem(fault!)!.checks[0].part : fault ? (home ?? 'hub') : undefined
+
+  useEffect(() => {
+    if (!open) return
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && go()
+    addEventListener('keydown', close)
+    return () => removeEventListener('keydown', close)
+  }, [open])
+
+  const search = <Search words={words} write={setWords} />
+  return (
+    <div className="flex flex-col lg:block">
+      <div className="contents lg:relative lg:z-10 lg:ml-10 lg:flex lg:w-[29rem] lg:flex-col lg:gap-6 lg:pb-8">
+        <div className={`px-4.5 pt-1 lg:px-0 lg:pt-5 ${beside}`}>
+          <h1 tabIndex={-1} data-focus className="text-[2.5rem] leading-none tracking-tight outline-none lg:text-6xl">
+            {t('What broke?')}
+          </h1>
+          <p className="mt-2 text-lg text-soft lg:mt-3">{t('Tap a part of the robot.')} <span className="max-lg:hidden">{t('You can also turn it.')}</span></p>
+        </div>
+        {!open && (
+          <div className="order-3 px-4.5 pt-4 lg:px-0 lg:pt-0">
+            {search}
+            <div aria-live="polite" className="mt-1 flex min-h-11 flex-wrap items-center gap-x-5 text-base leading-snug">
+              {alarm ? (
+                <a href={link('find', heard.trim())} className="py-2 text-2xl font-bold text-bad underline underline-offset-4">
+                  {t(alarm === 'fire' ? 'Stop. Move away from the robot.' : 'Stop. Turn the robot off.')}
+                </a>
+              ) : fault ? (
+                <a href={answer(fault).href} className="py-2 text-lg font-semibold text-go underline underline-offset-4">
+                  {answer(fault).text}
+                </a>
+              ) : (
+                !words &&
+                EXAMPLES.map((example) => (
+                  <button key={example} type="button" onClick={() => {
+                      setWords(t(example))
+                      if (!wide) scrollTo({ top: 0, behavior: 'smooth' })
+                    }} className="min-h-11 cursor-pointer text-soft underline decoration-line underline-offset-4 hover:text-ink">
+                    {t(example)}
+                  </button>
+                ))
+              )}
+            </div>
+          </div>
+        )}
+        <section className={`order-4 px-4.5 pt-5 lg:p-0 ${beside}`}>
+          <Lights now={chosen?.id} />
+        </section>
+        <section className={`order-5 px-4.5 pt-7 pb-10 lg:p-0 ${beside}`}>
+          <Rows
+            rows={[
+              { href: link('box'), text: t('Read the log of the robot') },
+              { href: link('part', 'program'), text: t('A problem in the program') },
+              { href: link('fix', 'other'), text: t('Something else is wrong') },
+            ]}
+          />
+          <ButtonLink look="text" href={link('danger', 'fire')} className="mt-3 text-bad lg:hidden">
+            {t('Smoke, fire or an injury')}
+          </ButtonLink>
+          {saved && <p className="mt-4 text-base text-soft">{t('The site is saved on this device and opens without internet.')}</p>}
+        </section>
+      </div>
+
+      <div className="order-2">
+        <div className={STAGE}>
+          <Robot links again={!alarm} show={shown} act={act} lamp={light} beside={open ? 0 : 31} panel={open ? 28 : 0} className={`relative lg:h-full ${open ? 'h-64' : 'h-[17.5rem] max-h-[70dvh] sm:h-[31rem] lg:max-h-none'}`} />
+        </div>
+        {!wide && !open && (
+          <ul aria-label={t('Parts of the robot')} className="flex gap-2 overflow-x-auto px-4.5 py-1 [scrollbar-width:none]">
+            {PART_IDS.map((id) => (
+              <li key={id}>
+                <a href={link('part', id)} className="flex min-h-11 items-center rounded bg-raise px-3.5 text-base font-semibold whitespace-nowrap">
+                  {t(PARTS[id].name)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {part && (
+          <Sheet key={part} title={t(PARTS[part].name)}>
+            <PartInfo id={part} log={log} />
+          </Sheet>
+        )}
+        {chosen && (
+          <Sheet key={chosen.id} title={t(chosen.name)} icon={<Bulb light={chosen} className="size-10" />}>
+            <p className="mt-4 mb-5">{t(chosen.means)}</p>
+            <Ways ways={[...(chosen.fault ? [['Start the checks', `fix/${chosen.fault}`] as [Text, string]] : []), ...chosen.ways]} />
+            <div className="mt-6">
+              <Evidence of={chosen} />
+            </div>
+            <div className="mt-8">
+              <Lights now={chosen.id} />
+            </div>
+          </Sheet>
+        )}
+        {query && (
+          <Sheet key={query} title={t(!found.length ? 'Nothing in our list is close to these words' : found[0].score < SURE ? 'Cone 160K is not sure' : found.length > 1 ? 'Cone 160K thinks it is one of these' : 'Cone 160K thinks it is this')}>
+            <p className="mt-3 text-soft">{t(found.length ? 'Cone 160K is our own AI. It guesses from your words, it does not diagnose.' : 'Try other words, or go through the general checks.')}</p>
+            <div className="mt-5">
+              <Rows rest={act} rows={[...found.map((m) => answer(m.id)), { href: link('fix', 'other'), text: t('None of these: general checks'), strong: false }]} />
+            </div>
+            <div className="mt-8">{search}</div>
+          </Sheet>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/** What a user can write. The robot shows each of these faults. */
+const EXAMPLES: Text[] = ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection']
+
+/** What the AI names is a problem or a color of the light. */
+const answer = (id: string) => {
+  const light = LIGHTS.find((l) => id === `light/${l.id}`)
+  return light ? { href: link('light', light.id), text: t(light.name), act: light.fault } : { href: link('fix', id), text: t(problem(id)!.title), act: id, note: inLog(id) ? t('The log of the robot speaks for this too.') : undefined }
+}
+
+const Sheet = ({ title, icon, children }: { title: string; icon?: ReactNode; children: ReactNode }) => (
+  <section className="relative bg-sheet px-4.5 pt-6 pb-10 sheet lg:fixed lg:top-(--top) lg:right-8 lg:z-10 lg:max-h-[calc(100dvh-var(--top)-2rem)] lg:w-[26rem] lg:overflow-y-auto lg:rounded lg:px-8 lg:py-8">
+    <title>{`${title} - Solid Green`}</title>
+    <a href="#/" aria-label={t('Close')} className="absolute top-3 right-3 grid size-12 place-items-center rounded text-4xl leading-none hover:bg-raise">
+      ×
+    </a>
+    <h2 tabIndex={-1} data-focus className={`mr-12 flex items-center gap-4 leading-tight outline-none ${icon ? 'text-2xl max-[22rem]:text-xl' : 'text-[1.75rem] lg:text-[2rem]'}`}>
+      {icon}
+      {title}
+    </h2>
+    {children}
+  </section>
+)
+
+function PartInfo({ id, log }: { id: keyof typeof PARTS; log: Repair[] }) {
+  const part = PARTS[id]
+  const repairs = log.filter((r) => partOf(r.problem) === id)
+  const helped = repairs.find((r) => r.fix)
+  return (
+    <>
+      <p className="mt-4">{t(part.does)}</p>
+      {repairs.length > 0 && (
+        <p className="mt-4 font-semibold">
+          {t('Entries about this in your history: {n}.', { n: repairs.length })} {helped && t('Last time this helped ({date}): {fix}', { date: showDate(helped.date), fix: tr(helped.fix) })}
+        </p>
+      )}
+      <h3 className="mt-7 mb-2 text-lg text-soft">{t('What happened?')}</h3>
+      <Rows rows={part.problems.map((p) => ({ href: link('fix', p), text: t(problem(p)!.title), act: p }))} />
+      {id === 'hub' && (
+        <div className="mt-8">
+          <Lights />
+        </div>
+      )}
+      {part.stops.length > 0 && <p className="mt-7">{t('If this fails, these stop working: {parts}.', { parts: part.stops.map((s) => t(PARTS[s].name)).join(', ') })}</p>}
+      {part.at && (
+        <>
+          <h3 className="mt-8 mb-3 text-lg">{t('Where it plugs into the hub')}</h3>
+          <Hub at={part.at} className="w-full" />
+        </>
+      )}
+    </>
+  )
+}
+
+/** The question about the status light, with a link for every color. */
+export const Lights = ({ now }: { now?: string }) => (
+  <div className="@container">
+    <h3 className="text-xl">{t('Which light is on the Control Hub?')}</h3>
+    <p className="mt-1 text-base text-soft">{t('It is on the right side of the hub, above the small button.')}</p>
+    <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(10.4rem,1fr))] gap-x-3 @min-[26rem]:grid-cols-[repeat(auto-fill,minmax(12.4rem,1fr))]">
+      {LIGHTS.map((l) => (
+        <li key={l.id}>
+          <a
+            href={link('light', l.id)}
+            aria-current={l.id === now || undefined}
+            onPointerEnter={() => readyRobot()?.shine(l)}
+            onPointerLeave={() => readyRobot()?.shine(LIGHTS.find((x) => x.id === now))}
+            className="flex min-h-12 items-center gap-2.5 text-base leading-tight hover:text-go aria-[current]:font-bold @min-[26rem]:gap-3 @min-[26rem]:text-lg @min-[26rem]:leading-tight"
+          >
+            <Bulb light={l} className="size-8" />
+            {t(l.name)}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)
+
+function Search({ words, write }: { words: string; write: (words: string) => void }) {
+  const find = (event: FormEvent) => {
+    event.preventDefault()
+    if (words.trim()) go('find', words.trim())
+  }
+  return (
+    <form onSubmit={find}>
+      <label htmlFor="words" className="font-semibold">
+        {t('Or describe it in your own words')}
+      </label>
+      <div className="mt-2 flex gap-2">
+        <input id="words" value={words} onChange={(e) => write(e.target.value)} enterKeyHint="search" autoComplete="off" className="h-14 w-full min-w-0 rounded border-2 border-edge bg-sheet px-4" />
+        <Button type="submit" look="main">
+          {t('Find')}
+        </Button>
+      </div>
+    </form>
+  )
+}

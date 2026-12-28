@@ -1,0 +1,784 @@
+// The knowledge base. Its translations are in text/ru.ts and text/kk.ts, the ways to say each problem in scripts/phrases.ts.
+// `npm run check-sources` opens every page and looks for every quote on it.
+
+import type { PartId } from './robot.ts'
+import type { Text } from './t.ts'
+
+const DOCS = 'https://ftc-docs.firstinspires.org/en/latest/'
+const REV = 'https://docs.revrobotics.com/duo-control/'
+const TROUBLE = REV + 'troubleshooting-the-control-system/'
+const TIPS = DOCS + 'tech_tips/tech-tips/'
+const CONFIG = DOCS + 'hardware_and_software_configuration/configuring/'
+const CODE = 'https://github.com/FIRST-Tech-Challenge/FtcRobotController/blob/master/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/'
+const FORUM = 'https://ftc-community.firstinspires.org/t/'
+
+/** `byEye`: the words are in a picture or a PDF, so the script cannot read them. Compared by eye on 2026-12-28. */
+type SourceInfo = { name: string; url: string; official: boolean; byEye?: boolean }
+
+export const SOURCES = {
+  common: { name: 'FTC Docs, common issues', url: DOCS + 'control_system_troubleshooting/troubleshooting_common_issues/troubleshooting-common-issues.html', official: true },
+  wireless: { name: 'FTC Docs, wireless trouble at events', url: DOCS + 'control_system_troubleshooting/troubleshooting_wireless_at_events/troubleshooting-wireless-at-events.html', official: true },
+  static: { name: 'FTC Docs, managing static electricity', url: CONFIG + 'managing_esd/managing-esd.html', official: true },
+  wiring: { name: 'FTC Docs, wiring guide', url: DOCS + 'robot_building/wiring_guide/wiring-guide.html', official: true },
+  gamepads: { name: 'FTC Docs, gamepad practices', url: DOCS + 'robot_building/best_practices/gamepad.html', official: true },
+  testHardware: { name: 'FTC Docs, Test Hardware', url: DOCS + 'utility_opmodes/test_hardware/test_hardware_utility.html', official: true },
+  testGamepad: { name: 'FTC Docs, Test Gamepad', url: DOCS + 'utility_opmodes/test_gamepad/test_gamepad_utility.html', official: true },
+  hubTips: { name: 'FTC Docs, hub port tips', url: TIPS + 'tech-tip-hub-tips/tech-tip-hub-tips.html', official: true },
+  motorModes: { name: 'FTC Docs, motor modes', url: TIPS + 'tech-tip-motor-modes/tech-tip-motor-modes.html', official: true },
+  sag: { name: 'FTC Docs, battery voltage sag', url: TIPS + 'tech-tip-battery-voltage-sag/tech-tip-battery-voltage-sag.html', official: true },
+  batteryCare: { name: 'FTC Docs, battery care and fuses', url: TIPS + 'tech-tip-battery-care/tech-tip-battery-care.html', official: true },
+  driverTips: { name: 'FTC Docs, Driver Hub tips', url: TIPS + 'tech-tip-driver-hub/tech-tip-driver-hub.html', official: true },
+  webcam: { name: 'FTC Docs, external webcam', url: CONFIG + 'configuring_external_webcam/configuring-external-webcam.html', official: true },
+  startUp: { name: 'FTC Docs, pairing the devices', url: DOCS + 'programming_resources/shared/configuring_android/Configuring-Your-Android-Devices.html', official: true },
+  config: { name: 'FTC Docs, saving a configuration', url: CONFIG + 'saving_config/saving-config.html', official: true },
+  opModes: { name: 'FTC Docs, creating an OpMode', url: DOCS + 'programming_resources/tutorial_specific/android_studio/creating_op_modes/Creating-and-Running-an-Op-Mode-(Android-Studio).html', official: true },
+  blocks: { name: 'FTC Docs, managing OpModes in Blocks', url: DOCS + 'programming_resources/tutorial_specific/blocks/managing_opmodes/managing-opmodes.html', official: true },
+  onBot: { name: 'FTC Docs, creating an OpMode in OnBot Java', url: DOCS + 'programming_resources/tutorial_specific/onbot_java/creating_op_modes/Creating-and-Running-an-Op-Mode-(OnBot-Java).html', official: true },
+  appUpdate: { name: 'FTC Docs, updating the Robot Controller app', url: DOCS + 'ftc_sdk/updating/rc_app/Updating-the-RC-App.html', official: true },
+  sample: { name: 'FTC software, sample program for mecanum wheels', url: CODE + 'samples/BasicOmniOpMode_Linear.java', official: true },
+  testCode: { name: 'FTC software, source of Test Hardware', url: CODE + 'utilities/UtilityTestHardware.java', official: true },
+  safety: { name: 'FIRST Safety Manual', url: 'https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf', official: true, byEye: true },
+  revGeneral: { name: 'REV Robotics, troubleshooting', url: TROUBLE + 'troubleshooting-the-control-system', official: true },
+  revControl: { name: 'REV Robotics, Control Hub', url: TROUBLE + 'control-hub-troubleshooting', official: true },
+  revExpansion: { name: 'REV Robotics, Expansion Hub', url: TROUBLE + 'expansion-hub-troubleshooting', official: true },
+  revDriver: { name: 'REV Robotics, Driver Hub', url: TROUBLE + 'driver-hub-troubleshooting', official: true },
+  revDriverBattery: { name: 'REV Robotics, Driver Hub battery', url: TROUBLE + 'driver-hub-troubleshooting/driver-hub-battery-troubleshooting', official: true },
+  revLights: { name: 'REV Robotics, status light codes', url: TROUBLE + 'led-blink-codes', official: true },
+  revSpecs: { name: 'REV Robotics, Control Hub specifications', url: REV + 'control-system-overview/control-hub-basics', official: true },
+  revPlug: { name: 'REV Robotics, power plug', url: REV + 'control-system-overview/cables-and-connectors/xt-30-power-cable', official: true },
+  revWifi: { name: 'REV Robotics, Wi-Fi settings', url: REV + 'menu/control-hub-gs/updating-wifi-settings', official: true },
+  revReset: { name: 'REV Robotics, Wi-Fi reset', url: REV + 'managing-the-control-system/ch-wifi', official: true },
+  revLogs: { name: 'REV Robotics, log files', url: REV + 'managing-the-control-system/downloading-log-file', official: true },
+  revEncoder: { name: 'REV Robotics, encoder basics', url: REV + 'hello-robot-blocks/part-3/using-encoder', official: true },
+  chartBlue: { name: 'REV Robotics, solid blue flowchart', url: TROUBLE + 'control-hub-troubleshooting#status-led-is-solid-blue-for-longer-than-30-seconds', official: true, byEye: true },
+  chartConnect: { name: 'REV Robotics, connection flowchart', url: TROUBLE + 'control-hub-troubleshooting#driver-hub-wont-connect', official: true, byEye: true },
+  chartExpansion: { name: 'REV Robotics, Expansion Hub flowchart', url: TROUBLE + 'expansion-hub-troubleshooting#issues-connecting-control-hub-to-an-expansion-hub', official: true, byEye: true },
+  forumBlinking: { name: 'FTC forum, "Control Hub Light Only Blinking Blue"', url: FORUM + 'control-hub-light-only-blinking-blue-after-around-20-seconds/345', official: false },
+  forumBlue: { name: 'FTC forum, "Control Hub Trouble (Solid Blue Light)"', url: FORUM + 'control-hub-trouble-solid-blue-light-please-help/426', official: false },
+  forumVoltage: { name: 'FTC forum, "Voltage drops during Chassis Run"', url: FORUM + 'voltage-drops-during-chassis-run/983', official: false },
+  forumSticky: { name: 'FTC forum, "Robot Sticky movement"', url: FORUM + 'robot-sticky-movement/1053', official: false },
+  forumJerky: { name: 'FTC forum, "Robot is jerky on startup"', url: FORUM + 'robot-is-jerky-on-startup/479', official: false },
+  forumFrozen: { name: 'FTC forum, "How to unstick a frozen Gobilda motor?"', url: FORUM + 'how-to-unstick-a-frozen-gobilda-motor/1177', official: false },
+  forumExpansion: { name: 'FTC forum, "Expansion Hub Randomly Stops Responding"', url: FORUM + 'expansion-hub-randomly-stops-responding/833', official: false },
+  forumImu: { name: 'FTC forum, "Losing IMU while driving"', url: FORUM + 'losing-imu-while-driving/470', official: false },
+} satisfies Record<string, SourceInfo>
+
+export type Check = {
+  /** The first sentence is what to do, the rest is how. */
+  do: Text
+  why?: Text
+  /** Where to look on the hub, by the names in Hub.tsx. */
+  at?: string[]
+  /** Where to look on the gamepad, by the names in Gamepad.tsx. */
+  pad?: string[]
+  /** Where to look on the robot. Without any of the three the site shows the part that the problem belongs to. */
+  part?: PartId
+  /** No source means that it is our own suggestion. */
+  source?: keyof typeof SOURCES
+  quote?: string
+  /** The page speaks about this, but the step itself is our conclusion from it. */
+  ours?: true
+  /** Hands go into the robot, so it must have no power. */
+  off?: true
+  /** Needs a laptop. */
+  laptop?: true
+  /** Replaces the Robot Controller app, and with it a program made in Android Studio. */
+  erases?: true
+  /** Repairs nothing: it makes the robot safe or tells where to look. So its only answer is "Done, next check". */
+  note?: true
+  /** The check uses the program Test Hardware. The site then shows how to work with it. */
+  test?: keyof typeof TEST
+  /** Where to go on when the check shows something: an answer and an address after #/. */
+  ways?: [answer: Text, to: string][]
+  /** The answer is a color of the light, so the list of lights stands under the check. */
+  lights?: true
+}
+
+const OPEN_TEST: Text = 'On the Driver Station open the menu, then Utility OpModes, then Test Hardware, and start it.'
+/** How to work with the program Test Hardware. Written after its source, because the documentation only shows a picture of it. */
+export const TEST = {
+  motor: [
+    'Put the robot on blocks, so that the wheels hang free.',
+    OPEN_TEST,
+    'Choose the motor with the D-pad, left or right.',
+    'Keep your hands away. If two motors move the same mechanism, do not start one of them alone: the mechanism can break.',
+    'Push the left stick a little and press the right bumper RB. The motor starts and keeps turning.',
+    'To stop it, let go of the stick and press RB again, or press STOP.',
+  ],
+  servo: [
+    OPEN_TEST,
+    'Choose the servo with the D-pad, left or right.',
+    'Keep your hands away. If two servos move the same mechanism, do not start one of them alone: the mechanism can break.',
+    'Press the right bumper RB while the left stick stands in the middle. Then push the stick a little and press RB again.',
+  ],
+  sensor: [OPEN_TEST, 'Choose the device with the D-pad, left or right.'],
+} satisfies Record<string, Text[]>
+
+export type Problem = {
+  id: string
+  title: Text
+  checks: Check[]
+  related?: string[]
+}
+
+export const sourceOf = (of: Pick<Check, 'source'>): SourceInfo | undefined => (of.source ? SOURCES[of.source] : undefined)
+
+/** How sure a check is. 'official': the page says it. 'based': our conclusion from an official page. 'forum' and 'own' are not verified. */
+export const proof = (of: Pick<Check, 'source' | 'ours'>) => {
+  const source = sourceOf(of)
+  return !source ? 'own' : !source.official ? 'forum' : of.ours ? 'based' : 'official'
+}
+
+// Checks that several problems share.
+const RESTART: Check = {
+  do: 'Turn the robot off, wait 5 seconds and turn it on again.',
+  part: 'switch',
+  source: 'common',
+  quote: 'power down the device for a minimum of 5 seconds before powering their Control or Expansion Hub back on again',
+  ours: true,
+}
+const ACTIVE_CONFIG: Check = {
+  do: 'On the main screen of the Driver Station, check that the right configuration is active.',
+  why: 'The device must be in this configuration, on the port where it is plugged in.',
+  part: 'driver',
+  source: 'config',
+  quote: 'Verify that the configuration file is the active configuration file on the main driver station screen.',
+}
+const PLUGS: Check = {
+  do: 'With the robot on and no program running, wiggle each yellow power plug. The light on the hub must stay on.',
+  why: 'If the light goes out, turn the robot off and try another power cable first.',
+  at: ['battery'],
+  source: 'wiring',
+  quote: 'check to make sure that power is not disrupted when the ends of the power cables that connect through the XT30 connectors are jiggled',
+}
+const PINS: Check = {
+  do: 'Look into the yellow plugs on the hub. One of them has metal pins, and each pin must have a thin gap in it.',
+  why: 'Pins pressed flat lose contact. REV shows how to open them with a thin blade. Leave that to a mentor: it is easy to bend them too far.',
+  at: ['battery'],
+  source: 'revControl',
+  quote: 'The most common cause of a loose or wiggly XT30 port is compressed pins within the male XT30 connector on your Hub.',
+  off: true,
+}
+const VOLTAGE: Check = {
+  do: 'Run the robot and watch the voltage on the Driver Station. If it falls to 9 V or lower, the battery probably cannot keep up.',
+  part: 'driver',
+  source: 'revControl',
+  quote: 'The voltage on the Driver Station showing 9 volts or lower when running code',
+}
+const HARD_REBOOT: Check = {
+  do: 'Hold the power button of the Driver Hub for at least 10 seconds, until its green light goes out. Then turn it on.',
+  why: 'After sleep its Wi-Fi sometimes does not come back without this.',
+  part: 'driver',
+  source: 'revDriver',
+  quote: 'If no networks are shown at all, you should reboot the Driver Hub.',
+}
+const BLUE_USB: Check = {
+  do: 'Plug the camera and other USB devices into the blue USB 3.0 port, not into the USB 2.0 port.',
+  at: ['usb3'],
+  source: 'revGeneral',
+  quote: "Using the USB 2.0 Port may cause ESD to affect your Control Hub's Wi-Fi Chip",
+}
+const PING: Check = {
+  do: 'Look at the ping in the top right corner of the Driver Station. It should be less than 50 ms.',
+  why: 'A high ping means a busy Wi-Fi channel or a program that keeps the robot too busy to answer.',
+  part: 'driver',
+  source: 'wireless',
+  quote: 'ping times less than 50 msec, preferably around 5 msec',
+}
+const I2C0: Check = {
+  do: 'Look at I2C port 0. If a sensor is plugged in there, move it to port 1, 2 or 3 and change the configuration.',
+  at: ['i2c 0'],
+  source: 'hubTips',
+  quote: 'can cause the IMU to stop communicating',
+  off: true,
+}
+const UPDATE: Check = {
+  do: 'Connect the hub to a laptop and update all of its software with the REV Hardware Client.',
+  why: 'Use a USB-A to USB-C cable. A cable with USB-C on both ends does not work with the Control Hub.',
+  at: ['usbc'],
+  source: 'revControl',
+  quote: 'Updating the Control Hub to the latest version of all the software is a first step to resolving this issue',
+  laptop: true,
+  erases: true,
+}
+const TEST_HARDWARE: Omit<Check, 'do'> = {
+  why: 'This program comes with the FTC software since version 11.2.',
+  source: 'testCode',
+  quote: 'This OpMode helps test the hardware in your robot configuration so that you can isolate wiring and mechanical problems from software ones.',
+}
+const CHARGER: Text = 'Charge the battery outside the robot. Never plug the charger into a hub: it destroys the hub.'
+
+export const PROBLEMS: Problem[] = [
+  // Power
+  {
+    id: 'no-power',
+    title: 'The robot has no power and the hub light is off',
+    checks: [
+      { do: 'Check that the main switch is on and the battery is plugged in. Then swap in a charged battery.', why: CHARGER, part: 'battery', source: 'revGeneral', quote: 'ensure batteries and phones are charged before a match', ours: true },
+      { ...PLUGS, do: 'Push both yellow power plugs in all the way. If one is loose, try another power cable first.', why: undefined, quote: 'If you do find a loose connection, first try replacing the cable' },
+      {
+        do: 'Unplug the battery and open the fuse holder on its red cable. If the metal strip in the yellow fuse is broken, look for bare or crushed wires first. Then put in a new 20 A fuse.',
+        why: 'A fuse blows because of a short circuit or a jammed motor. If the new one blows too, stop and get a mentor. Never take a fuse of more than 20 A: it protects the robot from fire.',
+        part: 'battery',
+        source: 'batteryCare',
+        quote: 'Always make sure your main battery fuse is replaced with the proper fuse (20A for FIRST Tech Challenge)',
+      },
+      { do: 'Swap the power cable and then the main switch for ones that work, one at a time.', part: 'switch', source: 'wiring', quote: 'supply 12V from the fused battery, through a power switch, into a REV Expansion Hub', ours: true, off: true },
+      { ...PINS, source: 'revPlug', quote: "If you are having issues with your robot not receiving power, your XT30 connector's pins may be compressed" },
+      {
+        do: 'Together with a mentor, measure the voltage with a multimeter: at the battery plug, after the main switch, at the yellow plug on the hub.',
+        why: 'The fault is before the first place without 12 V. The two metal tips must never touch each other.',
+        part: 'switch',
+        source: 'wiring',
+        quote: 'supply 12V from the fused battery, through a power switch, into a REV Expansion Hub',
+        ours: true,
+      },
+    ],
+  },
+  {
+    id: 'brown-out',
+    title: 'The robot slows down or disconnects when it drives or lifts',
+    checks: [
+      VOLTAGE,
+      { do: 'Swap in a battery that is fully charged and no longer warm from the charger.', part: 'battery', source: 'sag', quote: 'Allowing the battery to cool down before use helps to ensure optimal performance.' },
+      { do: 'Turn every wheel and mechanism by hand and look for one that is hard to move.', part: 'motor', source: 'sag', quote: 'more friction or less torque will cause the motors to consume larger amounts of current', ours: true, off: true },
+      { ...PLUGS, quote: 'Check tightness of XT30 connections.' },
+      {
+        do: 'Put the robot on blocks so that the wheels hang free, and drive again. If the voltage still drops by more than 1 V, look for a bad motor or a tight gearbox.',
+        part: 'motor',
+        source: 'forumVoltage',
+        quote: 'if the voltage drops by more than 1 volt or so while powering the wheels then something is likely interfering with the wheel motion',
+      },
+    ],
+  },
+  {
+    id: 'blinking-orange',
+    title: 'The hub light blinks orange',
+    checks: [
+      { do: 'Swap in a charged battery and watch the light. It stops blinking when the voltage is above 7 V.', why: CHARGER, part: 'battery', source: 'revLights', quote: 'This fault will clear when battery voltage is raised above 7V.' },
+      { do: 'If the light blinks on the Expansion Hub, check the power cable from the Control Hub to its yellow port.', part: 'expansion', source: 'revLights', quote: 'the Expansion Hub is running on USB power only' },
+      PLUGS,
+    ],
+  },
+  {
+    id: 'power-cut',
+    title: 'The robot shuts off when something hits it',
+    checks: [
+      { do: 'Pull gently on the battery. It must not move in its holder or pull on its cable.', part: 'battery', source: 'wiring', quote: 'can tug on the battery connector and cause the robot to lose power' },
+      PLUGS,
+      { do: 'Look at the main switch. Another robot or a game piece must not be able to knock it.', part: 'switch', source: 'wiring', quote: 'the switch should be protected so that it cannot be turned off accidentally' },
+      PINS,
+    ],
+    related: ['static'],
+  },
+
+  // Connection
+  {
+    id: 'solid-blue',
+    title: 'The light on the Control Hub stays solid blue for more than 30 seconds',
+    checks: [
+      { ...RESTART, do: 'Turn the robot off, wait 5 seconds, turn it on and give it time to start.', at: ['light'] },
+      { do: 'If you use Android Studio, build your code and install it again.', at: ['usbc'], source: 'chartBlue', quote: 'Try rebuilding the Robot Controller APK (or build your code).', laptop: true },
+      UPDATE,
+      { do: 'Install the Robot Controller app again with the REV Hardware Client, even if its version is current.', at: ['usbc'], source: 'chartBlue', quote: 'Push a re-installation of the current version of Robot Controller App onto the Control Hub.', laptop: true, erases: true },
+      {
+        do: 'If your code uses external libraries, connect a monitor and a mouse to the hub and look for a window that waits for an answer.',
+        at: ['hdmi', 'usb2'],
+        source: 'chartBlue',
+        quote: 'Please check the Control Hub permissions: Plug the Control Hub into a monitor via HDMI. Plug a mouse into the Control Hub USB port. Check for Prompts',
+      },
+      {
+        do: 'Delete the Robot Controller app, reset the hub to its factory settings and install the app again. Do it with a mentor.',
+        why: 'This erases every program and configuration on the hub, so save them first. In the forum thread only this helped. Installing the app again did not.',
+        at: ['usbc', 'hdmi'],
+        source: 'forumBlue',
+        quote: 'I ended up deleting the RC app, factory resetting it, deleting the RC app again then re-installing everything.',
+        laptop: true,
+      },
+    ],
+  },
+  {
+    id: 'blinking-blue',
+    title: 'The light on the Control Hub keeps blinking blue',
+    checks: [
+      {
+        do: 'Watch the light for 10 seconds. If it is green and blinks blue once every 5 seconds, the hub is healthy.',
+        at: ['light'],
+        source: 'startUp',
+        quote: 'the light blinks blue every ~5 seconds to indicate that the Control Hub is healthy',
+        ways: [['The hub is healthy, so look at another part', '']],
+      },
+      { ...RESTART, do: 'Turn the robot off, wait 5 seconds, turn it on and give it 30 seconds to start.', at: ['light'] },
+      {
+        do: 'Unplug everything from the hub except the power and start it again.',
+        at: ['battery'],
+        source: 'forumBlinking',
+        quote: 'after unplugging everything else, after you try different power inputs, and after making sure there aren’t broken connectors',
+      },
+      {
+        ...UPDATE,
+        why: 'In the forum thread the hub did not answer even to a laptop. That team decided that it was broken and wrote to REV.',
+        source: 'forumBlinking',
+        quote: 'I presume you’ve updated the unit’s firmware, OS, and the Robot Controller software?',
+      },
+    ],
+    related: ['solid-blue', 'power-cut'],
+  },
+  {
+    id: 'cannot-connect',
+    title: 'The Driver Station cannot find or join the robot',
+    checks: [
+      { do: 'Look at the light on the Control Hub. It must be green before anything can connect.', at: ['light'], source: 'startUp', quote: 'The Control Hub is ready to pair with the Driver Station when the LED turns green.', lights: true },
+      HARD_REBOOT,
+      { do: 'Disconnect every other Driver Hub and computer from the Wi-Fi of this robot.', part: 'driver', source: 'chartConnect', quote: 'Make sure no other Driver Hubs or computers are connected.' },
+      { do: 'In the settings of the Driver Station, check that it is set to pair with a Control Hub.', part: 'driver', source: 'chartConnect', quote: 'Should be pairing to a "Control Hub"' },
+      { do: 'If the list has other networks but not the network of your robot, type its name by hand.', part: 'driver', source: 'revControl', quote: 'try manually entering the Control Hub SSID' },
+      { do: 'If you are at a school, ask whether its network blocks unknown Wi-Fi.', part: 'driver', source: 'revControl', quote: 'some school districts have security measures in place that block unauthorized Wi-Fi access points' },
+      {
+        do: 'If nobody knows the network name or the password, reset the Wi-Fi of the hub. Turn the robot off, hold the small button on the Control Hub, turn the robot on and let go when its light flashes in many colors.',
+        why: 'It can take several minutes. Then the name begins with FTC- again, and the password is "password". Set your own again before a competition.',
+        at: ['light'],
+        source: 'revReset',
+        quote: 'The Wi-Fi network name and password will be reset to their default values, and the Wi-Fi band will be set to 2.4 GHz.',
+      },
+      { do: 'Connect the hub to a laptop and check the network name and the password in the REV Hardware Client.', at: ['usbc'], source: 'chartConnect', quote: 'Check network name and password in REV Hardware Client (RHC)', laptop: true },
+      { do: 'Update the Control Hub and the Driver Hub with the REV Hardware Client.', at: ['usbc'], source: 'chartConnect', quote: 'Checked that the Driver and Control Hub are up-to-date.', laptop: true, erases: true },
+    ],
+    related: ['solid-blue'],
+  },
+  {
+    id: 'drops-out',
+    title: 'The robot disconnects in the middle of a match',
+    checks: [
+      VOLTAGE,
+      PING,
+      BLUE_USB,
+      { do: 'Look for metal plates between the hub and the drivers. Metal blocks the radio signal.', part: 'hub', source: 'wireless', quote: 'not being blocked or screened by large sheets or pieces of metal' },
+      { do: 'Move the robot to a less busy Wi-Fi channel, best of all in the 5 GHz band. At an event, ask the FTA first.', part: 'driver', source: 'revWifi', quote: 'REV Robotics advises that during competition, teams utilize a 5 GHz channel for robot communication.' },
+    ],
+    related: ['static', 'brown-out'],
+  },
+  {
+    id: 'static',
+    title: 'The robot stops or acts strangely after it touches a wall or another robot',
+    checks: [
+      {
+        do: 'Restart the robot. If all works until the next hit, static electricity is a possible cause.',
+        why: 'It can also be a broken hub: REV replaced the one of a team on the forum.',
+        source: 'forumImu',
+        quote: 'especially since it “comes back” after a reboot',
+        note: true,
+      },
+      BLUE_USB,
+      {
+        do: 'Take a grounding strap that FIRST allows, never an ordinary wire. Connect a free yellow port of the hub to the metal frame with it.',
+        why: 'An ordinary wire can short the battery. The rules allow the straps of REV, AndyMark and Swyft.',
+        at: ['battery'],
+        source: 'static',
+        quote: 'It is important that the grounding only be done using a FIRST-approved, commercially manufactured cable',
+        off: true,
+      },
+      { do: 'Keep the bare metal of plugs and cables more than 10 mm away from the frame, or cover it with electrical tape.', source: 'static', quote: 'Electrical tape can be used to insulate exposed or poorly insulated metal.', off: true },
+      { do: 'Snap ferrite chokes onto the USB, sensor, encoder and servo cables.', source: 'static', quote: 'Install snap-on ferrite chokes onto your signal cables' },
+    ],
+    related: ['power-cut', 'imu'],
+  },
+  {
+    id: 'late',
+    title: 'The robot reacts late or keeps moving after you let go of the stick',
+    checks: [
+      PING,
+      { do: 'Search the driving loop for a sleep() or a second loop inside it. The robot cannot read the gamepad while it waits there.', source: 'forumSticky', quote: 'This is often the effect of a sleep() command or a while loop that has been added.' },
+      { do: 'Think about what changed in the code since it last worked, and try the older version.', source: 'forumSticky', quote: 'you possibly added code that has significantly lengthened the time it takes to loop through your code' },
+      { do: 'Look for two if statements that set the same motor. One of them can undo the other.', source: 'forumJerky', quote: 'more than one “if” statement that can possibly control the same piece of hardware' },
+    ],
+    related: ['drops-out'],
+  },
+
+  // Gamepad and Driver Hub
+  {
+    id: 'gamepad',
+    title: 'The gamepad does nothing',
+    checks: [
+      { do: 'Hold START and press A for driver 1, or START and B for driver 2.', why: 'On a PlayStation gamepad hold OPTIONS and press the cross or the circle.', pad: ['start', 'a', 'b'], source: 'common', quote: 'To designate a gamepad as driver #1, press the START button and the A (green) button' },
+      { do: 'Unplug the gamepad and plug it in again, above all when the Driver Hub was asleep. Then press START and A again.', pad: ['start', 'a'], source: 'driverTips', quote: 'this requires you to unplug and replug the gamepads from the REV Driver Hub before you can use them again' },
+      {
+        do: 'Press the buttons in the program Test Gamepad. On the Driver Station open the menu, then Utility OpModes. It shows every button that arrives.',
+        why: 'This program comes with the FTC software since version 11.2.',
+        part: 'gamepad',
+        source: 'testGamepad',
+        quote: 'it will show you what the currently registered gamepad inputs are',
+        ways: [['The buttons arrive, so look at the program', 'part/program']],
+      },
+      {
+        do: 'Press a button and look at the gamepad icon in the top right corner of the Driver Station.',
+        why: 'Green means that the app gets the button. Orange means that it does not know this gamepad and can mix up the buttons.',
+        part: 'driver',
+        source: 'gamepads',
+        quote: 'will be orange if the assigned gamepad is not recognized',
+        ours: true,
+      },
+      { do: 'If the gamepad has its own battery, charge it.', part: 'gamepad', source: 'gamepads', quote: 'Some gamepads can disconnect from the Driver Station when below 50% charge' },
+      { do: 'With a Logitech F310 and an SDK older than 9.1, set the switch on the bottom of the gamepad to X.', part: 'gamepad', source: 'common', quote: 'make sure the switch on the bottom of the gamepad is set to the "X" position' },
+    ],
+  },
+  {
+    id: 'left-stick',
+    title: 'The left stick does nothing, but the right one works',
+    checks: [
+      { do: 'Look for a green light next to the MODE button. If it is on, press MODE once.', pad: ['mode', 'left-stick', 'd-pad'], source: 'common', quote: 'the gamepad swaps the functionality of the D-pad with the left joystick' },
+      {
+        do: 'Move both sticks in the program Test Gamepad. First press START and A, then on the Driver Station open the menu and Utility OpModes. If only the numbers of the left stick stay the same, this stick is probably broken.',
+        why: 'This program comes with the FTC software since version 11.2.',
+        pad: ['left-stick', 'right-stick'],
+        source: 'testGamepad',
+        quote: 'it will show you what the currently registered gamepad inputs are',
+        ours: true,
+        ways: [['No number changes at all', 'fix/gamepad'], ['All numbers change, so look at the program', 'part/program']],
+      },
+      { do: 'Try the other gamepad. If its left stick works, the first gamepad is probably broken. If not, look at the code.', part: 'gamepad' },
+    ],
+  },
+  {
+    id: 'drives-alone',
+    title: 'The robot drives by itself',
+    checks: [
+      { do: 'Stop the OpMode. Unplug the gamepads and plug them in again without touching the sticks.', pad: ['left-stick', 'right-stick'], source: 'common', quote: 'reconnect the gamepads, making sure the joysticks are in their neutral position' },
+      { do: 'If a gamepad came loose during the match, move both sticks around and let them go.', pad: ['left-stick', 'right-stick'], source: 'common', quote: 'have the user move the joysticks on the gamepad around briefly and then let them return to their neutral positions' },
+    ],
+    related: ['moves-on-init', 'late', 'wont-stop'],
+  },
+  {
+    id: 'driver-hub',
+    title: 'The Driver Hub turns off by itself or does not charge',
+    checks: [
+      { do: 'Open the battery door. If the battery can move, put folded paper or tape at the end away from the metal contacts, so that it pushes the battery onto them.', why: 'Never cover the contacts.', source: 'revDriver', quote: 'use a small piece of folded paper or a few layers of tape to provide a more secure connection' },
+      { do: 'Use the charger that came with the Driver Hub.', source: 'revDriver', quote: 'using the charger that was shipped with the Driver Hub is the simplest way to confirm that' },
+      { do: 'Unplug the charger from the Driver Hub and plug it in again.', source: 'revDriver', quote: 'Unplugging and replugging in the charger from the Driver Hub may resolve some symptoms' },
+      {
+        do: 'If it does not turn on or charge at all, charge it for 5 minutes, unplug it for a moment and plug it in again. Repeat this 4 or 5 times.',
+        why: 'Its battery can lock itself when it was empty for a long time. When the Driver Hub wakes up, leave it turned off on the charger for 8 hours.',
+        source: 'revDriverBattery',
+        quote: 'Typically, it takes 4-5 cycles of short charging to recover a Driver Hub from this lockout state.',
+      },
+      { do: 'Update the Driver Hub, then follow the steps of REV to recalibrate its battery.', source: 'revDriver', quote: 'Perform a Battery Recalibration' },
+    ],
+  },
+
+  // Motors, servos, mechanisms
+  {
+    id: 'one-motor',
+    title: 'One motor does not turn',
+    checks: [
+      { do: 'Start this motor with the program Test Hardware.', ...TEST_HARDWARE, test: 'motor', part: 'motor', ways: [['The motor turns there, so look at the program', 'part/program']] },
+      ACTIVE_CONFIG,
+      { do: 'Follow the cable of the motor and look for a loose plug or a wire caught between moving parts.', part: 'motor', source: 'wiring', quote: 'Prevent wires from moving into pinch points', ours: true, off: true },
+      {
+        do: 'Plug this motor, with its encoder plug too, into the port of a motor that works. Turn the robot on and start only this port with Test Hardware. If the motor still does not turn, the motor or its cable is bad.',
+        why: 'If it turns now, look at the old port, the configuration or the code. Put the plugs back afterwards.',
+        at: ['motor', 'encoder'],
+        off: true,
+        test: 'motor',
+      },
+      { do: 'If the motor worked hard before it stopped, let the hub cool down and try again.', part: 'hub', source: 'revSpecs', quote: 'The outputs will self protect once they approach their thermal limit.', ours: true },
+      { do: 'Turn the shaft of the motor by hand. If it does not turn, the shaft may be bent or the motor burnt inside.', part: 'motor', source: 'forumFrozen', quote: 'Bent motor shaft because I put too much load on the shaft itself.', off: true },
+    ],
+    related: ['no-motors', 'stuck', 'wrong-way'],
+  },
+  {
+    id: 'no-motors',
+    title: 'The robot is connected, but no motor turns',
+    checks: [
+      { do: 'Read the battery voltage on the Driver Station. If it is under 10 V, swap the battery.', part: 'driver', source: 'sag', quote: 'avoid letting your batteries drain below 10V steady-state, definitely never below 9V!' },
+      {
+        do: 'Start the motors one by one with the program Test Hardware.',
+        ...TEST_HARDWARE,
+        test: 'motor',
+        part: 'motor',
+        ways: [['The D-pad does not change the device on the screen', 'fix/gamepad'], ['The motors turn there, so look at the program', 'part/program']],
+      },
+      ACTIVE_CONFIG,
+      RESTART,
+      {
+        do: 'Unplug everything from the hub except the power cable. Plug in one motor, connect the battery again and test it. Add the others in the same way, one by one, and turn the robot off each time first.',
+        why: 'So you find the one cable or motor that disturbs the rest.',
+        at: ['motor'],
+        source: 'revGeneral',
+        quote: 'eliminating failure points one at a time is critical to finding the root cause',
+        off: true,
+      },
+    ],
+    related: ['device-name', 'gamepad'],
+  },
+  {
+    id: 'wrong-way',
+    title: 'A wheel turns the wrong way or the robot drives crooked',
+    checks: [
+      {
+        do: 'Put the robot on blocks and push the left stick forward. Every wheel must turn forward. In the program, reverse the direction of each wheel that turns backward.',
+        part: 'motor',
+        source: 'sample',
+        quote: 'Keep testing until ALL the wheels move the robot forward when you push the left joystick forward.',
+      },
+      {
+        do: 'Start the motors one by one with the program Test Hardware. The wheel that turns must be the one that its name says. If another one turns, exchange the two plugs or the two names in the configuration.',
+        ...TEST_HARDWARE,
+        source: 'testHardware',
+        quote: 'Remember to also look at the physical robot and make sure your motors and servos are moving as expected.',
+        test: 'motor',
+        at: ['motor'],
+      },
+      { do: 'If you have mecanum wheels, look at the robot from above. The rollers on top of the wheels must form an X.', why: 'If they do not, exchange the left and the right wheel on each axle.', part: 'motor', source: 'sample', quote: 'a Mecanum drive must display an X roller-pattern when viewed from above', ours: true },
+      { do: 'Turn every wheel by hand and look for one that is hard to move.', part: 'motor', off: true },
+    ],
+    related: ['one-motor', 'position'],
+  },
+  {
+    id: 'position',
+    title: 'A motor runs at the wrong speed or misses its target position',
+    checks: [
+      {
+        do: 'Look at the encoder number in the program Test Hardware and turn the motor forward by hand. The number must grow. Nobody may touch the gamepad meanwhile, and keep your fingers away from gears and belts.',
+        why: 'If the number does not change, check the small encoder plug next to the motor plug.',
+        at: ['encoder'],
+        source: 'revEncoder',
+        quote: 'As a motor moves forward, its encoder value increases.',
+        ours: true,
+        test: 'sensor',
+      },
+      { do: 'In the configuration, check that the motor type is the motor you use.', part: 'driver', source: 'motorModes', quote: "it's VERY important to set the correct motor type for the motor in the Robot Configuration" },
+      { do: 'Plug encoders with many counts, such as the REV Through Bore, into port 0 or 3.', at: ['encoder 0', 'encoder 3'], source: 'hubTips', quote: 'should be placed on Ports 0 or 3 to ensure counts aren\'t missed' },
+      { do: 'With RUN_TO_POSITION, set the power to a positive number. The target decides the direction.', part: 'hub', source: 'motorModes', quote: 'in RUN_TO_POSITION mode, the value is intended to be unsigned' },
+    ],
+    related: ['wrong-way'],
+  },
+  {
+    id: 'servo',
+    title: 'A servo does not move, shakes or gets hot',
+    checks: [
+      { do: 'Move this servo with the program Test Hardware.', ...TEST_HARDWARE, test: 'servo', part: 'servo', ways: [['The servo moves well there, so look at the program', 'part/program']] },
+      ACTIVE_CONFIG,
+      { do: 'Check that the black, red and white wires match the symbols on the hub. Check the extension cables too.', at: ['servo'], source: 'wiring', quote: 'Be sure to match the black, red, and white wires with the color-coded symbols on the Hub.', off: true },
+      { do: 'If the servo is a strong one, leave the port next to it empty: use only 0, 2, 4 or only 1, 3, 5.', at: ['servo 0', 'servo 2', 'servo 4'], source: 'hubTips', quote: 'in order to maximize the power available to each servo', off: true },
+      { do: 'Take the arm off the servo, turn the robot on and try again. If the servo runs well now, the mechanism is too heavy or stuck.', part: 'servo', off: true, ways: [['The servo runs well without the arm', 'fix/stuck']] },
+      { do: 'Check the number in setPosition(). It must be between 0 and 1.', part: 'hub', source: 'common', quote: 'can only be passed a value from 0 to 1' },
+    ],
+    related: ['stuck'],
+  },
+  {
+    id: 'stuck',
+    title: 'An arm, lift or intake is stuck',
+    checks: [
+      { do: 'Stop the program. Do not push a stuck mechanism with motor power: a motor that cannot turn can burn out.', source: 'forumFrozen', quote: 'I made the motor stall (power the motor without allowing it to spin) for a crazy amount of time', note: true },
+      { do: 'Move the mechanism by hand and find the place where it stops. Hold a raised arm or lift: without power it can drop, and rubber bands can pull it.', source: 'safety', quote: 'Lower all raised robot mechanisms or devices that could drop down to a lower position on the robot.', ours: true, off: true },
+      { do: 'Look for a caught wire at the place where the mechanism stops. Tie the wire so that it cannot get there again.', source: 'wiring', quote: 'Prevent wires from moving into pinch points', ours: true, off: true },
+      { do: 'Look for a loose screw, a bent part, a slipped belt or a game piece.', off: true },
+      {
+        do: 'Lower the arm or lift all the way or let somebody hold it, and take off rubber bands. Then take the motor off the mechanism, turn the robot on and try the motor alone.',
+        why: 'Without the motor a raised mechanism drops. If the motor turns alone, the fault is in the mechanism.',
+        part: 'lift',
+        off: true,
+        ways: [['The motor does not turn alone either', 'fix/one-motor']],
+      },
+    ],
+  },
+  {
+    id: 'expansion-hub',
+    title: 'The Expansion Hub is missing or stops responding',
+    checks: [
+      { do: 'Look at the light on the Expansion Hub. If it is off, check the power cable from the Control Hub.', part: 'expansion', source: 'chartExpansion', quote: 'Check that the Expansion Hub is receiving power from the Control Hub.' },
+      { do: 'Push in the thin data cable between the two hubs. Then add a second one in the other pair of ports.', at: ['rs485'], source: 'hubTips', quote: 'you can use two data cables utilizing both ports to ensure that if one cable fails communications aren\'t lost', off: true },
+      { do: 'Try a new data cable.', why: 'Bad contact in this cable makes the hub come and go.', at: ['rs485'], source: 'forumExpansion', quote: 'the 3-wire data cable is the usual suspect for this kind of failure', off: true },
+      { do: 'Make a new configuration: scan and look whether the Expansion Hub appears. Save it under a new name and keep the old one.', why: 'Type every device name exactly as in the old configuration, because your program looks for these names. It takes time, so do not start it between two matches.', part: 'driver', source: 'chartExpansion', quote: 'Create a new configuration file.' },
+      { do: 'If its light stays off although it gets power, update its firmware with the REV Hardware Client.', part: 'expansion', source: 'revExpansion', quote: 'The LED on the Expansion Hub is not lighting up', laptop: true },
+    ],
+    related: ['static'],
+  },
+
+  // Camera and sensors
+  {
+    id: 'camera',
+    title: 'The camera is not found',
+    checks: [
+      { do: 'Plug the camera straight into the blue USB 3.0 port.', at: ['usb3'], source: 'webcam', quote: 'The UVC camera can plug directly into the USB 3.0 port on the REV Control Hub.' },
+      { do: 'Choose the camera in the program Test Hardware. After isAttached it must say true.', ...TEST_HARDWARE, test: 'sensor', part: 'camera', ways: [['It says true, so look at the program', 'part/program']] },
+      { do: 'Open Configure Robot on the Driver Station and press Scan. The camera must appear as Webcam 1.', part: 'driver', source: 'webcam', quote: 'should detect the webcam and give it a default name' },
+      { do: 'Check that your code uses the same camera name as the configuration.', part: 'hub', source: 'webcam', quote: 'If you change the webcam name, make sure your Op Modes refer to this new name.' },
+      ACTIVE_CONFIG,
+    ],
+    related: ['static'],
+  },
+  {
+    id: 'imu',
+    title: 'The robot loses its direction or the IMU shows zero',
+    checks: [
+      { do: 'Choose the IMU in the program Test Hardware and turn the robot on the floor. The numbers after Yaw Pitch Roll must change.', ...TEST_HARDWARE, test: 'sensor', part: 'hub', ways: [['The numbers change there, so look at the program', 'part/program']] },
+      I2C0,
+      {
+        do: 'Restart the robot. If the IMU works until the next hit, static electricity is a possible cause.',
+        why: 'If it keeps failing, write to REV: for a team on the forum they found a broken IMU and replaced the hub.',
+        source: 'forumImu',
+        quote: 'it sounds/seems a lot more like an ESD issue',
+        note: true,
+        ways: [['It works until the next hit', 'fix/static']],
+      },
+      { do: 'Check which hub the IMU is configured on. Newer Expansion Hubs have none.', part: 'expansion', source: 'revExpansion', quote: 'Expansion Hubs purchased AFTER December 2021 no longer include an internal IMU' },
+    ],
+    related: ['static'],
+  },
+  {
+    id: 'sensor',
+    title: 'A sensor shows zero or wrong numbers',
+    checks: [
+      { do: 'Choose the sensor in the program Test Hardware and move something in front of it. The numbers must change.', ...TEST_HARDWARE, test: 'sensor', part: 'sensor', ways: [['The numbers change there, so look at the program', 'part/program']] },
+      ACTIVE_CONFIG,
+      { do: 'Check that the sensor is in the right kind of port, and read which channel it needs.', at: ['i2c', 'digital', 'analog'], source: 'hubTips', quote: 'Some REV sensors are only designed to be configured and used on the N or N+1 channels', off: true },
+      { ...I2C0, do: 'If the sensor is in I2C port 0, move it to port 1, 2 or 3 and change the configuration.', why: 'The IMU inside the hub is connected to the same wires as port 0.', quote: 'Port 0 shares an I2C bus with the IMU' },
+      { do: 'Swap the sensor and its cable with ones that work, one at a time.', at: ['i2c', 'digital', 'analog'], off: true },
+    ],
+    related: ['static'],
+  },
+
+  // Program
+  {
+    id: 'device-name',
+    title: 'Error: unable to find a hardware device with the name',
+    checks: [
+      { do: 'Compare the name in the error with the name in the configuration, letter by letter. Capital letters matter.', part: 'driver', source: 'common', quote: 'The spelling is case sensitive, so the names must match exactly.' },
+      ACTIVE_CONFIG,
+    ],
+  },
+  {
+    id: 'not-in-list',
+    title: 'Our program is not in the list on the Driver Station',
+    checks: [
+      { do: 'If you program in Blocks, press Save Op Mode. Nothing is saved by itself. Then check in the list of programs that yours is marked as Enabled.', part: 'driver', source: 'blocks', quote: 'Only the SAVE operation will actually save the OpMode to a .blk file onto the device.' },
+      { do: 'If you program in Java, look at the lines above the class. It needs @TeleOp or @Autonomous there, and no @Disabled.', part: 'hub', source: 'opModes', quote: 'comment out this line to enable the OpMode and allow it to be run on the Robot Controller' },
+      { do: 'In OnBot Java press the button with the wrench and wait for the words Build succeeded. In Android Studio press Run.', why: 'One error in any file stops the build.', at: ['usbc'], source: 'onBot', quote: 'before you can execute your changes on the Robot Controller, you must first build the op mode', laptop: true },
+      { do: 'In an old project without @TeleOp and @Autonomous, check that the OpMode is registered.', part: 'hub', source: 'common', quote: 'If they created the OpMode but did not register it, it will not be visible on the Driver Station.' },
+    ],
+  },
+  {
+    id: 'red-error',
+    title: 'The program stops with a red error',
+    checks: [
+      { do: 'Read the red text on the Driver Station and note it down. It says what went wrong.', part: 'driver', source: 'common', quote: 'uncaught exception: Unable to find a hardware device with the name', ours: true, ways: [['It says that a hardware device was not found', 'fix/device-name']] },
+      { do: 'If the error says that a number is invalid, keep motor power between -1 and 1 and servo position between 0 and 1.', part: 'hub', source: 'common', quote: 'can only be passed a value from -1 to 1' },
+      {
+        do: 'Find in the log file which line of your program has the error. Join the Wi-Fi of the robot with a laptop and open http://192.168.43.1:8080 in the browser. Then press Manage and Download Logs.',
+        why: 'Look there for the name of your file with a number after it. The number is the line.',
+        part: 'hub',
+        source: 'revLogs',
+        quote: 'connecting to the Robot Controller Console allows downloading the logs through the manage tab',
+        laptop: true,
+        ways: [['I have the log file: read it here', 'box']],
+      },
+      { do: 'If the error says null, something in that line was used before it was created.', part: 'hub', source: 'common', quote: 'This error occurs when a method is called on an object that is null at the time of the call.' },
+    ],
+    related: ['device-name'],
+  },
+  {
+    id: 'moves-on-init',
+    title: 'The robot moves as soon as you press INIT',
+    checks: [
+      { do: 'Check that waitForStart() comes before the first command that moves something.', why: 'This is for a LinearOpMode and for Blocks. In a program with init() and loop(), nothing in init() may move.', part: 'hub', source: 'common', quote: 'it might start moving instantly as soon as the OpMode is selected' },
+    ],
+    related: ['drives-alone'],
+  },
+  {
+    id: 'wont-stop',
+    title: 'The robot does not stop, or the app hangs after STOP',
+    checks: [
+      { do: 'Turn the robot off with its main switch before anybody touches it.', part: 'switch', source: 'safety', quote: 'turn off the main power switch and unplug the battery', ours: true, note: true },
+      RESTART,
+      { do: 'Check every loop in the code. Each one needs opModeIsActive() in its condition.', why: 'This is for a LinearOpMode and for Blocks.', part: 'hub', source: 'common', quote: 'The correct way to prevent a runaway or unresponsive OpMode is to use an interruptible method as the loop condition, such as opModeIsActive()' },
+    ],
+    related: ['drives-alone', 'late'],
+  },
+  {
+    id: 'other',
+    title: 'Something else is wrong',
+    checks: [
+      RESTART,
+      { do: 'Swap in a fully charged battery.', why: CHARGER, part: 'battery', source: 'revGeneral', quote: 'ensure batteries and phones are charged before a match' },
+      {
+        do: 'Unplug everything except the power cable. Connect the battery again, add the parts back one at a time and test after each one. Turn the robot off before you plug in a part.',
+        at: ['motor', 'encoder', 'servo', 'i2c', 'digital', 'analog'],
+        source: 'revGeneral',
+        quote: 'eliminating failure points one at a time is critical to finding the root cause',
+        off: true,
+      },
+      { do: 'Update the software of both hubs with the REV Hardware Client.', at: ['usbc'], source: 'revGeneral', quote: 'Keeping the control system up to date ensures the best performance!', laptop: true, erases: true },
+    ],
+  },
+]
+
+export const problem = (id: string) => PROBLEMS.find((p) => p.id === id)
+
+/** `fault`: the problem that this light stands for. */
+type Light = { id: string; name: Text; color: string; blinks: boolean; means: Text; fault?: string; ways: [Text, string][] } & Pick<Check, 'source' | 'quote' | 'ours'>
+const EXPANSION: [Text, string] = ['This light is on the Expansion Hub', 'fix/expansion-hub']
+
+/** What the light on the Control Hub means, Robot Controller app 6.0 or newer. */
+export const LIGHTS: Light[] = [
+  { id: 'off', name: 'No light', color: '', blinks: false, means: 'Usually this means that the hub gets no power.', fault: 'no-power', ways: [EXPANSION] },
+  {
+    id: 'green',
+    name: 'Solid green',
+    color: 'green',
+    blinks: false,
+    means: 'The hub works and is ready to connect. Every 5 seconds the Control Hub blinks blue once and an Expansion Hub usually twice: this is normal. A single port can still be broken.',
+    source: 'startUp',
+    quote: 'The Control Hub is ready to pair with the Driver Station when the LED turns green. Note: the light blinks blue every ~5 seconds to indicate that the Control Hub is healthy.',
+    ways: [['Look at another part', ''], ['Look at the program', 'part/program']],
+  },
+  {
+    id: 'blue',
+    name: 'Solid blue',
+    color: 'blue',
+    blinks: false,
+    means: 'The hub has power, but the Robot Controller app on it does not answer. For the first 30 seconds this is normal. The light does not say why.',
+    source: 'revControl',
+    quote: 'A solid blue status LED indicates the Robot Controller is not communicating to the I/O of the Control Hub, but not what the root cause is.',
+    fault: 'solid-blue',
+    ways: [EXPANSION],
+  },
+  {
+    id: 'blink-blue',
+    name: 'Blinking blue',
+    color: 'blue',
+    blinks: true,
+    means: 'The hub has lost contact with the Robot Controller app. When the contact comes back, the blinking stops.',
+    source: 'revLights',
+    quote: 'Keep alive has timed out. Fault will clear when communication resumes.',
+    fault: 'blinking-blue',
+    ways: [EXPANSION],
+  },
+  { id: 'blink-orange', name: 'Blinking orange', color: 'orange', blinks: true, means: 'The hub gets less than 7 V. The battery is empty, or its power does not reach the hub.', source: 'revLights', quote: 'Battery Voltage is lower than 7V.', fault: 'blinking-orange', ways: [] },
+  {
+    id: 'blink-yellow',
+    name: 'Blinking yellow',
+    color: 'yellow',
+    blinks: true,
+    means: 'This is not a fault. Somebody held the button on the hub, and its Wi-Fi has changed to the 2.4 GHz band.',
+    source: 'revLights',
+    quote: 'Control Hub changed Wi-Fi Band to 2.4GHz after pressing the button',
+    ways: [['The robot does not connect now', 'fix/cannot-connect']],
+  },
+  {
+    id: 'blink-magenta',
+    name: 'Blinking magenta',
+    color: 'magenta',
+    blinks: true,
+    means: 'This is not a fault. Somebody held the button on the hub, and its Wi-Fi has changed to the 5 GHz band.',
+    source: 'revLights',
+    quote: 'Control Hub changed Wi-Fi Band to 5GHz after pressing the button',
+    ways: [['The robot does not connect now', 'fix/cannot-connect']],
+  },
+]
+
+/** The light that a problem is about. The AI also names lights themselves, as light/blue. */
+export const lightOf = (id: string) => LIGHTS.find((l) => id === `light/${l.id}` || id === l.fault)
+
+/** A program made in Android Studio is a part of the Robot Controller app. */
+export const ERASES = { source: 'appUpdate', quote: 'Android Studio users should NEVER update the RC App using anything but Android Studio!' } as const

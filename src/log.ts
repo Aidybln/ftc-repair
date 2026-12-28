@@ -1,0 +1,105 @@
+import { useEffect, useState } from 'react'
+import { PARTS, partOf } from './parts.ts'
+import { getLang, t, TABLES, type Text } from './t.ts'
+
+export type Repair = {
+  id: string
+  /** Day in the form 2026-12-28. */
+  date: string
+  problem: string
+  /** In English, like `fix`. The page translates both. */
+  title: string
+  /** The check that fixed the robot. Empty when nothing did. */
+  fix: string
+  note: string
+  /** From the first check to the fix. */
+  minutes?: number
+}
+
+const KEY = 'ftc-repair-log' // Other sites on the same github.io address share the storage, so the name must be ours.
+const FIELDS = ['id', 'date', 'problem', 'title', 'fix', 'note'] as const
+
+/** Takes only well-formed repairs. The file can come from anywhere. */
+export function parseLog(text: string): Repair[] {
+  const data: unknown = JSON.parse(text)
+  if (!Array.isArray(data)) throw new Error('not a list')
+  const repairs = data
+    .filter((r) => r && typeof r === 'object' && FIELDS.every((f) => typeof r[f] === 'string') && /^\d{4}-\d\d-\d\d$/.test(r.date) && !Number.isNaN(Date.parse(r.date)))
+    .map((r) => ({ ...Object.fromEntries(FIELDS.map((f) => [f, r[f]])), ...(r.minutes > 0 && r.minutes <= 180 && { minutes: Math.round(r.minutes) }) }) as Repair)
+  if (data.length && !repairs.length) throw new Error('no repairs in it')
+  return repairs
+}
+
+/** Repairs of another device join ours. The same repair is not added twice. Newest first. */
+export const mergeLogs = (ours: Repair[], theirs: Repair[]) =>
+  [...ours, ...theirs.filter((r) => !ours.some((o) => o.id === r.id))].sort((a, b) => b.date.localeCompare(a.date))
+
+export const findRepairs = (log: Repair[], query: string) => {
+  const words = query.toLowerCase().split(/\s+/)
+  return log.filter((r) => words.every((w) => `${r.date} ${showDate(r.date)} ${tr(r.title)} ${tr(r.fix)} ${r.note}`.toLowerCase().includes(w)))
+}
+
+const read = () => {
+  try {
+    return parseLog(localStorage.getItem(KEY) ?? '[]')
+  } catch {
+    return []
+  }
+}
+
+export type Change = (log: Repair[]) => Repair[]
+
+export function useLog() {
+  const [log, setLog] = useState(read)
+  useEffect(() => {
+    const other = (e: StorageEvent) => e.key === KEY && setLog(read())
+    addEventListener('storage', other)
+    return () => removeEventListener('storage', other)
+  }, [])
+  /** Starts from what is stored now: another tab may have saved a repair. False when the browser refuses to store: private mode or no space. */
+  const save = (change: Change) => {
+    const next = change(read())
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next))
+    } catch {
+      return false
+    }
+    setLog(next)
+    return true
+  }
+  return { log, save }
+}
+
+/** Local day, not UTC: a repair at 1 a.m. in Almaty belongs to that day. */
+export const today = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+export const showDate = (date: string) => new Date(`${date}T12:00`).toLocaleDateString({ en: 'en-GB', ru: 'ru-RU', kk: 'kk-KZ' }[getLang()], { day: 'numeric', month: 'short', year: 'numeric' })
+
+/** A stored English sentence in the language of the page. A log of another version can hold sentences that we do not know. */
+export const tr = (text: string) => (text in TABLES.ru ? t(text as Text) : text)
+
+const DAYS = 14
+const age = (date: string, now: string) => (Date.parse(now) - Date.parse(date)) / 86_400_000
+
+/** What the history says: how often each part broke, what keeps breaking, and how long a repair takes. Plain counting, no AI. */
+export function health(log: Repair[], now = today()) {
+  type Part = keyof typeof PARTS
+  const count = (repairs: Repair[]) => {
+    const counts: Partial<Record<Part, number>> = {}
+    for (const r of repairs) {
+      const part = partOf(r.problem)
+      if (part) counts[part] = (counts[part] ?? 0) + 1
+    }
+    return counts
+  }
+  const again = Object.entries(count(log.filter((r) => age(r.date, now) <= DAYS))).filter(([, n]) => n >= 3) as [Part, number][]
+  const fixed = log.filter((r) => r.fix)
+  const times = fixed.flatMap((r) => r.minutes ?? [])
+  return {
+    counts: count(log),
+    again: again.sort((a, b) => b[1] - a[1]),
+    fixed: fixed.length,
+    open: log.length - fixed.length,
+    minutes: times.length ? Math.round(times.reduce((a, b) => a + b) / times.length) : undefined,
+    days: DAYS,
+  }
+}
