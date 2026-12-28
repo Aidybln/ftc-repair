@@ -69,7 +69,7 @@ An earlier version used a 60 MB language model in the browser. An AI reviewer fo
 
 These words come before the AI, also while somebody is still typing: the robot goes dark, and the only link leads to a red page with the first steps. It is a plain list of rules in `src/danger.ts`, so that everybody can read and check it: a part of a person near a word of harm, a battery near a word of heat, and so on. "The finger of the claw is bent" and "no smoke" are no danger.
 
-We measured it with 420 sentences that a separate AI writer made without seeing the list: it caught 197 of 240 about danger (82 percent), with 8 false alarms among 180 harmless ones. Then it learned from the misses. An AI judge tried 29 more of its own: 24 were caught. Now all sentences in `scripts/danger.json` are right, and `npm test` keeps it so, but sentences with new words will still be missed. That is why the way to the red page stands at the top of every page, on a phone as "SOS".
+We measured it with 420 sentences that a separate AI writer made without seeing the list: it caught 197 of 240 about danger (82 percent), with 8 false alarms among 180 harmless ones. Then it learned from the misses. A second AI writer made harder ones, and the list learned again. At the end it got 126 sentences that it had never seen: it caught 41 of 63 about danger (65 percent), with 4 false alarms among 63. So about every third unusual sentence is still missed. All sentences in `scripts/danger.json` are right, and `npm test` keeps it so, but sentences with new words will still be missed. That is why the way to the red page stands at the top of every page, on a phone as "SOS".
 
 ## The robot shows the fault
 
@@ -87,7 +87,7 @@ It knows eleven kinds of messages that the FTC software writes when something go
 
 ## How we test it
 
-- `npm test`: the links between problems, parts and pages, the translations, the literal messages of the FTC software, more than 1000 sentences about danger and without it, the history, the moves of the robot.
+- `npm test`: the links between problems, parts and pages, the translations, the literal messages of the FTC software, more than 1500 sentences about danger and without it, the history, the moves of the robot.
 - Scripts open the site in Chrome in three languages and ten sizes from 320 to 1440 pixels and look for text that sticks out, names that cover each other and buttons that are too small. Others switch off the internet, the 3D graphics, the storage or the motion.
 - The way from the description of a fault to the saved repair also runs in the engines of Safari (WebKit) and Firefox.
 - AI reviewers with different tasks, see [FEEDBACK.md](FEEDBACK.md).
