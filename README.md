@@ -2,6 +2,8 @@
 
 **Open it: https://aidybln.github.io/ftc-repair/**
 
+[Short product description](PRODUCT.md) | [What people told us, and what we changed](FEEDBACK.md)
+
 A website that helps teams of the FIRST Tech Challenge to find out what is wrong with their robot. Tap a part of the 3D robot, choose a color of the status light, describe the fault in your own words or give the site the log file of the robot, and get checks one by one: what to do, where to look, and which official page says so. English, Russian and Kazakh. It works on a phone and, after the first visit, without internet, because teams may not bring their own Wi-Fi to an event.
 
 Made for challenge 1 (robot repair assistant) of the 4TUNA Hackathon, December 2026, by a student together with the AI assistant Claude.
@@ -16,6 +18,7 @@ React, TypeScript, Vite and Tailwind. There is no server: the build is a folder 
 | `src/parts.ts`, `src/words.ts` | Parts of the robot, words that the checks explain |
 | `src/text/ru.ts`, `src/text/kk.ts` | Translations. The English sentence is the key, so a missing one is a type error |
 | `src/match.ts`, `src/trained.json` | The AI that turns a description into problems |
+| `src/find.ts`, `src/All.tsx` | Search for a word in the checks, and the list of all problems |
 | `src/log-reader.ts`, `src/Box.tsx` | The black box: reads robotControllerLog.txt or driverStationLog.txt in the browser and plays it on the 3D robot |
 | `src/danger.ts` | Words about smoke, fire and injuries. They come before the AI, also while somebody is still typing, and lead to a safety page |
 | `src/Robot.tsx`, `src/robot.ts`, `src/robot/` | The 3D robot and the code that draws it |
@@ -43,12 +46,12 @@ npm run dev
 
 ## Where the advice comes from
 
-Every check carries one of four marks:
+The AI assistant Claude wrote the checks from the pages of FIRST and REV Robotics and from threads of the FTC forum. A script opens every page and looks for every quote on it (`npm run check-sources`). No FTC mentor has checked the advice yet. Every check carries one of four marks:
 
 - **Official**: the documentation of FIRST or REV Robotics says it. The check shows the quote and the link.
-- **Our conclusion from an official page**: the page speaks about this, but it does not name the step.
+- **Our conclusion from an official page**: the page speaks about this, but it does not name the step. The AI suggests it.
 - **Not verified, from the FTC forum**: a tip from a conversation, with the quote and the link.
-- **Not verified, our own advice**: we found no page about it.
+- **Not verified, suggested by AI**: we found no page about it.
 
 Quotes in pictures and PDF files cannot be read by the script. They are marked `byEye` in `src/problems.ts` and were compared by eye.
 
@@ -60,13 +63,13 @@ A small text classifier of our own with 160 thousand parameters, trained from ze
 
 The model only chooses from our list. It never writes advice. When it is not sure, the page says so.
 
-An earlier version used a 60 MB language model in the browser. A reviewer found it hardly better than a plain search by letters: the right problem came first in 75 against 74 of 85 questions. So it is gone.
+An earlier version used a 60 MB language model in the browser. An AI reviewer found it hardly better than a plain search by letters: the right problem came first in 75 against 74 of 85 questions. So it is gone.
 
 ## Smoke, fire and injuries
 
 These words come before the AI, also while somebody is still typing: the robot goes dark, and the only link leads to a red page with the first steps. It is a plain list of rules in `src/danger.ts`, so that everybody can read and check it: a part of a person near a word of harm, a battery near a word of heat, and so on. "The finger of the claw is bent" and "no smoke" are no danger.
 
-We measured it with 420 sentences that a separate AI writer made without seeing the list: it caught 197 of 240 about danger (82 percent), with 8 false alarms among 180 harmless ones. Then it learned from the misses. Now all 1078 sentences in `scripts/danger.json` are right, and `npm test` keeps it so, but sentences with new words will still be missed. That is why the red link stands on the first page all the time.
+We measured it with 420 sentences that a separate AI writer made without seeing the list: it caught 197 of 240 about danger (82 percent), with 8 false alarms among 180 harmless ones. Then it learned from the misses. An AI judge tried 29 more of its own: 24 were caught. Now all sentences in `scripts/danger.json` are right, and `npm test` keeps it so, but sentences with new words will still be missed. That is why the way to the red page stands at the top of every page, on a phone as "SOS".
 
 ## The robot shows the fault
 
@@ -80,7 +83,15 @@ The moves are drawings, not measurements. They show what a fault looks like, not
 
 ## The black box
 
-It knows eleven kinds of messages that the FTC software writes when something goes wrong: a device that is not in the configuration, an error of the program, a program that hangs, a lost Driver Station, a lost Expansion Hub, a missing camera, a device that gives no answer, low voltage, a hub that started again, a crash of the app and a log that breaks off. It cuts the log into starts of programs and plays each of them on the robot. Their wording comes from the source of the FTC software, versions 8.0 to 12.0 (a test holds the literal texts), and from 22 older logs that teams have attached to public questions: in 18 of these it found something. We have not had a log of the current season in our hands yet. It says what happened, not why, and it shows the robot's own words under every event. The picture must not claim more than the log: when a line does not say which hub had too little voltage, no light turns orange.
+It knows eleven kinds of messages that the FTC software writes when something goes wrong: a device that is not in the configuration, an error of the program, a program that hangs, a lost Driver Station, a lost Expansion Hub, a missing camera, a device that gives no answer, low voltage, a hub that started again, a crash of the app and a log that breaks off. It cuts the log into starts of programs and plays each of them on the robot. Their wording comes from the source of the FTC software, versions 8.0 to 12.0 (a test holds the literal texts), and from logs that teams have attached to public questions on GitHub: `scripts/logs.txt` lists 37 of them, and in 30 the reader finds something. We have not had a log of the current season in our hands yet. It says what happened, not why, and it shows the robot's own words under every event. The picture must not claim more than the log: when a line does not say which hub had too little voltage, no light turns orange.
+
+## How we test it
+
+- `npm test`: the links between problems, parts and pages, the translations, the literal messages of the FTC software, more than 1000 sentences about danger and without it, the history, the moves of the robot.
+- Scripts open the site in Chrome in three languages and ten sizes from 320 to 1440 pixels and look for text that sticks out, names that cover each other and buttons that are too small. Others switch off the internet, the 3D graphics, the storage or the motion.
+- The way from the description of a fault to the saved repair also runs in the engines of Safari (WebKit) and Firefox.
+- AI reviewers with different tasks, see [FEEDBACK.md](FEEDBACK.md).
+- Not tested yet: a phone in the hand (so far only windows of the same size), and the advice on a Control Hub in the hands of a team.
 
 ## What it cannot do
 
