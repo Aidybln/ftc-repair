@@ -1,0 +1,14 @@
+{
+  "name": "Solid Green, FTC robot repair",
+  "short_name": "Solid Green",
+  "description": "Tap the broken part of an FTC robot and get step-by-step checks with their official sources.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f1113",
+  "theme_color": "#0f1113",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
