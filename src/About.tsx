@@ -29,7 +29,7 @@ export function About() {
               { all: checks.length, official: kind('official'), based: kind('based'), forum: kind('forum'), own: kind('own') },
             )}
           </p>
-          <p>{t('The AI assistant Claude has written the checks from these pages. It can be wrong like any AI, so every check shows its source.')}</p>
+          <p>{t('The AI assistant Claude has written the checks, most of them from these pages. It can be wrong like any AI, so every check shows its source or says that it has none.')}</p>
           <p>{t('A script opens every page and looks for every quote on it. A few quotes stand in pictures and PDF files, so we compared them by eye.')}</p>
         </section>
         <section>
@@ -48,7 +48,7 @@ export function About() {
               { right: exam.all.sureRight, sure: exam.all.sure, first: percent(exam.real.first, exam.real.of), forumRight: exam.real.sureRight, forumSure: exam.real.sure, wrong: exam.others.sure, others: exam.others.of },
             )}
           </p>
-          <p>{t('A plain list of words looks for smoke, fire and injuries before the AI does, and opens a page with the first steps. It does not know every word, so the red link at the top of every page opens it too.')}</p>
+          <p>{t('A plain list of words looks for smoke, fire and injuries before the AI does, and opens a page with the first steps. In our last test it missed about every third unusual sentence, so the red link at the top of every page opens it too.')}</p>
         </section>
         <section>
           <h2>{t('What the site cannot do')}</h2>

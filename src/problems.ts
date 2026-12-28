@@ -50,13 +50,20 @@ export const SOURCES = {
   revReset: { name: 'REV Robotics, Wi-Fi reset', url: REV + 'managing-the-control-system/ch-wifi', official: true },
   revLogs: { name: 'REV Robotics, log files', url: REV + 'managing-the-control-system/downloading-log-file', official: true },
   revEncoder: { name: 'REV Robotics, encoder basics', url: REV + 'hello-robot-blocks/part-3/using-encoder', official: true },
+  revMecanum: { name: 'REV Robotics, mecanum wheels', url: 'https://docs.revrobotics.com/duo-build/mecanum-drivetrain-kit-mecanum-drivetrain/mecanum-wheel-setup-and-behavior', official: true },
+  revMotors: { name: 'REV Robotics, motors', url: 'https://docs.revrobotics.com/duo-build/motion/motors', official: true },
+  revServos: { name: 'REV Robotics, servos', url: 'https://docs.revrobotics.com/duo-build/motion/servos', official: true },
+  revWiring: { name: 'REV Robotics, wiring diagram', url: REV + 'menu/control-hub-gs/wiring-diagram', official: true },
+  revBattery: { name: 'REV Robotics, 12 V battery', url: TROUBLE + '12v-battery-best-practices-and-troubleshooting', official: true },
+  revHello: { name: 'REV Robotics, testing parts', url: REV + 'hello-robot-blocks/part-1', official: true },
+  revImu: { name: 'REV Robotics, IMU', url: REV + 'sensors/i2c/imu', official: true },
+  mentor: { name: 'FIRST Tech Challenge Mentor Manual', url: 'https://info.firstinspires.org/hubfs/web/program/ftc/ftc-mentor-manual.pdf', official: true, byEye: true },
   chartBlue: { name: 'REV Robotics, solid blue flowchart', url: TROUBLE + 'control-hub-troubleshooting#status-led-is-solid-blue-for-longer-than-30-seconds', official: true, byEye: true },
   chartConnect: { name: 'REV Robotics, connection flowchart', url: TROUBLE + 'control-hub-troubleshooting#driver-hub-wont-connect', official: true, byEye: true },
   chartExpansion: { name: 'REV Robotics, Expansion Hub flowchart', url: TROUBLE + 'expansion-hub-troubleshooting#issues-connecting-control-hub-to-an-expansion-hub', official: true, byEye: true },
   forumBlinking: { name: 'FTC forum, "Control Hub Light Only Blinking Blue"', url: FORUM + 'control-hub-light-only-blinking-blue-after-around-20-seconds/345', official: false },
   forumBlue: { name: 'FTC forum, "Control Hub Trouble (Solid Blue Light)"', url: FORUM + 'control-hub-trouble-solid-blue-light-please-help/426', official: false },
   forumVoltage: { name: 'FTC forum, "Voltage drops during Chassis Run"', url: FORUM + 'voltage-drops-during-chassis-run/983', official: false },
-  forumSticky: { name: 'FTC forum, "Robot Sticky movement"', url: FORUM + 'robot-sticky-movement/1053', official: false },
   forumJerky: { name: 'FTC forum, "Robot is jerky on startup"', url: FORUM + 'robot-is-jerky-on-startup/479', official: false },
   forumFrozen: { name: 'FTC forum, "How to unstick a frozen Gobilda motor?"', url: FORUM + 'how-to-unstick-a-frozen-gobilda-motor/1177', official: false },
   forumExpansion: { name: 'FTC forum, "Expansion Hub Randomly Stops Responding"', url: FORUM + 'expansion-hub-randomly-stops-responding/833', official: false },
@@ -152,7 +159,7 @@ const PLUGS: Check = {
   quote: 'check to make sure that power is not disrupted when the ends of the power cables that connect through the XT30 connectors are jiggled',
 }
 const PINS: Check = {
-  do: 'Look into the yellow plugs on the hub. One of them has metal pins, and each pin must have a thin gap in it.',
+  do: 'Look into the yellow plugs (XT30) on the hub. One of them has metal pins, and each pin must have a thin gap in it. A plug that sits loose can have pressed pins even if you see a gap.',
   why: 'Pins pressed flat lose contact. REV shows how to open them with a thin blade. Leave that to a mentor: it is easy to bend them too far.',
   at: ['battery'],
   source: 'revControl',
@@ -206,7 +213,7 @@ const TEST_HARDWARE: Omit<Check, 'do'> = {
   source: 'testCode',
   quote: 'This OpMode helps test the hardware in your robot configuration so that you can isolate wiring and mechanical problems from software ones.',
 }
-const CHARGER: Text = 'Charge the battery outside the robot. Never plug the charger into a hub: it destroys the hub.'
+const CHARGER: Text = 'Charge the battery outside the robot. Never plug the charger into a hub: it damages the hub, and in time the hub fails.'
 
 export const PROBLEMS: Problem[] = [
   // Power
@@ -218,19 +225,19 @@ export const PROBLEMS: Problem[] = [
       { ...PLUGS, do: 'Push both yellow power plugs in all the way. If one is loose, try another power cable first.', why: undefined, quote: 'If you do find a loose connection, first try replacing the cable' },
       {
         do: 'Unplug the battery and open the fuse holder on its red cable. If the metal strip in the yellow fuse is broken, look for bare or crushed wires first. Then put in a new 20 A fuse.',
-        why: 'A fuse blows because of a short circuit or a jammed motor. If the new one blows too, stop and get a mentor. Never take a fuse of more than 20 A: it protects the robot from fire.',
+        why: 'A fuse blows because of a short circuit or because motors and servos together draw too much current. If the new one blows too, stop and get a mentor. Never take a fuse of more than 20 A: it protects the robot from fire.',
         part: 'battery',
         source: 'batteryCare',
         quote: 'Always make sure your main battery fuse is replaced with the proper fuse (20A for FIRST Tech Challenge)',
       },
-      { do: 'Swap the power cable and then the main switch for ones that work, one at a time.', part: 'switch', source: 'wiring', quote: 'supply 12V from the fused battery, through a power switch, into a REV Expansion Hub', ours: true, off: true },
+      { do: 'Swap the power cable and then the main switch for ones that work, one at a time.', part: 'switch', source: 'revBattery', quote: 'Is the XT30 connector damaged or loose? Be sure to check all connections!', ours: true, off: true },
       { ...PINS, source: 'revPlug', quote: "If you are having issues with your robot not receiving power, your XT30 connector's pins may be compressed" },
       {
         do: 'Together with a mentor, measure the voltage with a multimeter: at the battery plug, after the main switch, at the yellow plug on the hub.',
-        why: 'The fault is before the first place without 12 V. The two metal tips must never touch each other.',
+        why: 'The fault is before the first place without 12 V. No voltage at the battery plug usually means a blown fuse. The two metal tips must never touch each other.',
         part: 'switch',
-        source: 'wiring',
-        quote: 'supply 12V from the fused battery, through a power switch, into a REV Expansion Hub',
+        source: 'batteryCare',
+        quote: 'If you find that your battery’s voltage suddenly drops to zero (when tested using a battery tester or multimeter) it’s probably because you’ve blown your battery’s in-line fuse.',
         ours: true,
       },
     ],
@@ -388,8 +395,8 @@ export const PROBLEMS: Problem[] = [
     title: 'The robot reacts late or keeps moving after you let go of the stick',
     checks: [
       PING,
-      { do: 'Search the driving loop for a sleep() or a second loop inside it. The robot cannot read the gamepad while it waits there.', source: 'forumSticky', quote: 'This is often the effect of a sleep() command or a while loop that has been added.' },
-      { do: 'Think about what changed in the code since it last worked, and try the older version.', source: 'forumSticky', quote: 'you possibly added code that has significantly lengthened the time it takes to loop through your code' },
+      { do: 'Search the driving loop for a sleep() or a second loop inside it. The robot cannot read the gamepad while it waits there.', source: 'wireless', quote: 'it is blocked in a portion of an improperly written OpMode', ours: true },
+      { do: 'Try the last working version of the program. If the robot is quick again, look at what has changed in the code since then.', source: 'mentor', quote: 'A copy of the last working version should always be available, in case of a broken program.', ours: true },
       { do: 'Look for two if statements that set the same motor. One of them can undo the other.', source: 'forumJerky', quote: 'more than one “if” statement that can possibly control the same piece of hardware' },
     ],
     related: ['drops-out'],
@@ -400,7 +407,7 @@ export const PROBLEMS: Problem[] = [
     id: 'gamepad',
     title: 'The gamepad does nothing',
     checks: [
-      { do: 'Hold START and press A for driver 1, or START and B for driver 2.', why: 'On a PlayStation gamepad OPTIONS is START, the cross is A and the circle is B: so the FTC software reads them.', pad: ['start', 'a', 'b'], source: 'common', quote: 'To designate a gamepad as driver #1, press the START button and the A (green) button' },
+      { do: 'Hold START and press A for driver 1, or START and B for driver 2.', why: 'On a PlayStation gamepad use OPTIONS for START, the cross for A and the circle for B. The FTC software treats them as the same buttons.', pad: ['start', 'a', 'b'], source: 'common', quote: 'To designate a gamepad as driver #1, press the START button and the A (green) button' },
       { do: 'Unplug the gamepad and plug it in again, above all when the Driver Hub was asleep. Then press START and A again.', pad: ['start', 'a'], source: 'driverTips', quote: 'this requires you to unplug and replug the gamepads from the REV Driver Hub before you can use them again' },
       {
         do: 'Press the buttons in the program Test Gamepad. On the Driver Station open the menu, then Utility OpModes. It shows every button that arrives.',
@@ -412,11 +419,10 @@ export const PROBLEMS: Problem[] = [
       },
       {
         do: 'Press a button and look at the gamepad icon in the top right corner of the Driver Station.',
-        why: 'Green means that the app gets the button. Orange means that it does not know this gamepad and can mix up the buttons.',
+        why: 'Green means that the app gets the button. Orange, since version 12.0 of the FTC software, means that it does not know this gamepad and can mix up the buttons.',
         part: 'driver',
-        source: 'gamepads',
-        quote: 'will be orange if the assigned gamepad is not recognized',
-        ours: true,
+        source: 'common',
+        quote: 'icon in the upper right-hand corner of the Driver Station main screen will be highlighted in green',
       },
       { do: 'If the gamepad has its own battery, charge it.', part: 'gamepad', source: 'gamepads', quote: 'Some gamepads can disconnect from the Driver Station when below 50% charge' },
       { do: 'With a Logitech F310 and an SDK older than 9.1, set the switch on the bottom of the gamepad to X.', part: 'gamepad', source: 'common', quote: 'make sure the switch on the bottom of the gamepad is set to the "X" position' },
@@ -453,7 +459,7 @@ export const PROBLEMS: Problem[] = [
     title: 'The Driver Hub turns off by itself or does not charge',
     checks: [
       { do: 'Open the battery door. If the battery can move, put folded paper or tape at the end away from the metal contacts, so that it pushes the battery onto them.', why: 'Never cover the contacts.', source: 'revDriver', quote: 'use a small piece of folded paper or a few layers of tape to provide a more secure connection' },
-      { do: 'Use the charger that came with the Driver Hub.', source: 'revDriver', quote: 'using the charger that was shipped with the Driver Hub is the simplest way to confirm that' },
+      { do: 'Use the charger that came with the Driver Hub. If you do not have it, take a charger without Power Delivery (PD).', source: 'revDriver', quote: 'using the charger that was shipped with the Driver Hub is the simplest way to confirm that' },
       { do: 'Unplug the charger from the Driver Hub and plug it in again.', source: 'revDriver', quote: 'Unplugging and replugging in the charger from the Driver Hub may resolve some symptoms' },
       {
         do: 'If it does not turn on or charge at all, charge it for 5 minutes, unplug it for a moment and plug it in again. Repeat this 4 or 5 times.',
@@ -472,8 +478,9 @@ export const PROBLEMS: Problem[] = [
     checks: [
       { do: 'Start this motor with the program Test Hardware.', ...TEST_HARDWARE, test: 'motor', part: 'motor', ways: [['The motor turns there, so look at the program', 'part/program']] },
       ACTIVE_CONFIG,
-      { do: 'Follow the cable of the motor and look for a loose plug or a wire caught between moving parts.', part: 'motor', source: 'wiring', quote: 'Prevent wires from moving into pinch points', ours: true, off: true },
+      { do: 'Follow the cable of the motor and pull gently on each plug to find a loose one. Look for a wire caught between moving parts.', part: 'motor', source: 'revWiring', quote: 'Double-check your wiring with a smart tug before every practice and match to ensure all connections are secure.', ours: true, off: true },
       {
+        source: 'revHello', quote: 'when testing a component there may be multiple points of failure such as the port, wire, program, or device itself', ours: true,
         do: 'Plug this motor, with its encoder plug too, into the port of a motor that works. Turn the robot on and start only this port with Test Hardware. If the motor still does not turn, the motor or its cable is bad.',
         why: 'If it turns now, look at the old port, the configuration or the code. Put the plugs back afterwards.',
         at: ['motor', 'encoder'],
@@ -489,7 +496,7 @@ export const PROBLEMS: Problem[] = [
     id: 'no-motors',
     title: 'The robot is connected, but no motor turns',
     checks: [
-      { do: 'Read the battery voltage on the Driver Station. If it is under 10 V, swap the battery.', part: 'driver', source: 'sag', quote: 'avoid letting your batteries drain below 10V steady-state, definitely never below 9V!' },
+      { do: 'Read the battery voltage on the Driver Station. If it is under 10 V, swap the battery.', part: 'driver', source: 'sag', quote: 'avoid letting your batteries drain below 10V steady-state, definitely never below 9V!', ours: true },
       {
         do: 'Start the motors one by one with the program Test Hardware.',
         ...TEST_HARDWARE,
@@ -529,7 +536,7 @@ export const PROBLEMS: Problem[] = [
         test: 'motor',
         at: ['motor'],
       },
-      { do: 'If you have mecanum wheels, look at the robot from above. The rollers on top of the wheels must form an X.', why: 'If they do not, exchange the left and the right wheel on each axle.', part: 'motor', source: 'sample', quote: 'a Mecanum drive must display an X roller-pattern when viewed from above', ours: true },
+      { do: 'If you have mecanum wheels, look at the robot from above. The rollers on top of the wheels must form an X.', why: 'If they do not, check the wheels on each side: one must be a left wheel and one a right wheel.', part: 'motor', source: 'revMecanum', quote: 'look from the top down on the drivetrain. Following diagonal lines created from the angle of the rollers should form an "X"' },
       { do: 'Turn every wheel by hand and look for one that is hard to move.', part: 'motor', off: true },
     ],
     related: ['one-motor', 'position'],
@@ -561,7 +568,7 @@ export const PROBLEMS: Problem[] = [
       ACTIVE_CONFIG,
       { do: 'Check that the black, red and white wires match the symbols on the hub. Check the extension cables too.', at: ['servo'], source: 'wiring', quote: 'Be sure to match the black, red, and white wires with the color-coded symbols on the Hub.', off: true },
       { do: 'If the servo is a strong one, leave the port next to it empty: use only 0, 2, 4 or only 1, 3, 5.', at: ['servo 0', 'servo 2', 'servo 4'], source: 'hubTips', quote: 'in order to maximize the power available to each servo', off: true },
-      { do: 'Take the arm off the servo, turn the robot on and try again. If the servo runs well now, the mechanism is too heavy or stuck.', part: 'servo', off: true, ways: [['The servo runs well without the arm', 'fix/stuck']] },
+      { do: 'Take the arm off the servo, turn the robot on and try again. If the servo runs well now, the mechanism is too heavy or stuck.', part: 'servo', source: 'revServos', quote: 'a servo can stall when a mechanism needs to hold something or a heavy object blocked the path of the servo motion', ours: true, off: true, ways: [['The servo runs well without the arm', 'fix/stuck']] },
       { do: 'Check the number in setPosition(). It must be between 0 and 1.', part: 'hub', source: 'common', quote: 'can only be passed a value from 0 to 1' },
     ],
     related: ['stuck'],
@@ -570,11 +577,12 @@ export const PROBLEMS: Problem[] = [
     id: 'stuck',
     title: 'An arm, lift or intake is stuck',
     checks: [
-      { do: 'Stop the program. Do not push a stuck mechanism with motor power: a motor that cannot turn can burn out.', source: 'forumFrozen', quote: 'I made the motor stall (power the motor without allowing it to spin) for a crazy amount of time', note: true },
+      { do: 'Stop the program. Do not push a stuck mechanism with motor power: a motor that cannot turn can burn out.', source: 'revMotors', quote: 'When the motor is producing more waste heat than the motor body is capable of dissipating the motor will eventually overheat and fail.', ours: true, note: true },
       { do: 'Move the mechanism by hand and find the place where it stops. Hold a raised arm or lift: without power it can drop, and rubber bands can pull it.', source: 'safety', quote: 'Lower all raised robot mechanisms or devices that could drop down to a lower position on the robot.', ours: true, off: true },
-      { do: 'Look for a caught wire at the place where the mechanism stops. Tie the wire so that it cannot get there again.', source: 'wiring', quote: 'Prevent wires from moving into pinch points', ours: true, off: true },
-      { do: 'Look for a loose screw, a bent part, a slipped belt or a game piece.', off: true },
+      { do: 'Look for a caught wire at the place where the mechanism stops. Tie the wire so that it cannot get there again.', source: 'wiring', quote: 'An unconstrained wire is likely to get caught and pulled as one component moves past another.', ours: true, off: true },
+      { do: 'Check that all nuts and bolts are tight and that no metal is bent or in the way. Look for a slipped belt or a game piece too.', source: 'mentor', quote: 'After each match, ensure that all nuts and bolts are tight, that metal is not bent or impairing motion, and that all wires are still firmly attached.', ours: true, off: true },
       {
+        source: 'safety', quote: 'Relieve any compressed or stretched springs or tubing.', ours: true,
         do: 'Lower the arm or lift all the way or let somebody hold it, and take off rubber bands. Then take the motor off the mechanism, turn the robot on and try the motor alone.',
         why: 'Without the motor a raised mechanism drops. If the motor turns alone, the fault is in the mechanism.',
         part: 'lift',
@@ -616,11 +624,12 @@ export const PROBLEMS: Problem[] = [
       { do: 'Choose the IMU in the program Test Hardware and turn the robot on the floor. The numbers after Yaw Pitch Roll must change.', ...TEST_HARDWARE, test: 'sensor', part: 'hub', ways: [['The numbers change there, so look at the program', 'part/program']] },
       I2C0,
       {
-        do: 'Restart the robot. If the IMU works until the next hit, static electricity is a possible cause.',
-        why: 'If it keeps failing, write to REV: for a team on the forum they found a broken IMU and replaced the hub.',
-        source: 'forumImu',
-        quote: 'it sounds/seems a lot more like an ESD issue',
-        note: true,
+        do: 'Push the battery plug in all the way and swap in a charged battery. Then update the operating system of the Control Hub to version 1.1.4 or newer.',
+        why: 'A hit with static electricity, a loose battery plug or low voltage can reset the IMU. The update makes this rarer. If it keeps failing, write to REV.',
+        source: 'revImu',
+        quote: 'Unexpected IMU Resets have also occurred due to poor battery connection or low voltage',
+        laptop: true,
+        erases: true,
         ways: [['It works until the next hit', 'fix/static']],
       },
       { do: 'Check which hub the IMU is configured on. Newer Expansion Hubs have none.', part: 'expansion', source: 'revExpansion', quote: 'Expansion Hubs purchased AFTER December 2021 no longer include an internal IMU' },
@@ -635,7 +644,7 @@ export const PROBLEMS: Problem[] = [
       ACTIVE_CONFIG,
       { do: 'Check that the sensor is in the right kind of port, and read which channel it needs.', at: ['i2c', 'digital', 'analog'], source: 'hubTips', quote: 'Some REV sensors are only designed to be configured and used on the N or N+1 channels', off: true },
       { ...I2C0, do: 'If the sensor is in I2C port 0, move it to port 1, 2 or 3 and change the configuration.', why: 'The IMU inside the hub is connected to the same wires as port 0.', quote: 'Port 0 shares an I2C bus with the IMU' },
-      { do: 'Swap the sensor and its cable with ones that work, one at a time.', at: ['i2c', 'digital', 'analog'], off: true },
+      { do: 'Swap the sensor and its cable with ones that work, one at a time.', at: ['i2c', 'digital', 'analog'], source: 'revHello', quote: 'when testing a component there may be multiple points of failure such as the port, wire, program, or device itself', ours: true, off: true },
     ],
     related: ['static'],
   },

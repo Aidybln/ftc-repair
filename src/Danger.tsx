@@ -19,7 +19,7 @@ const SAFETY: Record<'fire' | 'hurt', { title: Text; steps: Text[]; quote: strin
     steps: [
       'Hold a raised arm or lift so that it cannot drop. Turn off the main switch.',
       'Call an adult now.',
-      'If a hand or hair is caught, do not pull. Unplug the battery. Then an adult moves the mechanism back slowly by hand. If it does not move easily, take it apart.',
+      'If a hand or hair is caught, do not pull. Unplug the battery. Then an adult moves the mechanism back slowly by hand. If it does not move easily, the adult takes it apart.',
       'After an electric shock from a charger or a socket, cut the power before you touch the person.',
       'If liquid from a battery is on the skin, wash it off at once with a lot of water. Then see a doctor.',
       'If the injury is serious, call an ambulance: in Kazakhstan 103 or 112.',
