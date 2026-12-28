@@ -23,7 +23,7 @@ export const ButtonLink = ({ look = 'other', className = '', ...props }: Compone
 )
 
 /** A list of big links under each other. While one with `act` is pointed at, the robot shows this fault, then `rest` again. */
-export const Rows = ({ rows, rest }: { rows: { href: string; text: string; strong?: boolean; note?: string; act?: string }[]; rest?: string }) => {
+export const Rows = ({ rows, rest }: { rows: { href: string; text: string; strong?: boolean; note?: string; hint?: string; act?: string }[]; rest?: string }) => {
   const acts = rows.some((r) => r.act)
   // A row that vanishes under the mouse does not say that the mouse has left.
   useEffect(() => (acts ? () => readyRobot()?.play(rest) : undefined), [acts, rest])
@@ -35,6 +35,7 @@ export const Rows = ({ rows, rest }: { rows: { href: string; text: string; stron
         <a href={r.href} {...show(r.act)} className={`flex min-h-14 flex-col justify-center py-3.5 text-xl leading-snug hover:text-go ${r.strong === false ? '' : 'font-semibold'}`}>
           {r.text}
           {r.note && <span className="text-base font-normal text-warn">{r.note}</span>}
+          {r.hint && <span className="text-base font-normal text-soft">{r.hint}</span>}
         </a>
       </li>
     ))}
@@ -66,9 +67,9 @@ export function SourceLink({ of }: { of: Pick<Check, 'source' | 'quote'> }) {
 /** How sure a check is, in a few words. What is not verified is yellow and says so. */
 const MARK: Record<ReturnType<typeof proof>, { name: Text; about?: Text }> = {
   official: { name: 'Official' },
-  based: { name: 'Our conclusion from an official page', about: 'The page speaks about this, but it does not name this step.' },
+  based: { name: 'Our conclusion from an official page', about: 'The page speaks about this, but it does not name this step. The AI that helped to write this site suggests it.' },
   forum: { name: 'Not verified, from the FTC forum', about: 'This is a tip from a conversation on the forum, not from the documentation.' },
-  own: { name: 'Not verified, our own advice', about: 'We found no official page about this step. Ask a mentor if you are not sure.' },
+  own: { name: 'Not verified, suggested by AI', about: 'We found no official page about this step. Ask a mentor if you are not sure.' },
 }
 export const Mark = ({ of }: { of: Pick<Check, 'source' | 'ours'> }) => {
   const sure = proof(of)
@@ -94,6 +95,23 @@ export function Evidence({ of }: { of: Pick<Check, 'source' | 'quote' | 'ours'> 
     </div>
   )
 }
+
+/** The way to tell us what is wrong. `about`: the page that it is about, in English. The questions are in English too, answers can be in any language. */
+export const Feedback = ({ about, className = '' }: { about: string; className?: string }) => (
+  <p className={`text-base text-soft ${className}`}>
+    <a
+      href={`${CODE}/issues/new?title=${encodeURIComponent(`Feedback: ${about}`)}&body=${encodeURIComponent('Our robot: \nWhat we typed or opened: \nWhat the site said: \nWhat is wrong, missing or unclear: \n\nMay we quote you with the number of your team? ')}`}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4"
+    >
+      {t('Is something wrong or missing here? Tell us')}
+    </a>
+    <br />
+    {t('This opens GitHub. Without an account, write to the person who sent you this site.')}
+  </p>
+)
+export const CODE = 'https://github.com/Aidybln/ftc-repair'
 
 /** A status light. A blinking one blinks once a second, or is half full when the user asked for less motion. */
 export const Bulb = ({ light, className = '' }: { light: { color: string; blinks: boolean }; className?: string }) => (

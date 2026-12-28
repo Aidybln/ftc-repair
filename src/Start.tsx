@@ -1,5 +1,7 @@
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react'
+import { Found } from './All.tsx'
 import { danger } from './danger.ts'
+import { findChecks } from './find.ts'
 import { Hub } from './Hub.tsx'
 import { type Repair, showDate, tr } from './log.ts'
 import { inLog } from './log-reader.ts'
@@ -11,7 +13,7 @@ import { Robot } from './Robot.tsx'
 import { PART_IDS, readyRobot } from './robot.ts'
 import { go, link } from './route.ts'
 import { t, type Text } from './t.ts'
-import { Bulb, Button, ButtonLink, Evidence, Rows, STAGE, useMedia, Ways, WIDE } from './ui.tsx'
+import { Bulb, Button, Evidence, Rows, STAGE, useMedia, Ways, WIDE } from './ui.tsx'
 
 /** Under this the first guess of the AI was right in only half of the test questions, over it in nine of ten (npm run ai). So it says that it is not sure. */
 const SURE = 0.7
@@ -22,6 +24,8 @@ export function Start({ view, id, log }: { view: string; id: string; log: Repair
   const chosen = view === 'light' ? LIGHTS.find((l) => l.id === id) : undefined
   const query = view === 'find' ? id : ''
   const found = query ? rank(query).slice(0, 3) : []
+  // Few words, or an AI that is not sure: somebody may look for a word and not for a fault.
+  const inChecks = query && (query.trim().split(/\s+/).length < 4 || !(found[0]?.score >= SURE)) ? findChecks(query).filter((c) => !found.some((m) => m.id === c.problem.id)).slice(0, 5) : []
   const open = !!(part || chosen || query)
   const beside = open ? 'hidden' : ''
   const wide = useMedia(WIDE)
@@ -76,6 +80,7 @@ export function Start({ view, id, log }: { view: string; id: string; log: Repair
                 </a>
               ) : fault ? (
                 <a href={answer(fault).href} className="py-2 text-lg font-semibold text-go underline underline-offset-4">
+                  <span className="mr-1.5 inline-block font-normal text-ink">{t('A guess of our AI:')} </span>
                   {answer(fault).text}
                 </a>
               ) : (
@@ -100,12 +105,10 @@ export function Start({ view, id, log }: { view: string; id: string; log: Repair
             rows={[
               { href: link('box'), text: t('Read the log of the robot') },
               { href: link('part', 'program'), text: t('A problem in the program') },
+              { href: link('all'), text: t('All problems') },
               { href: link('fix', 'other'), text: t('Something else is wrong') },
             ]}
           />
-          <ButtonLink look="text" href={link('danger', 'fire')} className="mt-3 text-bad lg:hidden">
-            {t('Smoke, fire or an injury')}
-          </ButtonLink>
           {saved && <p className="mt-4 text-base text-soft">{t('The site is saved on this device and opens without internet.')}</p>}
         </section>
       </div>
@@ -143,10 +146,20 @@ export function Start({ view, id, log }: { view: string; id: string; log: Repair
           </Sheet>
         )}
         {query && (
-          <Sheet key={query} title={t(!found.length ? 'Nothing in our list is close to these words' : found[0].score < SURE ? 'Cone 160K is not sure' : found.length > 1 ? 'Cone 160K thinks it is one of these' : 'Cone 160K thinks it is this')}>
-            <p className="mt-3 text-soft">{t(found.length ? 'Cone 160K is our own AI. It guesses from your words, it does not diagnose.' : 'Try other words, or go through the general checks.')}</p>
+          <Sheet key={query} title={t(!found.length ? (inChecks.length ? 'These words stand in the checks' : 'Nothing in our list is close to these words') : found[0].score < SURE ? 'Cone 160K is not sure' : found.length > 1 ? 'Cone 160K thinks it is one of these' : 'Cone 160K thinks it is this')}>
+            {(found.length > 0 || !inChecks.length) && <p className="mt-3 text-soft">{t(found.length ? 'Cone 160K is our own AI. It guesses from your words, it does not diagnose.' : 'Try other words, or go through the general checks.')}</p>}
             <div className="mt-5">
-              <Rows rest={act} rows={[...found.map((m) => answer(m.id)), { href: link('fix', 'other'), text: t('None of these: general checks'), strong: false }]} />
+              {found.length > 0 && <Rows rest={act} rows={found.map((m) => answer(m.id))} />}
+              {found.length > 0 && inChecks.length > 0 && <h3 className="mt-8 mb-2 text-lg text-soft">{t('These words stand in the checks')}</h3>}
+              {inChecks.length > 0 && <Found checks={inChecks} rest={act} />}
+              <div className="-mt-px">
+                <Rows
+                  rows={[
+                    { href: link('fix', 'other'), text: t('None of these: general checks'), strong: false },
+                    { href: link('all'), text: t('All problems'), strong: false },
+                  ]}
+                />
+              </div>
             </div>
             <div className="mt-8">{search}</div>
           </Sheet>

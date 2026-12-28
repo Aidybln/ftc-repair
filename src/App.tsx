@@ -1,5 +1,6 @@
 import { Component, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { About } from './About.tsx'
+import { All } from './All.tsx'
 import { Box } from './Box.tsx'
 import { danger } from './danger.ts'
 import { Danger } from './Danger.tsx'
@@ -102,23 +103,26 @@ export default function App() {
           </button>
         </p>
       )}
-      <header className="flex min-h-16 flex-wrap items-center gap-x-1 px-4.5 lg:min-h-22 lg:gap-x-3 lg:px-10">
+      <header className="flex min-h-16 flex-wrap items-center gap-x-1 px-4.5 max-lg:text-base lg:min-h-22 lg:gap-x-3 lg:px-10">
         <a href="#/" className="mr-auto flex min-h-11 min-w-11 items-center gap-3 text-xl font-bold">
           <svg viewBox="0 0 24 24" className="size-8 shrink-0" aria-hidden>
             <rect width="24" height="24" rx="4" fill="#2a2e34" />
             <circle cx="12" cy="12" r="6" fill="#1fdb74" />
           </svg>
-          <span className="max-[27rem]:sr-only">Solid Green</span>
+          <span className="max-sm:sr-only">Solid Green</span>
         </a>
         <a href={link('danger', 'fire')} aria-current={alarm && 'page'} className="flex min-h-11 items-center px-3 font-semibold whitespace-nowrap text-bad underline-offset-8 hover:underline aria-[current]:underline max-lg:hidden">
           {t('Smoke, fire or an injury')}
         </a>
+        <a href={link('danger', 'fire')} aria-label={t('Smoke, fire or an injury')} aria-current={alarm && 'page'} className="flex min-h-11 items-center rounded border-2 border-bad px-2 font-bold text-bad lg:hidden">
+          SOS
+        </a>
         {(['log', 'about'] as const).map((to) => (
-          <a key={to} href={`#/${to}`} aria-current={page === to ? 'page' : undefined} className="flex min-h-11 items-center px-1.5 whitespace-nowrap underline-offset-8 min-[24rem]:px-2.5 hover:underline aria-[current]:underline lg:px-3">
+          <a key={to} href={`#/${to}`} aria-current={page === to ? 'page' : undefined} className="flex min-h-11 items-center px-1 whitespace-nowrap underline-offset-8 min-[24rem]:px-2 hover:underline aria-[current]:underline lg:px-3">
             {t(to === 'log' ? 'History' : 'About')}
           </a>
         ))}
-        <select aria-label={t('Language')} value={lang} onChange={(e) => choose(e.target.value as Lang)} className="ml-1 h-11 min-w-20 rounded border-2 border-edge bg-ground px-2 font-semibold">
+        <select aria-label={t('Language')} value={lang} onChange={(e) => choose(e.target.value as Lang)} className="h-11 rounded border-2 border-edge bg-ground px-2 font-semibold max-lg:w-13 max-lg:appearance-none max-lg:text-center lg:ml-1 lg:min-w-20">
           {Object.entries(LANGS).map(([code, name]) => (
             <option key={code} value={code} lang={code}>
               {name}
@@ -136,6 +140,8 @@ export default function App() {
           <Log log={log} save={save} />
         ) : page === 'box' ? (
           <Box />
+        ) : page === 'all' ? (
+          <All />
         ) : page === 'about' ? (
           <About />
         ) : (

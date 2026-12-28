@@ -8,7 +8,7 @@ import { Robot } from './Robot.tsx'
 import { go, leave, link } from './route.ts'
 import { Lights } from './Start.tsx'
 import { t, type Text } from './t.ts'
-import { Button, ButtonLink, Evidence, Mark, Rows, SourceLink, STAGE, Ways } from './ui.tsx'
+import { Button, ButtonLink, Evidence, Feedback, Mark, Rows, SourceLink, STAGE, Ways } from './ui.tsx'
 import { wordsIn } from './words.ts'
 
 type Result = 'no' | 'skipped' | 'done'
@@ -69,7 +69,7 @@ export function Guide({ p, step, fixed, log, save }: Props) {
   const before = log.find((r) => r.problem === p.id && r.fix)
   const home = partOf(p.id)
 
-  if (fixed && check) return <Fixed fix={check.do} add={add} finish={work.clear} />
+  if (fixed && check) return <Fixed id={p.id} fix={check.do} add={add} finish={work.clear} />
   const [action, details] = check ? split(t(check.do)) : ['', '']
   // Where to look: ports on the hub or buttons on the gamepad. The first check begins with the robot that shows the fault, so there the drawing stands under the text.
   const drawing = (check?.pad || check?.at) && <Drawing check={check} light={lightOf(p.id)} />
@@ -132,7 +132,7 @@ export function Guide({ p, step, fixed, log, save }: Props) {
               <Lights />
             </div>
           )}
-          <div className="mt-8 flex flex-wrap gap-2 docked:fixed docked:inset-x-0 docked:bottom-0 docked:z-10 docked:border-t docked:border-line docked:bg-ground docked:px-4.5 docked:pt-2.5 docked:pb-[max(0.625rem,env(safe-area-inset-bottom))] docked:[&>*]:px-2.5 docked:[&>*]:text-base">
+          <div className="mt-8 flex flex-wrap gap-2 docked:fixed docked:inset-x-0 docked:bottom-0 docked:z-10 docked:border-t docked:border-line docked:bg-ground docked:px-4.5 docked:pt-2.5 docked:pb-[max(0.625rem,env(safe-area-inset-bottom))] docked:[&>*]:px-1.5 docked:[&>*]:text-base">
             {check.note ? (
               <Button look="main" onClick={() => answer('done')} className="docked:flex-1">
                 {t('Done, next check')}
@@ -159,6 +159,7 @@ export function Guide({ p, step, fixed, log, save }: Props) {
               <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">{t('All checks')}</summary>
               <Checks p={p} step={step} results={work.results} />
             </details>
+            <Feedback about={`${p.id}, check ${step}`} className="mt-6" />
           </div>
         </>
       ) : (
@@ -211,7 +212,7 @@ const Checks = ({ p, step, results }: { p: Problem; step?: number; results: Reco
 )
 
 /** The robot works again, so the whole screen is as green as its light. */
-function Fixed({ fix, add, finish }: { fix: Text; add: (fix: string, note: string) => boolean; finish: () => void }) {
+function Fixed({ id, fix, add, finish }: { id: string; fix: Text; add: (fix: string, note: string) => boolean; finish: () => void }) {
   const [note, setNote] = useState('')
   const [failed, setFailed] = useState(false)
   const submit = (event: FormEvent) => {
@@ -246,6 +247,7 @@ function Fixed({ fix, add, finish }: { fix: Text; add: (fix: string, note: strin
             {t('Finish without saving')}
           </Button>
         </div>
+        <Feedback about={`${id}, fixed`} className="mt-8" />
         </div>
       </form>
       <div className={`order-2 ${STAGE}`}>
@@ -296,6 +298,7 @@ function NothingHelped({ p, results, add }: { p: Problem; results: Record<number
       <p role="status" className="mt-3 font-semibold text-bad empty:hidden">
         {copied === 'no' && t('The browser does not allow copying. Select the list with your finger and copy it.')}
       </p>
+      <Feedback about={`${p.id}, nothing helped`} className="mt-6" />
       <h2 className="mt-10 mb-3 text-xl">{t('Problems that look similar')}</h2>
       <Rows rows={[...(p.related ?? []), ...(p.id === 'other' ? [] : ['other'])].map((id) => ({ href: link('fix', id), text: t(problem(id)!.title) }))} />
     </div>

@@ -37,5 +37,7 @@ export function rank(query: string): Match[] {
   // '' stands for "not about a fault in our list". When it is likely, a guess would only confuse.
   if (chance(ids.indexOf('')) > 0.6) return []
   const matches = ids.map((id, c) => ({ id, score: chance(c) })).filter((m) => m.id).sort((a, b) => b.score - a.score)
-  return matches.filter((m, i) => i === 0 || m.score > 0.04)
+  // Three lights are no fault at all. Such an answer helps only when it is certain.
+  const useful = matches.filter((m) => m.score > 0.5 || !/^light\/(?:green|blink-yellow|blink-magenta)$/.test(m.id))
+  return useful.filter((m, i) => i === 0 || m.score > 0.04)
 }

@@ -3,7 +3,7 @@ import { PROBLEMS, proof } from './problems.ts'
 import { Robot } from './Robot.tsx'
 import { t } from './t.ts'
 import trained from './trained.json'
-import { STAGE } from './ui.tsx'
+import { CODE, Feedback, STAGE } from './ui.tsx'
 
 // Some checks stand in several problems. Here each counts once.
 const checks = [...new Map(PROBLEMS.flatMap((p) => p.checks).map((c) => [c.do, c])).values()]
@@ -25,10 +25,11 @@ export function About() {
           <h2>{t('Where the checks come from')}</h2>
           <p>
             {t(
-              'There are {all} different checks. {official} come straight from the documentation of FIRST and REV Robotics, {based} are our conclusions from these pages, {forum} are tips from the FTC forum and {own} are our own advice. Every check says which kind it is. Only the first kind is verified.',
+              'There are {all} different checks. {official} come straight from the documentation of FIRST and REV Robotics, {based} are conclusions from these pages, {forum} are tips from the FTC forum and {own} are suggestions of an AI without a source. Every check says which kind it is. Only the first kind is verified.',
               { all: checks.length, official: kind('official'), based: kind('based'), forum: kind('forum'), own: kind('own') },
             )}
           </p>
+          <p>{t('The AI assistant Claude has written the checks from these pages. It can be wrong like any AI, so every check shows its source.')}</p>
           <p>{t('A script opens every page and looks for every quote on it. A few quotes stand in pictures and PDF files, so we compared them by eye.')}</p>
         </section>
         <section>
@@ -47,7 +48,7 @@ export function About() {
               { right: exam.all.sureRight, sure: exam.all.sure, first: percent(exam.real.first, exam.real.of), forumRight: exam.real.sureRight, forumSure: exam.real.sure, wrong: exam.others.sure, others: exam.others.of },
             )}
           </p>
-          <p>{t('A plain list of words looks for smoke, fire and injuries before the AI does, and opens a page with the first steps. It does not know every word, so the red link on the first page opens it too.')}</p>
+          <p>{t('A plain list of words looks for smoke, fire and injuries before the AI does, and opens a page with the first steps. It does not know every word, so the red link at the top of every page opens it too.')}</p>
         </section>
         <section>
           <h2>{t('What the site cannot do')}</h2>
@@ -59,6 +60,15 @@ export function About() {
             <li>{t('The history stays on one device until you save it to a file. Safari can delete it when nobody opens the site for a week.')}</li>
             <li>{t('The rules change every season. The Competition Manual always comes first.')}</li>
           </ul>
+        </section>
+        <section>
+          <h2>{t('Tell us')}</h2>
+          <Feedback about="the site" />
+          <p>
+            <a href={CODE} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
+              {t('Code and documentation')}
+            </a>
+          </p>
         </section>
         <p className="text-base text-soft">{t('This is a student project for the 4TUNA Hackathon, made together with the AI assistant Claude. FIRST and REV Robotics did not make or approve it. It uses React and the font Commissioner, both free and open.')}</p>
       </div>

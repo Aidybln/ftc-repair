@@ -3,7 +3,7 @@ import type { Text } from './t.ts'
 
 /**
  * What the robot writes into its log when something goes wrong. `has` is a quick test, `find` takes the name out of the text after the time and the writer: the first group that fits, '' when it names nothing.
- * Compared with the source of the FTC software 8.0 to 12.0 (LynxModuleWarningManager, OpModeManagerImpl, EventLoopManager and its texts) and checked on 22 older logs that teams have attached to public questions.
+ * Compared with the source of the FTC software 8.0 to 12.0 (LynxModuleWarningManager, OpModeManagerImpl, EventLoopManager and its texts) and checked on 37 logs that teams have attached to public questions (scripts/logs.txt).
  */
 export const KINDS = {
   device: { has: ['Unable to find a hardware device'], find: /Unable to find a hardware device with (?:the )?name "([^"]+)"/, title: 'The program asked for "{name}", but the configuration has no such device', part: 'hub', open: 'device-name' },

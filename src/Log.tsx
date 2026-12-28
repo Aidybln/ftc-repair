@@ -61,7 +61,7 @@ export function Log({ log, save }: { log: Repair[]; save: (change: Change) => bo
             </dl>
             {again.map(([part, n]) => (
               <p key={part} role="note" className="mt-6 rounded bg-warn px-5 py-4 text-on-warn">
-                <strong className="block text-xl">{t('{part}: broke {n} times in {days} days', { part: t(PARTS[part].name), n, days })}</strong>
+                <strong className="block text-xl">{t('{part}: {n} repairs in {days} days', { part: t(PARTS[part].name), n, days })}</strong>
                 {t('It keeps coming back. Look for the cause before the next match.')}
                 <a href={link('part', part)} className="flex min-h-11 w-fit items-center font-semibold underline underline-offset-4">
                   {t('Check this part')}

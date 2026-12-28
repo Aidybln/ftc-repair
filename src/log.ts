@@ -72,7 +72,8 @@ export function useLog() {
 
 /** Local day, not UTC: a repair at 1 a.m. in Almaty belongs to that day. */
 export const today = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
-export const showDate = (date: string) => new Date(`${date}T12:00`).toLocaleDateString({ en: 'en-GB', ru: 'ru-RU', kk: 'kk-KZ' }[getLang()], { day: 'numeric', month: 'short', year: 'numeric' })
+/** Chrome does not know the Kazakh months and writes "2026 M12 28", so in Kazakh the date stands in numbers. */
+export const showDate = (date: string) => (getLang() === 'kk' ? date.split('-').reverse().join('.') : new Date(`${date}T12:00`).toLocaleDateString(getLang() === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))
 
 /** A stored English sentence in the language of the page. A log of another version can hold sentences that we do not know. */
 export const tr = (text: string) => (text in TABLES.ru ? t(text as Text) : text)

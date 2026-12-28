@@ -55,6 +55,7 @@ export function Robot({ show, act, from, again, turn, lamp, counts, links, besid
   const thin = useRef<SVGPathElement>(null)
   const ends = useRef<SVGPathElement>(null)
   const [robot, setRobot] = useState(readyRobot)
+  const [none, setNone] = useState(false)
   const [wakes, setWakes] = useState(asleep && !!links && !show)
   if (wakes && (show || act)) setWakes(false) // The reader has already chosen something: no time for a beginning.
 
@@ -62,8 +63,12 @@ export function Robot({ show, act, from, again, turn, lamp, counts, links, besid
     if (robot) return
     let gone = false
     theRobot().then(
-      (made) => !gone && setRobot(made),
-      (error) => console.error(error), // Without the picture the names below it still work.
+      (made) => !gone && (made ? setRobot(made) : setNone(true)),
+      // Without the picture the names still work. On a phone they stand in a row of their own, so no empty place is left.
+      (error) => {
+        console.error(error)
+        if (!gone) setNone(true)
+      },
     )
     return () => {
       gone = true
@@ -172,7 +177,7 @@ export function Robot({ show, act, from, again, turn, lamp, counts, links, besid
   }, [robot, act, from, turn, wakes])
 
   return (
-    <div ref={box} data-wakes={wakes || undefined} className={`overflow-hidden ${className}`}>
+    <div ref={box} data-wakes={wakes || undefined} className={`overflow-hidden ${none ? 'max-lg:hidden' : ''} ${className}`}>
       {robot && (
         <svg aria-hidden className="lines pointer-events-none absolute inset-0 size-full fill-none stroke-soft">
           <path ref={thin} strokeWidth="1.25" />

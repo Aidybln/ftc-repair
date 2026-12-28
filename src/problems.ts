@@ -372,7 +372,7 @@ export const PROBLEMS: Problem[] = [
       BLUE_USB,
       {
         do: 'Take a grounding strap that FIRST allows, never an ordinary wire. Connect a free yellow port of the hub to the metal frame with it.',
-        why: 'An ordinary wire can short the battery. The rules allow the straps of REV, AndyMark and Swyft.',
+        why: 'An ordinary wire can short the battery. The rules allow the straps of REV, AndyMark and Swyft: Competition Manual, table 12-6.',
         at: ['battery'],
         source: 'static',
         quote: 'It is important that the grounding only be done using a FIRST-approved, commercially manufactured cable',
@@ -400,7 +400,7 @@ export const PROBLEMS: Problem[] = [
     id: 'gamepad',
     title: 'The gamepad does nothing',
     checks: [
-      { do: 'Hold START and press A for driver 1, or START and B for driver 2.', why: 'On a PlayStation gamepad hold OPTIONS and press the cross or the circle.', pad: ['start', 'a', 'b'], source: 'common', quote: 'To designate a gamepad as driver #1, press the START button and the A (green) button' },
+      { do: 'Hold START and press A for driver 1, or START and B for driver 2.', why: 'On a PlayStation gamepad OPTIONS is START, the cross is A and the circle is B: so the FTC software reads them.', pad: ['start', 'a', 'b'], source: 'common', quote: 'To designate a gamepad as driver #1, press the START button and the A (green) button' },
       { do: 'Unplug the gamepad and plug it in again, above all when the Driver Hub was asleep. Then press START and A again.', pad: ['start', 'a'], source: 'driverTips', quote: 'this requires you to unplug and replug the gamepads from the REV Driver Hub before you can use them again' },
       {
         do: 'Press the buttons in the program Test Gamepad. On the Driver Station open the menu, then Utility OpModes. It shows every button that arrives.',
@@ -525,6 +525,7 @@ export const PROBLEMS: Problem[] = [
         ...TEST_HARDWARE,
         source: 'testHardware',
         quote: 'Remember to also look at the physical robot and make sure your motors and servos are moving as expected.',
+        ours: true,
         test: 'motor',
         at: ['motor'],
       },

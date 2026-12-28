@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { NOT_ROBOTS, PHRASES } from '../scripts/phrases.ts'
 import { danger } from './danger.ts'
-import { findRepairs, health, mergeLogs, parseLog, type Repair, today, tr } from './log.ts'
+import { findChecks } from './find.ts'
+import { findRepairs, health, mergeLogs, parseLog, type Repair, showDate, today, tr } from './log.ts'
 import { type Event, inLog, KINDS, opened, readLog, shows } from './log-reader.ts'
 import { rank } from './match.ts'
 import { JOINTS, MOVES, REST, skeleton } from './moves.ts'
@@ -215,6 +216,29 @@ test('the claw does not come apart, however far it opens', () => {
     // The link joins the horn of the servo with the pin on the right gear.
     for (const [a, b, at] of [[7, 8, [2.2, 38, 0.05]], [8, 6, [3.95, 38, 4]]] as const) put(joints[a], [...at]).forEach((v, i) => assert.ok(Math.abs(v - put(joints[b], [...at])[i]) < 0.02, `claw ${claw}: ${v}`))
   }
+})
+
+test('a word that stands in a check is found, in every language and with other endings', () => {
+  const ids = (words: string) => findChecks(words).map((c) => c.problem.id)
+  assert.ok(ids('mecanum').includes('wrong-way') && ids('ferrite').includes('static') && ids('REV Hardware Client').length >= 4)
+  setLang('ru')
+  assert.ok(ids('предохранителя').includes('no-power'), 'the ending is another one')
+  setLang('en')
+  assert.deepEqual(ids('xyzzy'), [])
+  assert.deepEqual(ids('a'), [])
+  assert.ok(findChecks('fuse')[0].problem.checks[findChecks('fuse')[0].step - 1].do.includes('fuse'), 'the step is the one with the word')
+})
+
+test('a date can be read in every language', () => {
+  setLang('kk')
+  assert.equal(showDate('2026-12-28'), '28.12.2026')
+  setLang('en')
+  assert.equal(showDate('2026-12-28'), '28 Dec 2026')
+})
+
+test('the AI does not name a harmless light unless it is sure', () => {
+  assert.ok(!rank('Control Hub Crashing').some((m) => /yellow|magenta|green/.test(m.id)))
+  assert.equal(rank('the light blinks yellow')[0].id, 'light/blink-yellow')
 })
 
 test('the day of a repair is the local day', () => {
