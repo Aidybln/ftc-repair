@@ -76,7 +76,7 @@ export const today = (now = new Date()) => `${now.getFullYear()}-${String(now.ge
 export const showDate = (date: string) => (getLang() === 'kk' ? date.split('-').reverse().join('.') : new Date(`${date}T12:00`).toLocaleDateString(getLang() === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))
 
 /** A stored English sentence in the language of the page. A log of another version can hold sentences that we do not know. */
-export const tr = (text: string) => (text in TABLES.ru ? t(text as Text) : text)
+export const tr = (text: string) => (Object.hasOwn(TABLES.ru, text) ? t(text as Text) : text)
 
 const DAYS = 14
 const age = (date: string, now: string) => (Date.parse(now) - Date.parse(date)) / 86_400_000

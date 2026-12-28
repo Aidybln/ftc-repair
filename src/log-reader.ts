@@ -69,13 +69,15 @@ export const inLog = (problem: string) => !!opened.log && !opened.log.example &&
 export function readLog(text: string): { runs: Run[]; between: Event[] } {
   const runs: Run[] = []
   const between: Event[] = []
+  const read = new Set<string>()
   let run: Run | undefined
   let now = 0
   let last: Event | undefined
   let thrown = -Infinity
   let year = 2000 // The lines name no year.
   const close = () => (run = undefined)
-  const add = (kind: Event['kind'], name: string, line: string) => {
+  const add = (kind: Event['kind'], whole: string, line: string) => {
+    const name = whole.slice(0, 80)
     const list = run?.events ?? between
     const same = list.findLast((e) => e.kind === kind && e.name === name)
     if (same && now - same.seen < SAME) {
@@ -93,6 +95,9 @@ export function readLog(text: string): { runs: Run[]; between: Event[] } {
     // A warning can have several paragraphs. The later ones have no time of their own, or their text begins right after the name of the writer.
     if (!m && !now) continue
     if (m) {
+      // After a restart Android writes what it had in memory once more.
+      if (read.has(line)) continue
+      read.add(line)
       const time = () => Date.UTC(year, +m[1] - 1, +m[2], +m[3], +m[4], +m[5], +m[6])
       if (now - time() > HALF_YEAR) year++
       now = time()

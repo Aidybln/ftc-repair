@@ -97,7 +97,7 @@ export function Box() {
                   className="mt-2 h-14 w-full rounded border-2 border-edge bg-sheet px-3 font-semibold"
                 >
                   {bad.map((r, i) => (
-                    <option key={r.init} value={i}>
+                    <option key={i} value={i}>
                       {`${day(r.init)}  ${r.name}, ${t('faults: {n}', { n: r.events.length })}`}
                     </option>
                   ))}
@@ -115,8 +115,8 @@ export function Box() {
                 {t(running ? 'Pause' : 'Play')}
               </Button>
               <div className="relative grow">
-                {run.events.map((e) => (
-                  <i key={e.kind + e.name + e.at} aria-hidden className="pointer-events-none absolute top-0 h-3.5 w-1 -translate-x-1/2 rounded bg-warn" style={{ left: `${(since(e) / length) * 100}%` }} />
+                {run.events.map((e, i) => (
+                  <i key={i} aria-hidden className="pointer-events-none absolute top-0 h-3.5 w-1 -translate-x-1/2 rounded bg-warn" style={{ left: `${(since(e) / length) * 100}%` }} />
                 ))}
                 <input type="range" aria-label={t('Time since INIT')} aria-valuetext={clock(now)} min={0} max={length} step={100} value={now} onChange={(e) => {
                     play(false)
@@ -187,7 +187,7 @@ export function Box() {
 const Events = ({ list, from, step = 0, pick }: { list: Event[]; from?: number; step?: number; pick?: (e: Event, index: number) => void }) => (
   <ol className="mt-3 divide-y divide-line border-y border-line">
     {list.map((e, i) => (
-      <li key={e.kind + e.name + e.at} className="py-3.5">
+      <li key={`${i} ${e.at}`} className="py-3.5">
         <button
           type="button"
           disabled={!pick}
@@ -195,7 +195,7 @@ const Events = ({ list, from, step = 0, pick }: { list: Event[]; from?: number; 
           className={`flex min-h-11 w-full items-baseline gap-4 text-left text-xl leading-snug font-semibold ${pick ? 'cursor-pointer hover:text-go' : ''} ${!from || i < step ? '' : i === step ? 'text-go' : 'text-soft'}`}
         >
           <span className="tabular-nums">{from ? clock(e.at - from) : day(e.at)}</span>
-          <span>{say(e)}</span>
+          <span className="min-w-0 wrap-anywhere">{say(e)}</span>
         </button>
         <p className="flex flex-wrap items-center gap-x-5 text-base">
           <a href={link('fix', shows(e).open)} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">

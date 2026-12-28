@@ -10,8 +10,8 @@ https://github.com/FIRST-Tech-Challenge/SkyStone/files/4071846/Robot.log.1-15-20
 https://github.com/FIRST-Tech-Challenge/SkyStone/files/4118671/robotControllerLog_robot.txt  error 1, camera 4, hub 1, battery 4
 https://github.com/FIRST-Tech-Challenge/SkyStone/files/4118672/robotControllerLog_driver.txt  nothing
 https://github.com/Innovators-3311/FtcRobotController2022/files/10418778/robotControllerLog.2.txt  stuck 3, hub 1
-https://github.com/MechanicalMemes/DogeCV/files/2436346/robotControllerLog.txt  hub 7, crash 5
-https://github.com/MechanicalMemes/DogeCV/files/2436410/robotControllerLog.txt  hub 9, crash 7
+https://github.com/MechanicalMemes/DogeCV/files/2436346/robotControllerLog.txt  hub 7, crash 3
+https://github.com/MechanicalMemes/DogeCV/files/2436410/robotControllerLog.txt  hub 9, crash 5
 https://github.com/OpenFTC/EasyOpenCV/files/4033523/robotControllerLog.1.txt  nothing
 https://github.com/OpenFTC/EasyOpenCV/files/4312964/robotControllerLog.txt  error 1, camera 1
 https://github.com/OpenFTC/EasyOpenCV/files/4313443/robotControllerLog.txt  battery 1, hub 1, camera 1
@@ -24,17 +24,17 @@ https://github.com/ftctechnh/ftc_app/files/1292719/robotControllerLog-2.txt  cra
 https://github.com/ftctechnh/ftc_app/files/1309291/relic-recovery-log.txt  nothing
 https://github.com/ftctechnh/ftc_app/files/1455771/171108.DS.log.txt  hub 13, sensor 17, restart 1
 https://github.com/ftctechnh/ftc_app/files/1455850/robotControllerLog.171108.txt  sensor 9, hub 16, link 5, restart 4
-https://github.com/ftctechnh/ftc_app/files/1464950/robotControllerLog.txt  sensor 4, hub 10
-https://github.com/ftctechnh/ftc_app/files/1464951/robotControllerLog1.txt  sensor 2, stuck 9, hub 11, error 2
-https://github.com/ftctechnh/ftc_app/files/1464952/robotControllerLog2.txt  sensor 7, hub 9, stuck 2
-https://github.com/ftctechnh/ftc_app/files/1464953/robotControllerLog3.txt  device 6, sensor 16, hub 8
-https://github.com/ftctechnh/ftc_app/files/1464954/robotControllerLog4.txt  restart 5, reset 8, device 1, hub 23, link 32
-https://github.com/ftctechnh/ftc_app/files/1464955/driverStationLog.txt  sensor 11, hub 20, stuck 5, error 2
-https://github.com/ftctechnh/ftc_app/files/1465231/DS_MyTELEOP_2017-11-11init_fail_at_15_27_05_227.txt  restart 2, hub 7, sensor 5
+https://github.com/ftctechnh/ftc_app/files/1464950/robotControllerLog.txt  sensor 4, hub 9
+https://github.com/ftctechnh/ftc_app/files/1464951/robotControllerLog1.txt  sensor 2, stuck 6, hub 11, error 2
+https://github.com/ftctechnh/ftc_app/files/1464952/robotControllerLog2.txt  sensor 3, hub 8, stuck 2
+https://github.com/ftctechnh/ftc_app/files/1464953/robotControllerLog3.txt  device 5, sensor 11, hub 5
+https://github.com/ftctechnh/ftc_app/files/1464954/robotControllerLog4.txt  restart 5, device 1, hub 18, link 17
+https://github.com/ftctechnh/ftc_app/files/1464955/driverStationLog.txt  sensor 10, hub 19, stuck 5, error 2
+https://github.com/ftctechnh/ftc_app/files/1465231/DS_MyTELEOP_2017-11-11init_fail_at_15_27_05_227.txt  restart 1, hub 6, sensor 5
 https://github.com/ftctechnh/ftc_app/files/1465261/RC_TheoTelop_2017-11-11_16-03-12.txt  link 1, hub 1
 https://github.com/ftctechnh/ftc_app/files/1465506/RC_TheoTelop_2017-11-11_1525-end.txt  sensor 1, link 1
 https://github.com/ftctechnh/ftc_app/files/1477254/robotControllerLog.171115_2030.txt  sensor 2
-https://github.com/ftctechnh/ftc_app/files/1600468/robotControllerLog.txt  device 10, restart 1
+https://github.com/ftctechnh/ftc_app/files/1600468/robotControllerLog.txt  device 7, restart 1
 https://github.com/ftctechnh/ftc_app/files/1707359/robotControllerLog.txt  nothing
 https://github.com/ftctechnh/ftc_app/files/1847926/robotControllerLog.txt  link 4
 https://github.com/ftctechnh/ftc_app/files/1847972/driverStationLog.txt  crash 1

@@ -241,6 +241,20 @@ test('the AI does not name a harmless light unless it is sure', () => {
   assert.equal(rank('the light blinks yellow')[0].id, 'light/blink-yellow')
 })
 
+test('a log that repeats its lines after a restart does not count them twice', () => {
+  const lines = ['04-03 20:10:52.742 13556 13671 V Robocol : received command: CMD_INIT_OP_MODE(10282) TeleOp', '04-03 20:11:02.742 13556 13671 W RobotCore: Control Hub currently has a battery too low to run motors and servos.']
+  const once = readLog(lines.join('\n')), twice = readLog([...lines, '--------- beginning of main', ...lines].join('\n'))
+  const count = (log: ReturnType<typeof readLog>) => [log.runs.length, log.runs.flatMap((r) => r.events).filter((e) => e.kind !== 'restart').length]
+  assert.deepEqual(count(once), [1, 1])
+  assert.deepEqual(count(twice), count(once))
+})
+
+test('a history file with strange words cannot break the page', () => {
+  setLang('ru')
+  assert.equal(tr('constructor'), 'constructor')
+  setLang('en')
+})
+
 test('the day of a repair is the local day', () => {
   assert.equal(today(new Date(2026, 11, 8, 0, 5)), '2026-12-08')
 })
