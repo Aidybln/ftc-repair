@@ -14,7 +14,7 @@ import { Robot } from './Robot.tsx'
 import { PART_IDS, readyRobot, theRobot } from './robot.ts'
 import { go, link } from './route.ts'
 import { t, type Text } from './t.ts'
-import { Bulb, Button, Evidence, Rows, STAGE, useMedia, Ways, WIDE } from './ui.tsx'
+import { Bulb, Button, ButtonLink, Evidence, Rows, STAGE, useMedia, Ways, WIDE } from './ui.tsx'
 
 /** Under this the first guess of the AI was right in only half of the test questions, over it in nine of ten (npm run ai). So it says that it is not sure. */
 const SURE = 0.7
@@ -109,12 +109,16 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
           </div>
         )}
         <section className={`order-4 px-4.5 pt-5 lg:p-0 ${beside}`}>
+          {!lesson && (
+            <ButtonLink href={link('box')} className="mb-7 w-full lg:mb-6">
+              {t('Black box: the log of the robot')}
+            </ButtonLink>
+          )}
           <Lights now={chosen?.id} />
         </section>
         <section className={`order-5 px-4.5 pt-7 pb-10 lg:p-0 ${beside}`}>
           <Rows
             rows={[
-              { href: link('box'), text: t('Read the log of the robot') },
               { href: link('part', 'program'), text: t('A problem in the program') },
               { href: link('deep'), text: t('For experienced teams') },
               { href: link('all'), text: t('All problems') },

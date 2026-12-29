@@ -294,7 +294,7 @@ export const kk: Record<Text, string> = {
   'Stop. Move away from the robot.': 'Тоқтаңыз. Роботтан алыстаңыз.',
   'Stop. Turn the robot off.': 'Тоқтаңыз. Роботты өшіріңіз.',
   'A guess of our AI:': 'Біздің ЖИ болжамы:',
-  'Read the log of the robot': 'Роботтың логын оқу',
+  'Black box: the log of the robot': 'Қара жәшік: роботтың логы',
   'A problem in the program': 'Бағдарламадағы ақау',
   'All problems': 'Барлық ақау',
   'The site is saved on this device and opens without internet.': 'Сайт осы құрылғыда сақталды және интернетсіз ашылады.',

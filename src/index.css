@@ -36,6 +36,9 @@
 :root {
   --top: 5.5rem; /* the height of the header on a wide screen */
 }
+main {
+  overflow-wrap: break-word; /* names from the code are longer than a small phone is wide */
+}
 .news {
   --top: 8.25rem; /* with the line about a new version above it */
 }

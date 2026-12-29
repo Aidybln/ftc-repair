@@ -292,7 +292,7 @@ export const ru = {
   'Stop. Move away from the robot.': 'Стоп. Отойдите от робота.',
   'Stop. Turn the robot off.': 'Стоп. Выключите робота.',
   'A guess of our AI:': 'Догадка нашего ИИ:',
-  'Read the log of the robot': 'Прочитать журнал робота',
+  'Black box: the log of the robot': 'Чёрный ящик: журнал робота',
   'A problem in the program': 'Проблема в программе',
   'All problems': 'Все поломки',
   'The site is saved on this device and opens without internet.': 'Сайт сохранён на этом устройстве и открывается без интернета.',
