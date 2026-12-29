@@ -1,16 +1,17 @@
 # What people told us, and what we changed
 
-The site went online on 28 December 2026. Here stands every answer of a person who tried it, also the unpleasant ones, with what we did about it. Teams are named only when they said yes.
+The site went online on 28 December 2026. Here stands every answer of a person who tried it, also the unpleasant ones, with what we did about it. Teams are named only when they said yes. The answers came in Russian, the translation is ours.
 
 | When | Who | What they said | What we changed | Commit |
 | --- | --- | --- | --- | --- |
-| | | *No answer yet.* | | |
+| 29 December | Programmer of an FTC team, who would rather not be named | “I tried to write our old problems. It found them, and on the whole I think it would have helped.” “I asked 2 questions, in my opinion everything is right.” “Everything is clear.” Would you open it at a competition? “Not now, because the answers are very basic, honestly, many know this. But if I were only starting, it would really help me. The site is convenient.” | We are adding deeper checks for experienced teams, and a way to go straight to them | in work |
+| 29 December | Member of another FTC team | “A very cool site. But unfortunately we have no robot yet. I think I can do the test in about 15 to 20 days. Otherwise we would gladly help you to test the site.” The programmer above had no robot at hand either. | A practice without a robot: our 3D robot breaks in nine ways, and one looks for the cause with the same steps as on a real one. It opens at [#/practice](https://aidybln.github.io/ftc-repair/#/practice) | [60c5c1b](https://github.com/Aidybln/ftc-repair/commit/60c5c1b) |
 
 Do you want to be in this table? [Tell us](https://github.com/Aidybln/ftc-repair/issues/new?title=Feedback), in English, Russian or Kazakh.
 
 ## Before that: reviews by AI
 
-No person from FTC had seen the site yet, so AI reviewers with different tasks tried to break it: checking facts against the official pages, reading the Russian and Kazakh texts, using it on phone and laptop sizes, reading the code, judging the pictures. They found many things. The ones that mattered most:
+On the first day no person from FTC had seen the site yet, so AI reviewers with different tasks tried to break it: checking facts against the official pages, reading the Russian and Kazakh texts, using it on phone and laptop sizes, reading the code, judging the pictures. They found many things. The ones that mattered most:
 
 | What they found | What we changed |
 | --- | --- |
