@@ -20,7 +20,7 @@ React, TypeScript, Vite and Tailwind. There is no server: the build is a folder 
 | `src/parts.ts`, `src/words.ts` | Parts of the robot, words that the checks explain |
 | `src/text/ru.ts`, `src/text/kk.ts` | Translations. The English sentence is the key, so a missing one is a type error |
 | `src/match.ts`, `src/trained.json` | The AI that turns a description into problems |
-| `src/terms.ts` | Words that name one fault by themselves, such as chain, ESD or odometry. They come before the guess of the AI, which does not know the three newest problems |
+| `src/terms.ts` | Words that name one fault by themselves, such as chain, ESD or odometry. They come before the guess of the AI, which does not know the six newest problems |
 | `src/find.ts`, `src/All.tsx` | Search for a word in the checks, the list of all problems, and the page with the deeper checks |
 | `src/log-reader.ts`, `src/Box.tsx` | The black box: reads robotControllerLog.txt or driverStationLog.txt in the browser and plays it on the 3D robot |
 | `src/danger.ts` | Words about smoke, fire and injuries. They come before the AI, also while somebody is still typing, and lead to a safety page |
@@ -57,7 +57,7 @@ The AI assistant Claude wrote the checks from the pages of FIRST and REV Robotic
 - **Not verified, from the FTC forum**: a tip from a conversation, with the quote and the link.
 - **Not verified, suggested by AI**: we found no page about it.
 
-Checks with `deep: true` go deeper. They stand after the simple ones, the button “I know the basics” leads to them, and all of them are on one page: https://aidybln.github.io/ftc-repair/#/deep. The first 20 came on 29 December in the morning: two AI researchers had proposed 28, a third one tried to refute each. In the afternoon the same way brought 32 more checks, simple and deep ones, out of 38: a chain, belt or string that slips, a lift that falls down, an autonomous that ends somewhere else every time, and deeper checks for ten problems that had none.
+Checks with `deep: true` go deeper. They stand after the simple ones, the button “I know the basics” leads to them, and all of them are on one page: https://aidybln.github.io/ftc-repair/#/deep. The first 20 came on 29 December in the morning: two AI researchers had proposed 28, a third one tried to refute each. In the afternoon the same way brought 32 more checks, simple and deep ones, out of 38: a chain, belt or string that slips, a lift that falls down, an autonomous that ends somewhere else every time, and deeper checks for ten problems that had none. In the evening a team leader told us that this season needs an intake and a shooter, and 14 checks for them followed; the assistant wrote these alone, and the script compared their quotes.
 
 Quotes in pictures and PDF files cannot be read by the script. They are marked `byEye` in `src/problems.ts` and were compared by eye.
 
@@ -79,7 +79,7 @@ We measured it with 420 sentences that a separate AI writer made without seeing 
 
 ## The robot shows the fault
 
-Not everybody knows the right word for a fault. So the robot on the screen acts it out: a wheel turns backwards, the claw shakes, the Driver Hub goes dark. The reader compares it with the robot on the table and sees at once whether the problem is the right one. Each of the 29 problems has a move in `src/moves.ts`, and a test fails when a new problem has none.
+Not everybody knows the right word for a fault. So the robot on the screen acts it out: a wheel turns backwards, the stopper shakes, the Driver Hub goes dark. The reader compares it with the robot on the table and sees at once whether the problem is the right one. Each problem has a move in `src/moves.ts`, and a test fails when a new problem has none.
 
 - Red is what is at fault, green is where to look next. A dark robot has no power, or the app on its hub does not run.
 - A fault that is a state, such as a missing camera, stays until the reader says that the robot works. Everything else ends after at most five seconds. The button "Show the fault" plays it again.
