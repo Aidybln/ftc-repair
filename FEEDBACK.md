@@ -9,7 +9,7 @@ The site went online on 28 December 2026. Here stands every answer of a person w
 
 Do you want to be in this table? [Tell us](https://github.com/Aidybln/ftc-repair/issues/new?title=Feedback), in English, Russian or Kazakh.
 
-## Before that: reviews by AI
+## Reviews by AI
 
 On the first day no person from FTC had seen the site yet, so AI reviewers with different tasks tried to break it: checking facts against the official pages, reading the Russian and Kazakh texts, using it on phone and laptop sizes, reading the code, judging the pictures. They found many things. The ones that mattered most:
 
@@ -26,3 +26,12 @@ On the first day no person from FTC had seen the site yet, so AI reviewers with 
 | Words such as "mecanum" stood in the checks but could not be found | Search for words, and a page with all problems |
 | Opening a second robot log left programs of the first one in the list, and lines that Android had written twice were counted twice | Repaired, a test holds it. One public log fell from 66 programs to 33 |
 | 7 checks had no source at all, 12 only a forum | An AI researcher looked for official pages: 2 and 8 were left. The deeper checks of 29 December brought 4 more from the forum |
+
+On 29 December three AI judges went through the whole project by the criteria of the hackathon: one as an FTC student with faults from public threads, one as an engineer, one as a busy member of the jury. What they found, repaired the same afternoon:
+
+| What they found | What we changed |
+| --- | --- |
+| Ordinary mechanics was missing. "Chain came off", "belt slipping" and "lift falls down when power off" led nowhere, "odometry" and "ESD" found nothing | Three new problems with 18 checks: a chain, belt or string that slips, a lift that falls down, an autonomous that ends somewhere else every time. A list of words leads to them, because the AI has not learned them |
+| 11 of 29 problems had no deeper check, among them the most frequent one, "One motor does not turn" | Deeper checks for ten of them. For the hub that keeps blinking blue nothing good enough was found |
+| The black box put a line of the program under a lost connection, although the program was not at fault | Such a line now stands only under errors of the program. A test holds it |
+| The history said "This helped" about checks that only find the cause | It now asks what the cause was, and reminds the team of it the next time |

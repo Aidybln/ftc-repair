@@ -1,5 +1,5 @@
 import { type ChangeEvent, useState } from 'react'
-import { type Change, findRepairs, health, mergeLogs, parseLog, type Repair, showDate, today, tr } from './log.ts'
+import { type Change, findRepairs, health, helped, mergeLogs, parseLog, type Repair, showDate, today, tr } from './log.ts'
 import { onRobot, PARTS } from './parts.ts'
 import { Robot } from './Robot.tsx'
 import type { PartId } from './robot.ts'
@@ -102,7 +102,7 @@ export function Log({ log, save }: { log: Repair[]; save: (change: Change) => bo
                 <a href={link('fix', r.problem)} className="flex min-h-11 items-center text-xl leading-snug font-semibold hover:text-go">
                   {tr(r.title)}
                 </a>
-                <p>{r.fix ? t('This helped: {fix}', { fix: tr(r.fix) }) : t('Not fixed')}</p>
+                <p>{r.fix ? helped(r) : t('Not fixed')}</p>
                 {r.note && <p className="mt-1 break-words text-soft">{r.note}</p>}
                 {asked === r.id ? (
                   <div className="mt-2 flex flex-wrap gap-2">

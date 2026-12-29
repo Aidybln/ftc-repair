@@ -20,15 +20,15 @@ export const PARTS: Record<PartId | 'program', Part> = {
   switch: { name: 'Main switch', does: 'Turns the whole robot on and off.', stops: ROBOT, problems: ['no-power', 'power-cut'] },
   hub: { name: 'Control Hub', does: 'The brain of the robot. It runs your program and controls the motors, servos and sensors.', stops: ROBOT.slice(1), problems: ['solid-blue', 'blinking-blue', 'blinking-orange', 'cannot-connect', 'imu', 'static'] },
   expansion: { name: 'Expansion Hub', does: 'Adds more ports when the Control Hub has no free ones.', at: ['rs485', 'battery'], stops: ['lift'], problems: ['expansion-hub', 'static', 'blinking-orange'] },
-  motor: { name: 'Motor and wheel', does: 'Turns a wheel or a mechanism. Its encoder counts how far it has turned.', at: ['motor', 'encoder'], stops: [], problems: ['one-motor', 'wrong-way', 'position', 'no-motors', 'brown-out', 'drives-alone'] },
+  motor: { name: 'Motor and wheel', does: 'Turns a wheel or a mechanism. Its encoder counts how far it has turned.', at: ['motor', 'encoder'], stops: [], problems: ['one-motor', 'wrong-way', 'position', 'no-motors', 'slips', 'brown-out', 'drives-alone'] },
   servo: { name: 'Claw and servo', does: 'A servo turns to an exact angle. Here it opens and closes the claw.', at: ['servo'], stops: [], problems: ['servo', 'stuck'] },
-  lift: { name: 'Lift', does: 'Raises the claw. A motor pulls it up on slides. Here it is plugged into the Expansion Hub.', stops: [], problems: ['stuck', 'position', 'brown-out'] },
+  lift: { name: 'Lift', does: 'Raises the claw. A motor pulls it up on slides. Here it is plugged into the Expansion Hub.', stops: [], problems: ['stuck', 'slips', 'falls', 'position', 'brown-out'] },
   camera: { name: 'Camera', does: 'Lets the program see the field, for example AprilTag signs.', at: ['usb3'], stops: [], problems: ['camera'] },
   sensor: { name: 'Sensor', does: 'Tells the program what is near: a color, a distance or a touch.', at: ['i2c', 'digital', 'analog'], stops: [], problems: ['sensor'] },
   driver: { name: 'Driver Hub', does: 'The tablet of the drivers with the Driver Station app. It starts the program and sends commands over Wi-Fi.', stops: ['motor', 'servo', 'lift'], problems: ['cannot-connect', 'drops-out', 'driver-hub', 'late', 'not-in-list'] },
   gamepad: { name: 'Gamepad', does: 'Drives the robot. It is plugged into the Driver Hub.', stops: [], problems: ['gamepad', 'left-stick', 'drives-alone', 'late'] },
   frame: { name: 'Frame', does: 'Holds all parts together. Its metal can collect static electricity.', stops: [], problems: ['static', 'stuck'] },
-  program: { name: 'Program', does: 'The code of your team. It runs on the Control Hub.', stops: ['motor', 'servo', 'lift'], problems: ['red-error', 'device-name', 'not-in-list', 'moves-on-init', 'wont-stop', 'wrong-way', 'drives-alone', 'late'] },
+  program: { name: 'Program', does: 'The code of your team. It runs on the Control Hub.', stops: ['motor', 'servo', 'lift'], problems: ['red-error', 'device-name', 'not-in-list', 'moves-on-init', 'wont-stop', 'drifts', 'wrong-way', 'drives-alone', 'late'] },
 }
 
 /** The part that a problem belongs to: the one that names it first. */

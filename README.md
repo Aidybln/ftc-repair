@@ -20,6 +20,7 @@ React, TypeScript, Vite and Tailwind. There is no server: the build is a folder 
 | `src/parts.ts`, `src/words.ts` | Parts of the robot, words that the checks explain |
 | `src/text/ru.ts`, `src/text/kk.ts` | Translations. The English sentence is the key, so a missing one is a type error |
 | `src/match.ts`, `src/trained.json` | The AI that turns a description into problems |
+| `src/terms.ts` | Words that name one fault by themselves, such as chain, ESD or odometry. They come before the guess of the AI, which does not know the three newest problems |
 | `src/find.ts`, `src/All.tsx` | Search for a word in the checks, the list of all problems, and the page with the deeper checks |
 | `src/log-reader.ts`, `src/Box.tsx` | The black box: reads robotControllerLog.txt or driverStationLog.txt in the browser and plays it on the 3D robot |
 | `src/danger.ts` | Words about smoke, fire and injuries. They come before the AI, also while somebody is still typing, and lead to a safety page |
@@ -56,7 +57,7 @@ The AI assistant Claude wrote the checks from the pages of FIRST and REV Robotic
 - **Not verified, from the FTC forum**: a tip from a conversation, with the quote and the link.
 - **Not verified, suggested by AI**: we found no page about it.
 
-Checks with `deep: true` go deeper. They stand after the simple ones, the button “I know the basics” leads to them, and all of them are on one page: https://aidybln.github.io/ftc-repair/#/deep. Two AI researchers proposed 28 of them, a third one tried to refute each and kept 20.
+Checks with `deep: true` go deeper. They stand after the simple ones, the button “I know the basics” leads to them, and all of them are on one page: https://aidybln.github.io/ftc-repair/#/deep. The first 20 came on 29 December in the morning: two AI researchers had proposed 28, a third one tried to refute each. In the afternoon the same way brought 32 more checks, simple and deep ones, out of 38: a chain, belt or string that slips, a lift that falls down, an autonomous that ends somewhere else every time, and deeper checks for ten problems that had none.
 
 Quotes in pictures and PDF files cannot be read by the script. They are marked `byEye` in `src/problems.ts` and were compared by eye.
 

@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from 'react'
 import { Gamepad } from './Gamepad.tsx'
 import { Hub } from './Hub.tsx'
-import { type Change, type Repair, showDate, today, tr } from './log.ts'
+import { type Change, helped, lastTime, type Repair, today } from './log.ts'
 import { onRobot, partOf } from './parts.ts'
 import type { Practice } from './practice.ts'
 import { type Check, ERASES, lightOf, type Problem, problem, TEST } from './problems.ts'
@@ -71,7 +71,7 @@ export function Guide({ p, step, fixed, log, save, practice }: Props) {
   const before = log.find((r) => r.problem === p.id && r.fix)
   const home = partOf(p.id)
 
-  if (fixed && check) return <Fixed id={p.id} fix={check.do} add={add} finish={work.clear} practice={lesson && practice} />
+  if (fixed && check) return <Fixed id={p.id} check={check} add={add} finish={work.clear} practice={lesson && practice} />
   const [action, details] = check ? split(t(check.do)) : ['', '']
   // Where to look: ports on the hub or buttons on the gamepad. The first check begins with the robot that shows the fault, so there the drawing stands under the text.
   const drawing = (check?.pad || check?.at) && <Drawing check={check} light={lightOf(p.id)} />
@@ -134,7 +134,7 @@ export function Guide({ p, step, fixed, log, save, practice }: Props) {
               {t('Update the app only from Android Studio then. Programs made in Blocks or OnBot Java stay.')} <SourceLink of={ERASES} />
             </p>
           )}
-          {before && <p className="mt-4 font-semibold">{t('Last time this helped ({date}): {fix}', { date: showDate(before.date), fix: tr(before.fix) })}</p>}
+          {before && <p className="mt-4 font-semibold">{lastTime(before)}</p>}
           {check.ways && (
             <div className="mt-5">
               <Ways ways={check.ways} />
@@ -235,12 +235,12 @@ const Checks = ({ p, step, results }: { p: Problem; step?: number; results: Reco
 )
 
 /** The robot works again, so the whole screen is as green as its light. */
-function Fixed({ id, fix, add, finish, practice }: { id: string; fix: Text; add: (fix: string, note: string) => boolean; finish: () => void; practice?: Practice }) {
+function Fixed({ id, check, add, finish, practice }: { id: string; check: Check; add: (fix: string, note: string) => boolean; finish: () => void; practice?: Practice }) {
   const [note, setNote] = useState('')
   const [failed, setFailed] = useState(false)
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    setFailed(!add(fix, note.trim()))
+    setFailed(!add(check.do, note.trim()))
   }
   return (
     <div className="flex flex-col lg:block">
@@ -250,7 +250,7 @@ function Fixed({ id, fix, add, finish, practice }: { id: string; fix: Text; add:
           {t('Fixed!')}
         </h1>
         <div className="order-3 px-4.5 pb-12 lg:px-0">
-        <p className="mt-6 text-xl font-semibold">{t(practice ? 'This was the cause: {fix}' : 'This helped: {fix}', { fix: t(fix) })}</p>
+        <p className="mt-6 text-xl font-semibold">{practice ? t('This was the cause: {fix}', { fix: t(check.do) }) : helped({ fix: check.do })}</p>
         {practice ? (
           <>
             <p className="mt-4">{t('With your own robot you save here what helped, and the next time the site reminds you of it.')}</p>
@@ -273,7 +273,7 @@ function Fixed({ id, fix, add, finish, practice }: { id: string; fix: Text; add:
         ) : (
         <>
         <label className="mt-8 block">
-          <span className="block">{t('A note for the team, for example which cable it was. You can leave it empty.')}</span>
+          <span className="block">{t(check.looks ? 'What was the cause, and what did you do? Next time the site reminds you of it.' : 'A note for the team, for example which cable it was. You can leave it empty.')}</span>
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} className="mt-2.5 w-full rounded bg-sheet px-4 py-3" />
         </label>
         {failed && <NoStorage />}

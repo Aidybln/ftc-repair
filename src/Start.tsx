@@ -3,7 +3,7 @@ import { Found } from './All.tsx'
 import { danger } from './danger.ts'
 import { findChecks } from './find.ts'
 import { Hub } from './Hub.tsx'
-import { type Repair, showDate, tr } from './log.ts'
+import { lastTime, type Repair } from './log.ts'
 import { inLog } from './log-reader.ts'
 import { rank } from './match.ts'
 import { onRobot, PARTS, partOf } from './parts.ts'
@@ -13,6 +13,7 @@ import { Robot } from './Robot.tsx'
 import { PART_IDS, readyRobot, theRobot } from './robot.ts'
 import { go, link } from './route.ts'
 import { t, type Text } from './t.ts'
+import { byTerms } from './terms.ts'
 import { Bulb, Button, ButtonLink, Evidence, Rows, STAGE, useMedia, Ways, WIDE } from './ui.tsx'
 
 /** Under this the first guess of the AI was right in only half of the test questions, over it in nine of ten (npm run ai). So it says that it is not sure. */
@@ -23,9 +24,13 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
   const part = view === 'part' && Object.hasOwn(PARTS, id) ? (id as keyof typeof PARTS) : undefined
   const chosen = view === 'light' ? LIGHTS.find((l) => l.id === id) : undefined
   const query = view === 'find' ? id : ''
-  const found = query ? rank(query).slice(0, 3) : []
+  // Some words name the fault by themselves. They come before the guess of the AI, and the page says that it was the words.
+  const named = byTerms(query)
+  const ranked = query ? rank(query).filter((m) => !named.includes(m.id)).slice(0, 3 - named.length) : []
+  const found = named.length && !(ranked[0]?.score >= SURE) ? [] : ranked
+  const guesses: Text | undefined = !found.length ? undefined : found[0].score < SURE ? 'Cone 160K is not sure' : found.length > 1 ? 'Cone 160K thinks it is one of these' : 'Cone 160K thinks it is this'
   // Few words, or an AI that is not sure: somebody may look for a word and not for a fault.
-  const inChecks = query && (query.trim().split(/\s+/).length < 4 || !(found[0]?.score >= SURE)) ? findChecks(query).filter((c) => !found.some((m) => m.id === c.problem.id)).slice(0, 5) : []
+  const inChecks = query && (query.trim().split(/\s+/).length < 4 || !(found[0]?.score >= SURE)) ? findChecks(query).filter((c) => !named.includes(c.problem.id) && !found.some((m) => m.id === c.problem.id)).slice(0, 5) : []
   const open = !!(part || chosen || query)
   const beside = open ? 'hidden' : ''
   const wide = useMedia(WIDE)
@@ -44,8 +49,9 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
   }, [words])
   // Smoke or a caught hand comes before every guess: the robot goes dark, and only the way to the red page is left.
   const alarm = open ? undefined : danger(heard)
+  const word = !open && !alarm ? byTerms(heard)[0] : undefined
   const guess = !open && !alarm && heard.trim() ? rank(heard)[0] : undefined
-  const fault = open ? found[0]?.id : guess && guess.score >= SURE ? guess.id : undefined
+  const fault = open ? (named[0] ?? found[0]?.id) : (word ?? (guess && guess.score >= SURE ? guess.id : undefined))
   const light = chosen ?? (fault ? lightOf(fault) : undefined)
   // In the practice the robot stays broken in the same way, whatever the reader thinks of.
   const act = alarm ? 'off' : lesson ? lesson.problem : light ? light.fault : fault
@@ -89,7 +95,7 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
                 </a>
               ) : fault ? (
                 <a href={answer(fault).href} className="py-2 text-lg font-semibold text-go underline underline-offset-4">
-                  <span className="mr-1.5 inline-block font-normal text-ink">{t('A guess of our AI:')} </span>
+                  <span className="mr-1.5 inline-block font-normal text-ink">{t(word ? 'Found by your words:' : 'A guess of our AI:')} </span>
                   {answer(fault).text}
                 </a>
               ) : (
@@ -160,11 +166,17 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
           </Sheet>
         )}
         {query && (
-          <Sheet key={query} title={t(!found.length ? (inChecks.length ? 'These words stand in the checks' : 'Nothing in our list is close to these words') : found[0].score < SURE ? 'Cone 160K is not sure' : found.length > 1 ? 'Cone 160K thinks it is one of these' : 'Cone 160K thinks it is this')}>
-            {(found.length > 0 || !inChecks.length) && <p className="mt-3 text-soft">{t(found.length ? 'Cone 160K is our own AI. It guesses from your words, it does not diagnose.' : 'Try other words, or go through the general checks.')}</p>}
+          <Sheet key={query} title={t(named.length ? 'Found by your words' : (guesses ?? (inChecks.length ? 'These words stand in the checks' : 'Nothing in our list is close to these words')))}>
+            {named.length > 0 && (
+              <div className="mt-5">
+                <Rows rest={act} rows={named.map(answer)} />
+                {guesses && <h3 className="mt-8 text-lg text-soft">{t(guesses)}</h3>}
+              </div>
+            )}
+            {(found.length > 0 || !(inChecks.length || named.length)) && <p className="mt-3 text-soft">{t(found.length ? 'Cone 160K is our own AI. It guesses from your words, it does not diagnose.' : 'Try other words, or go through the general checks.')}</p>}
             <div className="mt-5">
               {found.length > 0 && <Rows rest={act} rows={found.map((m) => answer(m.id))} />}
-              {found.length > 0 && inChecks.length > 0 && <h3 className="mt-8 mb-2 text-lg text-soft">{t('These words stand in the checks')}</h3>}
+              {(found.length > 0 || named.length > 0) && inChecks.length > 0 && <h3 className="mt-8 mb-2 text-lg text-soft">{t('These words stand in the checks')}</h3>}
               {inChecks.length > 0 && <Found checks={inChecks} rest={act} />}
               <div className="-mt-px">
                 <Rows
@@ -222,7 +234,7 @@ function PartInfo({ id, log, rest }: { id: keyof typeof PARTS; log: Repair[]; re
       <p className="mt-4">{t(part.does)}</p>
       {repairs.length > 0 && (
         <p className="mt-4 font-semibold">
-          {t('Entries about this in your history: {n}.', { n: repairs.length })} {helped && t('Last time this helped ({date}): {fix}', { date: showDate(helped.date), fix: tr(helped.fix) })}
+          {t('Entries about this in your history: {n}.', { n: repairs.length })} {helped && lastTime(helped)}
         </p>
       )}
       <h3 className="mt-7 mb-2 text-lg text-soft">{t('What happened?')}</h3>

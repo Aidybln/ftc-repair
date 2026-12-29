@@ -326,6 +326,29 @@ export const MOVES: Record<string, Move> = {
       return { lift: ramp(s, 0, 0.7) - 0.22 * pull + 0.012 * Math.sin(s * 75) * pull, power: 1 - 0.2 * pull, fault: ramp(s, 1, 1.3) }
     },
   },
+  slips: {
+    for: 4.8,
+    close: true,
+    stays: true,
+    bad: [9],
+    // The motor winds and winds. The lift climbs a little, the chain jumps over the teeth, and it drops back.
+    at: (s) => {
+      const t = s < 0.7 ? 0 : (s - 0.7) % 1.35
+      const climb = ramp(t, 0.05, 0.95) - ramp(t, 0.97, 1.07)
+      return { lift: ramp(s, 0, 0.6) - 0.34 * climb + 0.05 * push(t, 1.07) * Math.cos(t * 40), fault: ramp(s, 1.5, 1.8) }
+    },
+  },
+  falls: {
+    for: 4.6,
+    close: true,
+    stays: true,
+    bad: [9],
+    // It stands at the top, sinks slowly and then falls. A bounce at the bottom.
+    at: (s) => {
+      const down = 0.3 * ramp(s, 0.8, 2.4) + 0.7 * Math.min(1, Math.max(0, s - 2.3) / 0.35) ** 2
+      return { lift: down - 0.1 * push(s, 2.65) * Math.abs(Math.cos((s - 2.65) * 14)), fault: ramp(s, 0.9, 1.4) }
+    },
+  },
   'expansion-hub': {
     for: 2.9,
     begins: 0.2,
@@ -354,6 +377,15 @@ export const MOVES: Record<string, Move> = {
       const [on, sway] = [between(s, 0.2, 4.7, 0.3), between(s, 0.9, 4.6, 0.6)]
       const turning = Math.cos((s - 0.9) * 2) * sway
       return { ...roll(on + turning, on - turning, on + turning, on - turning), turn: 0, yaw: 0.5 * Math.sin((s - 0.9) * 2) * sway, ly: on }
+    },
+  },
+  drifts: {
+    for: 5,
+    // The same program twice: once it ends too far to the left and turned, once too far to the right.
+    at: (s) => {
+      const [first, second] = [ramp(s, 0.3, 1.5) - ramp(s, 2, 2.4), ramp(s, 2.7, 3.9) - ramp(s, 4.4, 4.9)]
+      const rolls = 1.1 * (between(s, 0.3, 1.5, 0.3) + between(s, 2.7, 3.9, 0.3))
+      return { z: 5 * (first + second), x: -10 * first + 11 * second, yaw: -0.28 * first + 0.2 * second, w1: rolls, w2: rolls, w3: rolls, w4: rolls }
     },
   },
   sensor: {

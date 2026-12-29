@@ -28,7 +28,7 @@ export function About() {
           <h2>{t('Where the checks come from')}</h2>
           <p>
             {t(
-              'There are {all} different checks. {official} come straight from the documentation of FIRST and REV Robotics, {based} are conclusions from these pages, {forum} are tips from the FTC forum and {own} are suggestions of an AI without a source. Every check says which kind it is. Only the first kind is verified.',
+              'There are {all} different checks. {official} come straight from the documentation of FIRST and REV Robotics, {based} are conclusions from official pages, {forum} are tips from the FTC forum and {own} are suggestions of an AI without a source. Every check says which kind it is. Only the first kind is verified.',
               { all: checks.length, official: kind('official'), based: kind('based'), forum: kind('forum'), own: kind('own') },
             )}
           </p>
@@ -37,7 +37,7 @@ export function About() {
         </section>
         <section>
           <h2>{t('Cone 160K, our AI')}</h2>
-          <p>{t('It reads your words and chooses up to three problems from our list. It never writes advice, so it cannot invent any. It can still choose the wrong problem, so the last word is yours.')}</p>
+          <p>{t('It reads your words and chooses up to three problems from our list. It never writes advice, so it cannot invent any. It can still choose the wrong problem, so the last word is yours.')} {t('It does not know our three newest problems yet: chains and belts, a falling lift and an inaccurate autonomous. A short list of words finds them.')}</p>
           <p>{t('Cone 160K is not a chatbot but a small model of our own, trained from zero. It has 160 thousand numbers inside and has learned from {n} sentences in three languages. It works in your browser, also without internet, and your words are not sent anywhere.', { n: trained.sentences })}</p>
           <p>
             {t(

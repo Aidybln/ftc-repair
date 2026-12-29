@@ -12,14 +12,16 @@ import { PARTS, partOf } from './parts.ts'
 import { LESSONS } from './practice.ts'
 import { LIGHTS, problem, PROBLEMS, proof, SOURCES } from './problems.ts'
 import { firstLang, LANGS, type Lang, setLang, t, TABLES } from './t.ts'
+import { byTerms, NAMED } from './terms.ts'
 import { WORDS } from './words.ts'
 
 const json = (name: string) => JSON.parse(readFileSync(new URL(name, import.meta.url), 'utf8'))
 const langs = Object.keys(LANGS) as Lang[]
 
-test('the AI knows every problem that we have now', () => {
+test('every problem is known to the AI or has words that name it', () => {
   const { ids } = json('./trained.json') as { ids: string[] }
-  for (const p of PROBLEMS) if (p.id !== 'other') assert.ok(ids.includes(p.id), `${p.id}: run npm run ai`)
+  for (const p of PROBLEMS) if (p.id !== 'other') assert.ok(ids.includes(p.id) || NAMED.includes(p.id), `${p.id}: run npm run ai, or give it words in terms.ts`)
+  for (const id of NAMED) assert.ok(problem(id), id)
   for (const id of ids) assert.ok(!id || problem(id) || LIGHTS.some((l) => id === `light/${l.id}`), `${id} leads nowhere`)
 })
 
@@ -34,7 +36,7 @@ test('links between problems, lights and parts lead somewhere', () => {
   for (const ways of [...LIGHTS.map((l) => l.ways), ...PROBLEMS.flatMap((p) => p.checks).map((c) => c.ways ?? [])]) for (const [, to] of ways) assert.ok(leads(to), to)
   for (const [id, part] of Object.entries(PARTS)) for (const p of part.problems) assert.ok(problem(p), `${id}: ${p}`)
   for (const p of PROBLEMS) assert.equal(!!partOf(p.id), p.id !== 'other', `${p.id} has no part`)
-  for (const p of PROBLEMS) if (p.id !== 'other') for (const l of langs) assert.ok(PHRASES[p.id][l].length >= 4, `${p.id} ${l}`)
+  for (const p of PROBLEMS) if (p.id !== 'other' && !NAMED.includes(p.id)) for (const l of langs) assert.ok(PHRASES[p.id][l].length >= 4, `${p.id} ${l}`)
 })
 
 test('a check with a source has a quote, one without a source has none', () => {
@@ -98,6 +100,18 @@ test('the danger words are written in the letters that plain() leaves', () => {
 })
 
 const repair = (id: string, date: string, more: Partial<Repair> = {}): Repair => ({ id, date, problem: 'servo', title: 'A servo does not move, shakes or gets hot', fix: 'New cable', note: 'claw', ...more })
+
+test('words that name a fault lead to it, and ordinary sentences do not', () => {
+  const named: Record<string, string[]> = {
+    slips: ['the chain came off', 'belt slipping', 'string came off the linear slide pulley', 'слетела цепь', 'ремень проскальзывает', 'слетела нить лифта', 'шынжыр түсіп қалды', 'лифттің жібі шатасып қалды'],
+    falls: ['lift falls down when power off', 'slides wont stay up', 'лифт падает когда выключаем', 'подъёмник сам опускается', 'лифт түсіп кетеді', 'қол орнында тұрмайды'],
+    drifts: ['auto is different every run', 'pinpoint odometry drifts', 'автономка каждый раз едет по разному', 'одометрия врёт', 'автономды режим әр жолы басқа жерге барады'],
+    static: ['ESD'],
+    late: ['loop times are super slow'],
+  }
+  for (const [id, texts] of Object.entries(named)) for (const text of texts) assert.equal(byTerms(text)[0], id, text)
+  for (const text of ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection', 'клешня дёргается', 'робот теряет связь', 'лифт не поднимается', 'рука застряла', 'автономка не запускается', 'the arm is stuck']) assert.deepEqual(byTerms(text), [], text)
+})
 
 test('an imported log cannot bring broken or foreign data', () => {
   assert.throws(() => parseLog('{"a":1}'))
@@ -174,6 +188,11 @@ test('the log reader knows the messages of the FTC software, old and new', () =>
     ['device', 'tilt', 'D RobotCore: system telemetry: key=$System$Error$ msg="User code threw an uncaught exception: IllegalArgumentException - Unable to find a hardware device with the name "tilt""'],
   ]
   for (const [kind, name, ...text] of lines) assert.deepEqual(readLog([...START, ...text.map((l) => at('15:00:20', l))].join('\n')).runs[0].events.map((e) => [e.kind, e.name]), kind ? [[kind, name]] : [], text[0])
+})
+
+test('a lost link does not blame a line of the program', () => {
+  const log = [...START, at('15:00:20', 'I RobotCore: Lost connection while running op mode: TeleOp Drive'), at('15:00:20', 'E LynxI2cDeviceSynch: java.lang.InterruptedException'), at('15:00:20', 'E LynxI2cDeviceSynch: \tat org.firstinspires.ftc.teamcode.Drive.runOpMode(Drive.java:307)')]
+  assert.deepEqual(readLog(log.join('\n')).runs[0].events.map((e) => [e.kind, e.where]), [['link', undefined]])
 })
 
 test('a second failure minutes later is an event of its own', () => {

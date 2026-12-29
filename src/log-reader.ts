@@ -59,6 +59,8 @@ const LINE = /^(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)\.(\d{3})\s+\d+\s+\d+ [VDIWEF] 
 const HALF_YEAR = 183 * 86_400_000
 const STOPPED = '$Stop$Robot$'
 const SAME = 10_000 // The robot repeats a message again and again. Within ten seconds it is one event.
+/** Here the line of the team's own program that follows says where to look. After a lost link it only says what the program was doing when it was stopped. */
+const IN_PROGRAM: Event['kind'][] = ['device', 'error', 'stuck', 'crash']
 
 /** The last log that was read. It stays while the reader goes to the checks and back. `example`: we made it up. */
 export const opened: { log?: ReturnType<typeof readLog> & { file: string; example: boolean } } = {}
@@ -105,8 +107,7 @@ export function readLog(text: string): { runs: Run[]; between: Event[] } {
     // What a team lets its own program print is no message of the FTC software. In a match its lines begin with {number of the match, seconds}.
     const words = m ? (/^(?:RobotCore|HubPowerCycle|DriverStation)\s*: (?:\{[^}]*\} )?(.*)$/.exec(line.slice(m[0].length).trimEnd())?.[1] ?? line) : line.trim()
     if (run) run.end = now
-    // The first line of the team's own program under an error says where to look.
-    if (last && !last.where && now - last.at < 1000 && line.includes('at org.firstinspires.ftc.teamcode')) last.where = /\(([\w$]+\.(?:java|kt):\d+)\)/.exec(line)?.[1]
+    if (last && !last.where && IN_PROGRAM.includes(last.kind) && now - last.at < 1000 && line.includes('at org.firstinspires.ftc.teamcode')) last.where = /\(([\w$]+\.(?:java|kt):\d+)\)/.exec(line)?.[1]
     const command = line.includes('OP_MODE(') ? /CMD_(?:NOTIFY_)?(INIT|RUN)_OP_MODE\(\d+\) (.+)$/.exec(line.trim()) : line.includes('ing to switch to ') ? /switch to op ?mode (.+)$/i.exec(line.trim()) : null
     if (command) {
       const name = command.at(-1)!.trim()

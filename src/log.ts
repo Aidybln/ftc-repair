@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { PARTS, partOf } from './parts.ts'
+import { PROBLEMS } from './problems.ts'
 import { getLang, t, TABLES, type Text } from './t.ts'
 
 export type Repair = {
@@ -77,6 +78,12 @@ export const showDate = (date: string) => (getLang() === 'kk' ? date.split('-').
 
 /** A stored English sentence in the language of the page. A log of another version can hold sentences that we do not know. */
 export const tr = (text: string) => (Object.hasOwn(TABLES.ru, text) ? t(text as Text) : text)
+
+/** Some checks only find the cause. Then the note of the team says what really helped. */
+const finds = (fix: string) => PROBLEMS.some((p) => p.checks.some((c) => c.looks && c.do === fix))
+export const helped = (r: Pick<Repair, 'fix'>) => t(finds(r.fix) ? 'This check found it: {fix}' : 'This helped: {fix}', { fix: tr(r.fix) })
+/** The reminder on the pages of the problem and of the part. */
+export const lastTime = (r: Repair) => [t(finds(r.fix) ? 'Last time this check found it ({date}): {fix}' : 'Last time this helped ({date}): {fix}', { date: showDate(r.date), fix: tr(r.fix) }), r.note].filter(Boolean).join(' ')
 
 const DAYS = 14
 const age = (date: string, now: string) => (Date.parse(now) - Date.parse(date)) / 86_400_000
