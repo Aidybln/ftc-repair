@@ -70,7 +70,7 @@ export function About() {
             </a>
           </p>
         </section>
-        <p className="text-base text-soft">{t('This is a student project for the 4TUNA Hackathon, made together with the AI assistant Claude. FIRST and REV Robotics did not make or approve it. It uses React and the font Commissioner, both free and open.')}</p>
+        <p className="text-base text-soft">{t('Team ClaudeRunners, a student and the AI assistant Claude, made this site for the 4TUNA Hackathon. FIRST, REV Robotics and Anthropic did not make or approve it. It uses React and the font Commissioner, both free and open.')}</p>
       </div>
       <div className={`max-lg:-order-1 ${STAGE}`}>
         <Robot beside={46} className="relative h-64 lg:h-full" />

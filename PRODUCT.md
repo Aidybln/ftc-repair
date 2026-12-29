@@ -12,6 +12,7 @@
 - 120 checks, one at a time, for 29 problems and for the case that none of them fits: what to do, where to look, and which page says so. Every check is marked as official, a conclusion, a tip from the forum or a suggestion of an AI.
 - A history of repairs: what broke, what helped, how long it took, and which part keeps breaking.
 - The black box reads the log file of the robot in the browser and plays it on the 3D robot.
+- No robot at hand? In the practice our 3D robot breaks in nine ways, and you look for the cause with the same steps as on a real one: https://aidybln.github.io/ftc-repair/#/practice
 - Words about smoke, fire or an injury open a red page with the first steps.
 - English, Russian and Kazakh. Works on phones and, after the first visit, without internet.
 
@@ -25,4 +26,4 @@
 - The list of danger words does not know every sentence. "SOS" at the top of every page opens the red page too.
 - The history stays on one device until it is saved to a file.
 
-Made by a student together with the AI assistant Claude for the 4TUNA Hackathon, December 2026. FIRST and REV Robotics did not make or approve this site.
+Made by team ClaudeRunners, a student together with the AI assistant Claude, for the 4TUNA Hackathon, December 2026. FIRST, REV Robotics and Anthropic did not make or approve this site.

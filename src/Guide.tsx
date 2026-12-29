@@ -3,6 +3,7 @@ import { Gamepad } from './Gamepad.tsx'
 import { Hub } from './Hub.tsx'
 import { type Change, type Repair, showDate, today, tr } from './log.ts'
 import { onRobot, partOf } from './parts.ts'
+import type { Practice } from './practice.ts'
 import { type Check, ERASES, lightOf, type Problem, problem, TEST } from './problems.ts'
 import { Robot } from './Robot.tsx'
 import { go, leave, link } from './route.ts'
@@ -47,11 +48,15 @@ function useWork(id: string) {
 /** The first sentence says what to do, the rest what to look for. A short first one takes the next with it. */
 const split = (text: string) => /^(.{20,}?[.!?])\s+(.+)$/s.exec(text)?.slice(1) ?? [text, '']
 
-type Props = { p: Problem; step: number; fixed: boolean; log: Repair[]; save: (change: Change) => boolean }
+type Props = { p: Problem; step: number; fixed: boolean; log: Repair[]; save: (change: Change) => boolean; practice: Practice }
 
-export function Guide({ p, step, fixed, log, save }: Props) {
-  const work = useWork(p.id)
+export function Guide({ p, step, fixed, log, save, practice }: Props) {
+  const { lesson } = practice
+  const work = useWork(lesson ? `practice-${p.id}` : p.id)
   const check = p.checks[step - 1]
+  /** The first check for those who know the basics. 0: this problem has none. */
+  const deep = p.checks.findIndex((c) => c.deep) + 1
+  const right = lesson?.problem === p.id
   const answer = (result: Result) => {
     work.set({ ...work.results, [step]: result })
     go('fix', p.id, step + 1)
@@ -69,7 +74,7 @@ export function Guide({ p, step, fixed, log, save }: Props) {
   const before = log.find((r) => r.problem === p.id && r.fix)
   const home = partOf(p.id)
 
-  if (fixed && check) return <Fixed id={p.id} fix={check.do} add={add} finish={work.clear} />
+  if (fixed && check) return <Fixed id={p.id} fix={check.do} add={add} finish={work.clear} practice={lesson && practice} />
   const [action, details] = check ? split(t(check.do)) : ['', '']
   // Where to look: ports on the hub or buttons on the gamepad. The first check begins with the robot that shows the fault, so there the drawing stands under the text.
   const drawing = (check?.pad || check?.at) && <Drawing check={check} light={lightOf(p.id)} />
@@ -91,15 +96,26 @@ export function Guide({ p, step, fixed, log, save }: Props) {
       <h1 className="text-xl leading-snug font-semibold text-soft lg:text-2xl">{t(p.title)}</h1>
       {check ? (
         <>
+          {lesson && (!right || step === 1 || work.results[step - 1] === 'no') && (
+            <p role="status" className="mt-3 rounded bg-raise px-4 py-3">
+              {t(!right ? 'Our robot shows something else. Compare once more.' : step === 1 ? 'Right, this is the fault. Now do the checks to find its cause.' : 'Our robot passed check {n}. That was not the cause.', { n: step - 1 })}
+            </p>
+          )}
           <div aria-hidden className="mt-3 flex gap-1.5 lg:mt-5">
             {p.checks.map((c, i) => (
-              <span key={c.do} className={`h-2 flex-1 rounded ${i < step ? 'bg-go' : 'bg-line'}`} />
+              <span key={c.do} className={`h-2 flex-1 rounded ${i < step ? 'bg-go' : 'bg-line'} ${i && i === deep - 1 ? 'ml-2.5' : ''}`} />
             ))}
           </div>
           <p className="mt-3 flex flex-wrap gap-x-4 text-base leading-snug">
             <span className="font-semibold">{t('Check {n} of {all}', { n: step, all: p.checks.length })}</span>
+            {check.deep && <span className="font-semibold text-go">{t('For experienced teams')}</span>}
             <Mark of={check} />
           </p>
+          {deep > 0 && !lesson && step <= deep && (
+            <a href={link('fix', p.id, step < deep ? deep : 1)} className="inline-flex min-h-11 items-center text-base underline underline-offset-4 hover:decoration-2">
+              {t(step < deep ? 'I know the basics' : 'Back to the simple checks')}
+            </a>
+          )}
           {check.laptop && <p className="mt-2 text-base font-semibold text-warn">{t('You need a laptop for this, so do not start it between two matches.')}</p>}
           {check.off && <p className="mt-2 font-semibold text-warn">{t('First turn the robot off and unplug the battery.')}</p>}
           <h2 tabIndex={-1} data-focus className={`mt-3 leading-[1.15] tracking-tight outline-none lg:mt-4 ${action.length > 90 ? 'text-2xl lg:text-[2rem]' : 'text-[1.75rem] max-[24rem]:text-2xl lg:text-[2.5rem]'}`}>
@@ -133,7 +149,17 @@ export function Guide({ p, step, fixed, log, save }: Props) {
             </div>
           )}
           <div className="mt-8 flex flex-wrap gap-2 docked:fixed docked:inset-x-0 docked:bottom-0 docked:z-10 docked:border-t docked:border-line docked:bg-ground docked:px-4.5 docked:pt-2.5 docked:pb-[max(0.625rem,env(safe-area-inset-bottom))] docked:[&>*]:px-1.5 docked:[&>*]:text-base">
-            {check.note ? (
+            {lesson ? (
+              right ? (
+                <Button look="main" onClick={() => (check.do === lesson.cause ? go('fix', p.id, step, 'fixed') : answer(check.note ? 'done' : 'no'))} className="docked:flex-1">
+                  {t('Do this check on our robot')}
+                </Button>
+              ) : (
+                <ButtonLink href="#/" look="main" className="docked:flex-1">
+                  {t('Look at our robot again')}
+                </ButtonLink>
+              )
+            ) : check.note ? (
               <Button look="main" onClick={() => answer('done')} className="docked:flex-1">
                 {t('Done, next check')}
               </Button>
@@ -212,7 +238,7 @@ const Checks = ({ p, step, results }: { p: Problem; step?: number; results: Reco
 )
 
 /** The robot works again, so the whole screen is as green as its light. */
-function Fixed({ id, fix, add, finish }: { id: string; fix: Text; add: (fix: string, note: string) => boolean; finish: () => void }) {
+function Fixed({ id, fix, add, finish, practice }: { id: string; fix: Text; add: (fix: string, note: string) => boolean; finish: () => void; practice?: Practice }) {
   const [note, setNote] = useState('')
   const [failed, setFailed] = useState(false)
   const submit = (event: FormEvent) => {
@@ -227,7 +253,28 @@ function Fixed({ id, fix, add, finish }: { id: string; fix: Text; add: (fix: str
           {t('Fixed!')}
         </h1>
         <div className="order-3 px-4.5 pb-12 lg:px-0">
-        <p className="mt-6 text-xl font-semibold">{t('This helped: {fix}', { fix: t(fix) })}</p>
+        <p className="mt-6 text-xl font-semibold">{t(practice ? 'This was the cause: {fix}' : 'This helped: {fix}', { fix: t(fix) })}</p>
+        {practice ? (
+          <>
+            <p className="mt-4">{t('With your own robot you save here what helped, and the next time the site reminds you of it.')}</p>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+              {(['next', 'end'] as const).map((then) => (
+                <Button
+                  key={then}
+                  look={then === 'next' ? 'main' : 'text'}
+                  onClick={() => {
+                    finish()
+                    practice[then]()
+                    leave()
+                  }}
+                >
+                  {t(then === 'next' ? 'Another fault' : 'End the practice')}
+                </Button>
+              ))}
+            </div>
+          </>
+        ) : (
+        <>
         <label className="mt-8 block">
           <span className="block">{t('A note for the team, for example which cable it was. You can leave it empty.')}</span>
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} className="mt-2.5 w-full rounded bg-sheet px-4 py-3" />
@@ -247,6 +294,8 @@ function Fixed({ id, fix, add, finish }: { id: string; fix: Text; add: (fix: str
             {t('Finish without saving')}
           </Button>
         </div>
+        </>
+        )}
         <Feedback about={`${id}, fixed`} className="mt-8" />
         </div>
       </form>

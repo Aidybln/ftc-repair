@@ -7,11 +7,12 @@ import { Danger } from './Danger.tsx'
 import { Guide } from './Guide.tsx'
 import { Log } from './Log.tsx'
 import { useLog } from './log.ts'
+import { usePractice } from './practice.ts'
 import { problem } from './problems.ts'
 import { start, useRelease } from './release.ts'
 import { flushSync } from 'react-dom'
 import { readyRobot } from './robot.ts'
-import { link, onRoute, useRoute } from './route.ts'
+import { leave, link, onRoute, useRoute } from './route.ts'
 import { Start } from './Start.tsx'
 import { firstLang, LANGS, type Lang, setLang, t } from './t.ts'
 
@@ -63,10 +64,19 @@ export default function App() {
   setLang(lang) // Before the children are drawn: they read it.
   const { log, save } = useLog()
   const release = useRelease()
+  const practice = usePractice()
+  const { lesson } = practice
   const p = page === 'fix' ? problem(id) : undefined
   const fixed = !!p && end === 'fixed'
   // Smoke or an injury comes before every search result. "all" in the address: the reader said that it is not about danger.
   const alarm = page === 'danger' ? (id === 'hurt' ? 'hurt' : 'fire') : page === 'find' && step !== 'all' ? danger(id) : undefined
+
+  // The address of the practice can be sent to somebody: it begins at once, on the start page.
+  useEffect(() => {
+    if (page !== 'practice') return
+    practice.start()
+    leave()
+  }, [page, practice])
 
   const first = useRef(true)
   useEffect(() => {
@@ -81,8 +91,8 @@ export default function App() {
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('solid-green', fixed)
     document.documentElement.classList.toggle('danger', !!alarm)
-    document.documentElement.classList.toggle('news', release === 'new')
-  }, [fixed, alarm, release])
+    document.documentElement.classList.toggle('news', lesson ? !fixed : release === 'new')
+  }, [fixed, alarm, release, lesson])
 
   const choose = (next: Lang) => {
     change(next)
@@ -95,7 +105,21 @@ export default function App() {
 
   return (
     <>
-      {release === 'new' && (
+      {lesson && !fixed ? (
+        <p role="status" className="flex min-h-11 flex-wrap items-center gap-x-5 bg-raise px-4.5 text-base lg:px-10">
+          {t('Practice: our robot is broken.')}
+          <button
+            type="button"
+            onClick={() => {
+              practice.end()
+              leave()
+            }}
+            className="min-h-11 cursor-pointer font-semibold underline underline-offset-4"
+          >
+            {t('End the practice')}
+          </button>
+        </p>
+      ) : release === 'new' && !lesson && (
         <p role="status" className="flex flex-wrap items-center gap-x-5 bg-raise px-4.5 text-base lg:px-10">
           {t('A new version of the site is ready.')}
           <button type="button" onClick={start} className="min-h-11 cursor-pointer font-semibold underline underline-offset-4">
@@ -135,7 +159,7 @@ export default function App() {
         {alarm ? (
           <Danger kind={alarm} words={page === 'find' ? id : undefined} />
         ) : p ? (
-          <Guide key={p.id} p={p} step={Math.max(1, Math.trunc(Number(step)) || 1)} fixed={fixed} log={log} save={save} />
+          <Guide key={`${p.id} ${!!lesson}`} p={p} step={Math.max(1, Math.trunc(Number(step)) || 1)} fixed={fixed} log={log} save={save} practice={practice} />
         ) : page === 'log' ? (
           <Log log={log} save={save} />
         ) : page === 'box' ? (
@@ -145,7 +169,7 @@ export default function App() {
         ) : page === 'about' ? (
           <About />
         ) : (
-          <Start view={page} id={id} log={log} />
+          <Start view={page} id={id} log={log} lesson={lesson} />
         )}
         </Guard>
       </main>

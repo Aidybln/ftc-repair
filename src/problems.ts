@@ -91,6 +91,8 @@ export type Check = {
   laptop?: true
   /** Replaces the Robot Controller app, and with it a program made in Android Studio. */
   erases?: true
+  /** For teams that have already done the simple things. These come last, and "I know the basics" leads straight to them. */
+  deep?: true
   /** Repairs nothing: it makes the robot safe or tells where to look. So its only answer is "Done, next check". */
   note?: true
   /** The check uses the program Test Hardware. The site then shows how to work with it. */

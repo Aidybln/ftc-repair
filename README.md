@@ -6,7 +6,9 @@
 
 A website that helps teams of the FIRST Tech Challenge to find out what is wrong with their robot. Tap a part of the 3D robot, choose a color of the status light, describe the fault in your own words or give the site the log file of the robot, and get checks one by one: what to do, where to look, and which official page says so. English, Russian and Kazakh. It works on a phone and, after the first visit, without internet, because teams may not bring their own Wi-Fi to an event.
 
-Made for challenge 1 (robot repair assistant) of the 4TUNA Hackathon, December 2026, by a student together with the AI assistant Claude.
+Made for challenge 1 (robot repair assistant) of the 4TUNA Hackathon, December 2026, by team ClaudeRunners: a student together with the AI assistant Claude.
+
+**No robot at hand?** https://aidybln.github.io/ftc-repair/#/practice breaks ours. Find out why, with the same steps as on a real one.
 
 ## How it is built
 
@@ -23,6 +25,7 @@ React, TypeScript, Vite and Tailwind. There is no server: the build is a folder 
 | `src/danger.ts` | Words about smoke, fire and injuries. They come before the AI, also while somebody is still typing, and lead to a safety page |
 | `src/Robot.tsx`, `src/robot.ts`, `src/robot/` | The 3D robot and the code that draws it |
 | `src/moves.ts` | How the robot shows each problem |
+| `src/practice.ts` | The practice without a robot: which fault our robot has, and which check finds its cause |
 | `src/log.ts`, `src/Log.tsx` | History of repairs, stored on the device, with warnings about parts that keep breaking |
 | `src/sw.js`, `src/release.ts` | Work without internet and updates |
 | `scripts/` | Training and test of the AI, check of the sources, the Blender scripts of the robot, the font |
@@ -102,4 +105,4 @@ It knows eleven kinds of messages that the FTC software writes when something go
 
 ## Credits
 
-The font Commissioner is under the SIL Open Font License (`src/fonts/Commissioner-OFL.txt`). Quotes belong to FIRST, REV Robotics and the members of the FTC forum. FIRST and REV Robotics did not make or approve this site.
+The font Commissioner is under the SIL Open Font License (`src/fonts/Commissioner-OFL.txt`). Quotes belong to FIRST, REV Robotics and the members of the FTC forum. FIRST, REV Robotics and Anthropic did not make or approve this site.

@@ -9,6 +9,7 @@ import { type Event, inLog, KINDS, opened, readLog, shows } from './log-reader.t
 import { rank } from './match.ts'
 import { JOINTS, MOVES, REST, skeleton } from './moves.ts'
 import { PARTS, partOf } from './parts.ts'
+import { LESSONS } from './practice.ts'
 import { LIGHTS, problem, PROBLEMS, proof, SOURCES } from './problems.ts'
 import { firstLang, LANGS, type Lang, setLang, t, TABLES } from './t.ts'
 import { WORDS } from './words.ts'
@@ -257,4 +258,22 @@ test('a history file with strange words cannot break the page', () => {
 
 test('the day of a repair is the local day', () => {
   assert.equal(today(new Date(2026, 11, 8, 0, 5)), '2026-12-08')
+})
+
+test('every lesson of the practice can be solved: its cause is a simple check of its problem that repairs something', () => {
+  assert.equal(new Set(LESSONS.map((l) => l.problem)).size, LESSONS.length)
+  for (const { problem: id, cause } of LESSONS) {
+    const check = problem(id)?.checks.find((c) => c.do === cause)
+    assert.ok(check && !check.note && !check.deep, `${id}: ${cause}`)
+    assert.ok(Object.hasOwn(MOVES, id), `${id} is not seen on the robot`)
+  }
+})
+
+test('the checks for experienced teams come after the simple ones', () => {
+  for (const p of PROBLEMS) {
+    const first = p.checks.findIndex((c) => c.deep)
+    if (first < 0) continue
+    assert.ok(first > 0, `${p.id} has no simple check`)
+    assert.ok(p.checks.slice(first).every((c) => c.deep), `${p.id}: a simple check stands behind a deep one`)
+  }
 })

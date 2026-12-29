@@ -7,10 +7,11 @@ import { type Repair, showDate, tr } from './log.ts'
 import { inLog } from './log-reader.ts'
 import { rank } from './match.ts'
 import { onRobot, PARTS, partOf } from './parts.ts'
+import type { Practice } from './practice.ts'
 import { lightOf, LIGHTS, problem } from './problems.ts'
 import { useRelease } from './release.ts'
 import { Robot } from './Robot.tsx'
-import { PART_IDS, readyRobot } from './robot.ts'
+import { PART_IDS, readyRobot, theRobot } from './robot.ts'
 import { go, link } from './route.ts'
 import { t, type Text } from './t.ts'
 import { Bulb, Button, Evidence, Rows, STAGE, useMedia, Ways, WIDE } from './ui.tsx'
@@ -19,7 +20,7 @@ import { Bulb, Button, Evidence, Rows, STAGE, useMedia, Ways, WIDE } from './ui.
 const SURE = 0.7
 
 /** The start page. The robot stays in place, and what the user picked opens beside it: a part, a light or an answer of the AI. */
-export function Start({ view, id, log }: { view: string; id: string; log: Repair[] }) {
+export function Start({ view, id, log, lesson }: { view: string; id: string; log: Repair[]; lesson: Practice['lesson'] }) {
   const part = view === 'part' && Object.hasOwn(PARTS, id) ? (id as keyof typeof PARTS) : undefined
   const chosen = view === 'light' ? LIGHTS.find((l) => l.id === id) : undefined
   const query = view === 'find' ? id : ''
@@ -48,7 +49,8 @@ export function Start({ view, id, log }: { view: string; id: string; log: Repair
   const guess = !open && !alarm && heard.trim() ? rank(heard)[0] : undefined
   const fault = open ? found[0]?.id : guess && guess.score >= SURE ? guess.id : undefined
   const light = chosen ?? (fault ? lightOf(fault) : undefined)
-  const act = alarm ? 'off' : light ? light.fault : fault
+  // In the practice the robot stays broken in the same way, whatever the reader thinks of.
+  const act = alarm ? 'off' : lesson ? lesson.problem : light ? light.fault : fault
   const home = fault ? partOf(fault) : undefined
   // A fault of the program shows on the part that its first check names, most often on the screen of the Driver Hub.
   const shown = alarm ? 'switch' : chosen ? 'hub' : part ? onRobot(part) : home === 'program' ? problem(fault!)!.checks[0].part : fault ? (home ?? 'hub') : undefined
@@ -68,7 +70,16 @@ export function Start({ view, id, log }: { view: string; id: string; log: Repair
           <h1 tabIndex={-1} data-focus className="text-[2.5rem] leading-none tracking-tight outline-none lg:text-6xl">
             {t('What broke?')}
           </h1>
-          <p className="mt-2 text-lg text-soft lg:mt-3">{t('Tap a part of the robot.')} <span className="max-lg:hidden">{t('You can also turn it.')}</span></p>
+          {lesson ? (
+            <p className="mt-2 text-lg text-soft lg:mt-3">{t('Watch our robot. Then tap the part, write what you see, or choose the light.')} <Seen problem={lesson.problem} /></p>
+          ) : (
+            <p className="mt-2 text-lg text-soft lg:mt-3">
+              {t('Tap a part of the robot.')} <span className="max-lg:hidden">{t('You can also turn it.')}</span>{' '}
+              <a href={link('practice')} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">
+                {t('No robot at hand? Practise on ours.')}
+              </a>
+            </p>
+          )}
         </div>
         {!open && (
           <div className="order-3 px-4.5 pt-4 lg:px-0 lg:pt-0">
@@ -130,7 +141,7 @@ export function Start({ view, id, log }: { view: string; id: string; log: Repair
         )}
         {part && (
           <Sheet key={part} title={t(PARTS[part].name)}>
-            <PartInfo id={part} log={log} />
+            <PartInfo id={part} log={log} rest={act} />
           </Sheet>
         )}
         {chosen && (
@@ -169,6 +180,13 @@ export function Start({ view, id, log }: { view: string; id: string; log: Repair
   )
 }
 
+/** What the robot shows in the practice, in words: for a screen reader, and for everybody where the 3D picture is missing. */
+function Seen({ problem: id }: { problem: string }) {
+  const [none, setNone] = useState(false)
+  useEffect(() => void theRobot().then((robot) => setNone(!robot), () => setNone(true)), [])
+  return <span className={none ? 'font-semibold text-ink' : 'sr-only'}>{t(problem(id)!.title)}.</span>
+}
+
 /** What a user can write. The robot shows each of these faults. */
 const EXAMPLES: Text[] = ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection']
 
@@ -192,7 +210,7 @@ const Sheet = ({ title, icon, children }: { title: string; icon?: ReactNode; chi
   </section>
 )
 
-function PartInfo({ id, log }: { id: keyof typeof PARTS; log: Repair[] }) {
+function PartInfo({ id, log, rest }: { id: keyof typeof PARTS; log: Repair[]; rest?: string }) {
   const part = PARTS[id]
   const repairs = log.filter((r) => partOf(r.problem) === id)
   const helped = repairs.find((r) => r.fix)
@@ -205,7 +223,7 @@ function PartInfo({ id, log }: { id: keyof typeof PARTS; log: Repair[] }) {
         </p>
       )}
       <h3 className="mt-7 mb-2 text-lg text-soft">{t('What happened?')}</h3>
-      <Rows rows={part.problems.map((p) => ({ href: link('fix', p), text: t(problem(p)!.title), act: p }))} />
+      <Rows rest={rest} rows={part.problems.map((p) => ({ href: link('fix', p), text: t(problem(p)!.title), act: p }))} />
       {id === 'hub' && (
         <div className="mt-8">
           <Lights />
