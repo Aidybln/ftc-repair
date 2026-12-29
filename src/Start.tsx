@@ -108,7 +108,7 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
         )}
         <section className={`order-4 px-4.5 pt-5 lg:p-0 ${beside}`}>
           {!lesson && (
-            <ButtonLink href={link('box')} className="mb-7 w-full lg:hidden">
+            <ButtonLink href={link('box')} className="mb-7 w-full lg:mb-5">
               {t('Black box: the log of the robot')}
             </ButtonLink>
           )}
@@ -116,6 +116,7 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
         </section>
         <section className={`order-5 px-4.5 pt-7 pb-10 lg:p-0 ${beside}`}>
           <Rows
+            pairs
             rows={[
               { href: link('part', 'program'), text: t('A problem in the program') },
               { href: link('deep'), text: t('Deeper checks') },

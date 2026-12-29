@@ -17,7 +17,7 @@ import { Start } from './Start.tsx'
 import { firstLang, LANGS, type Lang, setLang, t, type Text } from './t.ts'
 
 const KEY = 'ftc-repair-lang'
-/** The pages in the header. On a phone there is no room for the black box: its button stands on the start page. */
+/** The pages in the header. On a phone there is no room for the black box, but it has a button on the start page too. */
 const PAGES: Record<string, Text> = { box: 'Black box', log: 'History', about: 'About' }
 const stored = () => {
   try {

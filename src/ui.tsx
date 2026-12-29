@@ -22,14 +22,14 @@ export const ButtonLink = ({ look = 'other', className = '', ...props }: Compone
   <a className={`${SHAPE} ${LOOK[look]} ${className}`} {...props} />
 )
 
-/** A list of big links under each other. While one with `act` is pointed at, the robot shows this fault, then `rest` again. */
-export const Rows = ({ rows, rest }: { rows: { href: string; text: string; strong?: boolean; note?: string; hint?: string; act?: string }[]; rest?: string }) => {
+/** A list of big links under each other. While one with `act` is pointed at, the robot shows this fault, then `rest` again. `pairs`: on a wide screen two stand side by side. */
+export const Rows = ({ rows, rest, pairs }: { rows: { href: string; text: string; strong?: boolean; note?: string; hint?: string; act?: string }[]; rest?: string; pairs?: boolean }) => {
   const acts = rows.some((r) => r.act)
   // A row that vanishes under the mouse does not say that the mouse has left.
   useEffect(() => (acts ? () => readyRobot()?.play(rest) : undefined), [acts, rest])
   const show = (act?: string) => act && { onPointerEnter: () => readyRobot()?.play(act), onFocus: () => readyRobot()?.play(act), onPointerLeave: () => readyRobot()?.play(rest), onBlur: () => readyRobot()?.play(rest) }
   return (
-  <ul className="divide-y divide-line border-y border-line">
+  <ul className={`divide-y divide-line border-y border-line ${pairs ? 'lg:grid lg:grid-cols-2 lg:gap-x-5 lg:divide-y-0 lg:[&_a]:text-lg lg:[&_a]:leading-snug lg:[&>li]:border-line lg:[&>li:nth-child(n+3)]:border-t' : ''}`}>
     {rows.map((r) => (
       <li key={r.text}>
         <a href={r.href} {...show(r.act)} className={`flex min-h-14 flex-col justify-center py-3.5 text-xl leading-snug hover:text-go ${r.strong === false ? '' : 'font-semibold'}`}>
