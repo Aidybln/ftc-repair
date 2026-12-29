@@ -289,6 +289,7 @@ export const PROBLEMS: Problem[] = [
       {
         ...PLUGS,
         do: 'Push all yellow power plugs in all the way: at the battery, at the main switch and at the hub. If one is loose, try another power cable first.',
+        why: 'Every plug on the way from the battery to the hub can be the loose one.',
         quote: 'If you do find a loose connection, first try replacing the cable',
       },
       {
@@ -618,6 +619,7 @@ export const PROBLEMS: Problem[] = [
         quote: 'High current draw from motors or servos causing a “brown-out” that temporarily affects the Robot Controller’s Wi-Fi antenna.',
         ours: true,
       },
+      PLUGS,
       PING,
       BLUE_USB,
       {
@@ -642,6 +644,7 @@ export const PROBLEMS: Problem[] = [
         source: 'forumRestarts',
         quote: 'a robot controller reboot takes about 30-45 seconds, but a zapped Wi-Fi can possibly recover quicker though most often it does not at all',
         ours: true,
+        ways: [['The light went out or turned blue', 'fix/power-cut'], ['The light stayed green', 'fix/static']],
         note: true,
         deep: true,
       },
@@ -656,7 +659,7 @@ export const PROBLEMS: Problem[] = [
         looks: true,
       },
     ],
-    related: ['static', 'brown-out'],
+    related: ['power-cut', 'static', 'brown-out'],
   },
   {
     id: 'static',
@@ -960,8 +963,8 @@ export const PROBLEMS: Problem[] = [
     title: 'Motors stop now and then, but the robot stays connected',
     checks: [
       {
-        do: 'When the motors stop, press START and A on the gamepad before you do anything else. For driver 2 it is START and B. If the robot drives again, the gamepad had lost its connection. Then push its plug in firmly, fasten the cable so that nobody can pull on it, and try another gamepad.',
-        why: 'A gamepad that drops out for a moment has to be chosen again. Until then the robot gets no commands, although the Driver Hub is connected.',
+        do: 'When the motors stop, press START and A on the gamepad before you do anything else. For driver 2 it is START and B. If the robot drives again, the gamepad had lost its connection. If it comes back by itself, test the gamepad with the robot on blocks: hold a stick and move the plug and the cable a little. If the motors stop, push the plug in firmly, fasten the cable so that nobody can pull on it, and try another gamepad.',
+        why: 'When a gamepad loses contact for a moment, the Driver Station can sometimes find it again by itself. If not, it has to be chosen again. Until then the robot gets no commands, although the Driver Hub is connected.',
         pad: ['start', 'a'],
         source: 'common',
         quote: 'If the gamepad was temporarily disconnected from the Driver Station, the driver will have to re-designate which driver they would like to be by pressing START and A',
@@ -972,7 +975,7 @@ export const PROBLEMS: Problem[] = [
         why: 'When you turn the robot off, this message is gone.',
         part: 'driver',
         source: 'releaseNotes',
-        quote: 'Displays warning when hub loses and regains power during an OpMode run',
+        quote: 'Specifies whether the condition is current or occurred temporarily during an OpMode run',
         ours: true,
         ways: [['The battery is too low', 'fix/brown-out'], ['A hub is not responding', 'fix/expansion-hub'], ['Power loss', 'fix/power-cut'], ['Red text or a window with an error', 'fix/red-error']],
         looks: true,
@@ -988,13 +991,13 @@ export const PROBLEMS: Problem[] = [
         looks: true,
       },
       {
-        do: 'Remember which motors stopped, and follow their cables to the hub. If all of them go to the Expansion Hub, replace the thin data cable between the two hubs, even if it looks good. Lay the new one away from the motor cables.',
-        why: 'One bad cable takes away all motors of this hub at the same time.',
+        do: 'Remember which motors stopped, and follow their cables to the hub. If all of them go to the Expansion Hub, push in both ends of the two cables between the hubs: the power cable with the yellow plugs and the thin data cable with three wires. If it happens again, replace the data cable, even if it looks good, and lay the new one away from the motor cables.',
+        why: 'One bad cable between the hubs takes away all motors of this hub at the same time.',
         at: ['rs485'],
         source: 'issueRs485',
         quote: 'After replacing the RS 485 cable, everything is working properly',
         off: true,
-        ways: [['Only one motor stops', 'fix/one-motor']],
+        ways: [['Only one motor stops', 'fix/one-motor'], ['All of them are on the Expansion Hub', 'fix/expansion-hub']],
       },
       {
         do: 'Look for a loose motor plug. Pull gently on both ends of each motor cable and move the cable a little. Then tie it down a few centimetres before each plug and leave it some slack.',
@@ -1026,8 +1029,8 @@ export const PROBLEMS: Problem[] = [
         looks: true,
       },
       {
-        do: 'Search the program for a while loop that waits for a motor with isBusy(). Add opModeIsActive() and a time limit to its condition, as in the sample program RobotAutoDriveByEncoder_Linear.',
-        why: 'While such a loop waits, the program does not read the sticks. If the arm never arrives, the whole robot seems dead although nothing is broken.',
+        do: 'Search the TeleOp program for sleep() and for a while loop that waits for a motor with isBusy(). Take them out of the driving loop: give the arm its target with RUN_TO_POSITION and let the program go on, the hub moves the arm by itself. In autonomous such a loop may stay, but it needs opModeIsActive() and a time limit in its condition, as in the sample program RobotAutoDriveByEncoder_Linear.',
+        why: 'While such a loop waits, the program does not read the sticks. If the arm never arrives, the whole robot seems dead although nothing is broken. A time limit only makes this pause shorter.',
         part: 'hub',
         source: 'encoderSample',
         quote: 'keep looping while we are still active, and there is time left, and both motors are running.',
@@ -1855,13 +1858,13 @@ export const PROBLEMS: Problem[] = [
     title: 'The Driver Station says that an app is obsolete or that the versions do not match',
     checks: [
       {
-        do: 'Read in the message which app is too old. The Robot Controller app is on the robot, the Driver Station app is on the Driver Hub. The first two numbers of both versions should be the same, for example 12.0 and 12.0.',
-        why: 'You see both versions in the menu of the Driver Station (three dots) under About, while it is connected to the robot. An older version is allowed at an event, but the two apps must fit each other.',
+        do: 'Read the message to the end. If it says obsolete, the app is from an earlier season: install the new version, even if both apps have the same number. If it says that the versions do not match, the first two numbers must become the same, for example 12.0 and 12.0. The Robot Controller app is on the robot, the Driver Station app is on the Driver Hub.',
+        why: 'You see both versions in the menu of the Driver Station (three dots) under About, while it is connected to the robot. FIRST allows an older version at an event, but recommends that the two apps match. The message can also name the system of a hub (Control Hub OS, Driver Hub OS): update it in the same way.',
         part: 'driver',
         source: 'updating',
         quote: 'it is highly recommended that the installed Robot Controller App and Driver Station App versions match major and minor values to ensure compatibility',
         ours: true,
-        ways: [['The Driver Station app is too old', 'fix/versions/2'], ['The Robot Controller app is too old', 'fix/versions/3']],
+        ways: [['The Driver Station app or the Driver Hub is too old', 'fix/versions/2'], ['The Robot Controller app or the Control Hub is too old', 'fix/versions/3']],
         looks: true,
       },
       {

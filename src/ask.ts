@@ -15,7 +15,7 @@ const all = (ids: string[], fit: 1 | 2 | 3): Fits => Object.fromEntries(ids.map(
 const LIT = ['no-power', 'solid-blue', 'blinking-blue', 'blinking-orange']
 const MECHANICS = ['stuck', 'slips', 'falls', 'position', 'short', 'jam', 'leaks']
 /** These do not come and go: they are there until somebody repairs them. */
-const STAYS = ['no-power', 'no-motors', 'device-name', 'not-in-list', 'wrong-way', 'left-stick', 'solid-blue', 'blinking-blue', 'cannot-connect', 'moves-on-init', 'camera', 'sensor', 'one-motor', 'servo', 'driver-hub', ...MECHANICS]
+const STAYS = ['no-power', 'no-motors', 'device-name', 'not-in-list', 'wrong-way', 'left-stick', 'solid-blue', 'blinking-blue', 'cannot-connect', 'moves-on-init', 'camera', 'sensor', 'one-motor', 'servo', 'driver-hub', 'red-error', 'expansion-hub', 'versions', 'blinking-orange', ...MECHANICS]
 
 export const QUESTIONS: Question[] = [
   {
@@ -24,7 +24,7 @@ export const QUESTIONS: Question[] = [
     answers: [
       ['The robot is dark, or a light on it looks strange', { ...all(LIT, 3), 'power-cut': 1, 'expansion-hub': 1 }],
       ['It does not connect, or the connection breaks', { 'cannot-connect': 3, 'drops-out': 3, 'driver-hub': 2, 'solid-blue': 1, 'blinking-blue': 1, static: 1, 'power-cut': 1 }],
-      ['It is connected, but it does not drive, gets weak or stops', { 'cuts-out': 3, 'no-motors': 3, 'brown-out': 3, gamepad: 3, 'one-motor': 2, 'expansion-hub': 2, 'left-stick': 2, static: 1, 'red-error': 1 }],
+      ['It is connected, but it does not drive, gets weak or stops', { 'cuts-out': 3, 'no-motors': 3, 'brown-out': 3, gamepad: 3, 'one-motor': 2, 'expansion-hub': 2, 'left-stick': 2, static: 1, 'red-error': 1, late: 1 }],
       ['It drives, but not as I want', { 'wrong-way': 3, 'drives-alone': 3, late: 3, imu: 2, drifts: 2, 'left-stick': 1, slips: 1, position: 1 }],
       ['An arm, a lift, a servo, the intake or the shooter', { ...all(MECHANICS, 3), servo: 3, 'one-motor': 1 }],
       ['A camera or a sensor', { camera: 3, sensor: 3, imu: 3, drifts: 1 }],
@@ -36,8 +36,8 @@ export const QUESTIONS: Question[] = [
     ask: 'What stopped, or does not move?',
     how: 'Remember the moment, or watch a video of the match.',
     answers: [
-      ['Everything, also the arm and the servos', { ...all(['gamepad', 'brown-out', 'no-motors'], 3), ...all(['red-error', 'drops-out', 'power-cut', 'static', 'blinking-orange', 'cuts-out'], 2), ...all(['no-power', 'late', 'cannot-connect', 'driver-hub', 'solid-blue', 'blinking-blue'], 1) }],
-      ['Several motors, the others go on', { 'expansion-hub': 3, 'left-stick': 2, 'cuts-out': 1 }],
+      ['Everything, also the arm and the servos', { ...all(['gamepad', 'brown-out', 'no-motors'], 3), ...all(['red-error', 'drops-out', 'power-cut', 'static', 'blinking-orange', 'cuts-out', 'late', 'expansion-hub'], 2), ...all(['no-power', 'cannot-connect', 'driver-hub', 'solid-blue', 'blinking-blue'], 1) }],
+      ['Several motors, the others go on', { 'expansion-hub': 3, gamepad: 2, 'left-stick': 2, ...all(['brown-out', 'power-cut', 'cuts-out'], 1) }],
       ['Only one motor or one wheel', { 'one-motor': 3 }],
       ['The motor turns, but the wheel or arm does not', { slips: 3 }],
       ['Only a servo', { servo: 3, leaks: 2 }],
@@ -48,11 +48,12 @@ export const QUESTIONS: Question[] = [
     ask: 'What made the robot work again?',
     how: 'Ask the drivers what they pressed in that moment.',
     answers: [
-      ['Nothing, it came back by itself after some seconds', { 'brown-out': 3, 'expansion-hub': 2, late: 2, 'drops-out': 2, 'cuts-out': 1, static: 1, 'blinking-orange': 1 }],
+      ['Nothing, it came back by itself after some seconds', { 'brown-out': 3, ...all(['expansion-hub', 'power-cut', 'gamepad', 'late', 'drops-out'], 2), ...all(['one-motor', 'cuts-out', 'static', 'blinking-orange'], 1) }],
       ['START and A, or plugging the gamepad in again', { gamepad: 3, 'drives-alone': 2 }],
-      ['INIT and START again', { 'red-error': 3, 'drops-out': 1, 'wont-stop': 1 }],
+      ['INIT and START again', { 'red-error': 3, ...all(['cuts-out', 'late', 'drops-out', 'wont-stop'], 1) }],
       ['Turning the robot off and on, or moving a cable', { 'power-cut': 3, static: 3, 'expansion-hub': 2, 'one-motor': 2, 'wont-stop': 2, 'cuts-out': 1, imu: 1, camera: 1, sensor: 1 }],
       ['A pause of some minutes', { 'one-motor': 2, servo: 2, stuck: 1, 'brown-out': 1, 'cuts-out': 1 }],
+      ['Another battery', { 'brown-out': 3, 'blinking-orange': 3, 'no-power': 2, 'cuts-out': 1 }],
       ['Nothing, it still does not work', all(STAYS, 3)],
     ],
   },
@@ -65,8 +66,8 @@ export const QUESTIONS: Question[] = [
       ['A hub is not responding', { 'expansion-hub': 3, 'blinking-blue': 1, static: 1 }],
       ['Power loss', { 'power-cut': 3 }],
       ['Red text or a window with an error', { 'red-error': 3, 'device-name': 3, versions: 3, camera: 1, sensor: 1, 'wont-stop': 1 }],
-      ['It is disconnected from the robot', { 'drops-out': 3, 'cannot-connect': 3, ...all(['solid-blue', 'blinking-blue', 'no-power', 'power-cut', 'static', 'driver-hub'], 1) }],
-      ['No message, and it is connected', { ...all(['gamepad', 'left-stick', 'one-motor', 'slips', 'wrong-way'], 3), ...all(['late', 'cuts-out', 'no-motors', 'servo', 'drives-alone', 'imu', 'drifts', 'moves-on-init', 'not-in-list', ...MECHANICS], 2) }],
+      ['It is disconnected from the robot', { 'drops-out': 3, 'cannot-connect': 3, ...all(['power-cut', 'static'], 2), ...all(['solid-blue', 'blinking-blue', 'no-power', 'driver-hub', 'brown-out'], 1) }],
+      ['No message, and it is connected', { ...all(['gamepad', 'left-stick', 'one-motor', 'slips', 'wrong-way'], 3), ...all(['late', 'cuts-out', 'brown-out', 'no-motors', 'servo', 'drives-alone', 'imu', 'drifts', 'moves-on-init', 'not-in-list', ...MECHANICS], 2), ...all(['expansion-hub', 'power-cut', 'static'], 1) }],
     ],
   },
   {
@@ -74,16 +75,17 @@ export const QUESTIONS: Question[] = [
     ask: 'What happened just before?',
     how: 'Think of the last two or three times. The same moment every time is a strong clue.',
     answers: [
-      ['The robot hit or touched something', { 'power-cut': 3, static: 3, ...all(['one-motor', 'drops-out', 'slips'], 1) }],
-      ['It drove fast, turned, pushed or lifted', { 'brown-out': 3, slips: 2, ...all(['drifts', 'one-motor', 'stuck', 'falls'], 1) }],
+      ['The robot hit or touched something', { 'power-cut': 3, static: 3, ...all(['expansion-hub', 'one-motor'], 2), ...all(['drops-out', 'slips'], 1) }],
+      ['It drove fast, turned, pushed or lifted', { 'brown-out': 3, slips: 2, ...all(['drops-out', 'drifts', 'one-motor', 'stuck', 'falls'], 1) }],
       ['Somebody changed the program, the configuration or a cable', { ...all(['device-name', 'not-in-list', 'wrong-way', 'moves-on-init'], 3), ...all(['red-error', 'wont-stop', 'no-motors', 'position'], 2), ...all(['left-stick', 'expansion-hub', 'cannot-connect', 'imu', 'camera', 'sensor'], 1) }],
       ['The Driver Hub was asleep, or a gamepad was unplugged', { gamepad: 3, 'driver-hub': 2, 'drives-alone': 2, 'cannot-connect': 1 }],
+      ['A driver pressed one certain button, or the arm or lift started', { 'red-error': 3, 'cuts-out': 2, late: 2, 'brown-out': 1, stuck: 1 }],
     ],
   },
   {
     id: 'light',
     ask: 'Which light is on the Control Hub?',
-    how: 'It is on the right side of the hub, above the small button.',
+    how: 'It is on the right side of the hub, above the small button. Watch it for 10 seconds: green with a short blue blink every 5 seconds counts as solid green.',
     answers: [
       ['No light', { 'no-power': 3, 'power-cut': 1 }],
       ['Solid green', all(IDS.filter((id) => !LIT.includes(id)), 3)],
@@ -97,13 +99,14 @@ export const QUESTIONS: Question[] = [
     ask: 'How does the robot drive now?',
     how: 'Put it on blocks for this test, so that the wheels hang free.',
     answers: [
-      ['Not at all', { gamepad: 3, 'no-motors': 3, 'cuts-out': 1 }],
+      ['Not at all', { gamepad: 3, 'no-motors': 3, ...all(['no-power', 'solid-blue', 'blinking-blue', 'cannot-connect'], 2), ...all(['driver-hub', 'expansion-hub', 'cuts-out'], 1) }],
       ['Only with one of the two sticks', { 'left-stick': 3 }],
       ['In a wrong direction', { 'wrong-way': 3, imu: 3 }],
       ['It reacts late', { late: 3 }],
       ['By itself, although nobody touches the sticks', { 'drives-alone': 3, 'wont-stop': 1, 'moves-on-init': 1 }],
       ['Weakly, or one wheel stands still', { 'one-motor': 3, 'brown-out': 2, slips: 1 }],
       ['Well, only autonomous ends in another place every time', { drifts: 3 }],
+      ['Well, the fault is somewhere else or comes only now and then', all(['cuts-out', 'brown-out', 'gamepad', 'power-cut', 'static', 'drops-out', 'red-error', 'expansion-hub', 'servo', 'camera', 'sensor', 'one-motor', ...MECHANICS], 1)],
     ],
   },
   {
@@ -171,7 +174,7 @@ const ENOUGH = 0.72
 const STRAY = 0.04
 
 /** Motors that stop now and then have many causes, the most frequent ones first. The checks of "cuts-out" are for those who cannot answer the questions. */
-const CUTS_OUT = ['cuts-out', 'gamepad', 'brown-out', 'expansion-hub', 'one-motor', 'red-error', 'late', 'static', 'power-cut', 'slips']
+const CUTS_OUT = ['cuts-out', 'gamepad', 'brown-out', 'expansion-hub', 'one-motor', 'red-error', 'late', 'static', 'power-cut', 'drops-out', 'slips']
 /** Then only the moment itself tells the causes apart. */
 const MOMENT = ['stopped', 'again', 'message', 'before']
 
@@ -220,7 +223,9 @@ export function ask(words: string, path: string[]) {
       const after = belief.map((b, i) => b * chance(q, a, IDS[i]))
       return all + after.reduce((x, y) => x + y) * (now - doubt(share(after)))
     }, 0)
-  const [best] = open.map((q) => ({ q, gain: gain(q) })).sort((x, y) => y.gain - x.gain)
+  // A look at the light takes a second, for the drive the robot has to stand on blocks. Who has not spoken of the connection may not know when it fails.
+  const quick = { light: 1.4, drive: 0.8, link: 0.6 } as Record<string, number>
+  const [best] = open.map((q) => ({ q, gain: gain(q) * (quick[q.id] ?? 1) })).sort((x, y) => y.gain - x.gain)
   const next = best?.gain > 0.1 ? best.q : undefined
   const possible = IDS.map((id, i) => ({ id, p: belief[i] })).sort((x, y) => y.p - x.p)
   return {

@@ -151,7 +151,8 @@ test('motors that stop now and then: the site asks about the moment and names a 
   const cause = (...path: string[]) => ask(said[0], path).possible[0].id
   assert.ok(['stopped', 'again', 'message', 'before'].includes(ask(said[0], []).next!.id))
   assert.equal(cause('again.0', 'message.0'), 'brown-out')
-  assert.equal(cause('again.0', 'stopped.1'), 'expansion-hub')
+  assert.equal(cause('again.0', 'stopped.1', 'message.1'), 'expansion-hub')
+  assert.equal(cause('again.0', 'message.5', 'stopped.0', 'before.1'), 'brown-out')
   assert.equal(cause('again.1'), 'gamepad')
   assert.equal(cause('again.2', 'message.3'), 'red-error')
   assert.equal(cause('stopped.2', 'again.3'), 'one-motor')
