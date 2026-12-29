@@ -1,20 +1,43 @@
 # What people told us, and what we changed
 
-The site went online on 28 December 2026. Here stands every answer of a person who tried it, also the unpleasant ones, with what we did about it. Teams are named only when they said yes. The answers came in Russian, the translation is ours.
+Four people from FTC teams answered on 29 December 2026, the first day after the site went online. After every answer the site changed on the same day, and the commits show the times. Here stands everything they said, also the unpleasant things. The answers came in Russian, the translation is ours. Teams are named only when they said yes to it.
 
-| When | Who | What they said | What we changed | Commit |
-| --- | --- | --- | --- | --- |
-| 29 December | Programmer of an FTC team, who would rather not be named | “I tried to write our old problems. It found them, and on the whole I think it would have helped.” “I asked 2 questions, in my opinion everything is right.” “Everything is clear.” Would you open it at a competition? “Not now, because the answers are very basic, honestly, many know this. But if I were only starting, it would really help me. The site is convenient.” | 20 deeper checks for 18 of our problems: current of each motor, loop time, traces in the log file and more, each with a quote from its page. “I know the basics” skips the simple ones, and all deep ones stand at [#/deep](https://aidybln.github.io/ftc-repair/#/deep) | [3a51b9b](https://github.com/Aidybln/ftc-repair/commit/3a51b9b) |
-| 29 December | Member of another FTC team | “A very cool site. But unfortunately we have no robot yet. I think I can do the test in about 15 to 20 days. Otherwise we would gladly help you to test the site.” The programmer above had no robot at hand either. | A practice without a robot: our 3D robot breaks in nine ways, and one looks for the cause with the same steps as on a real one. It opens at [#/practice](https://aidybln.github.io/ftc-repair/#/practice) | [60c5c1b](https://github.com/Aidybln/ftc-repair/commit/60c5c1b) |
-| 29 December | Leader of two FTC teams (we have not asked yet whether we may name them) | “Why do you have a claw and servo?” “In BIOBUZZ an intake and shooter are more relevant.” “A stopper would fit instead of the servo.” | We read the Competition Manual: in this season robots launch balls into the hive and put them into flowers, so the leader is right. Our 3D robot now has an intake, a shooter and a stopper instead of the claw, and the lift carries a tray with a ball. The servo is still there, because it moves the stopper. Three new problems with 15 checks: balls fly too short, balls get stuck in the intake, the stopper lets a ball through too early | [80b2648](https://github.com/Aidybln/ftc-repair/commit/80b2648) |
+| Who | What they said | What we changed | Commit |
+| --- | --- | --- | --- |
+| Programmer of an FTC team, who would rather not be named | “I tried to write our old problems. It found them, and on the whole I think it would have helped.” “Everything is clear.” Would you open it at a competition? “Not now, because the answers are very basic, honestly, many know this. But if I were only starting, it would really help me. The site is convenient.” | Deeper checks for those who know the basics: 20 on the same day, 43 by now. Current of each motor, loop time, traces in the log file, each with a quote from its page. “I know the basics” leads straight to them, and all of them stand at [#/deep](https://aidybln.github.io/ftc-repair/#/deep) | [3a51b9b](https://github.com/Aidybln/ftc-repair/commit/3a51b9b) |
+| Member of another FTC team | “A very cool site. But unfortunately we have no robot yet. I think I can do the test in about 15 to 20 days. Otherwise we would gladly help you to test the site.” | A practice without a robot: our 3D robot breaks in nine ways, and one looks for the cause with the same steps as on a real one, at [#/practice](https://aidybln.github.io/ftc-repair/#/practice) | [60c5c1b](https://github.com/Aidybln/ftc-repair/commit/60c5c1b) |
+| Leader of two FTC teams | “Why do you have a claw and servo?” “In BIOBUZZ an intake and shooter are more relevant.” “A stopper would fit instead of the servo.” | The Competition Manual says the same: this season robots launch balls. Our 3D robot has an intake, a shooter and a stopper now, and the site three new problems with 15 checks: balls fly too short, balls get stuck, the stopper lets a ball through | [80b2648](https://github.com/Aidybln/ftc-repair/commit/80b2648) |
+| A team that tested the site | “The site does not ask enough clarifying questions and goes over to general advice rather quickly. Some instructions are not quite clear, above all for beginners. Not all sources fully confirm the recommendations.” “On the whole the site is useful, the idea is good.” | Questions that narrow the fault down, 75 steps in clearer words, better sources, two new problems. The story is below | [f2475e3](https://github.com/Aidybln/ftc-repair/commit/f2475e3) [2dba762](https://github.com/Aidybln/ftc-repair/commit/2dba762) |
 
-**What we learned from the first answers.** Two of the three people could not try the site on a robot, because they had none at hand. So the practice is a way to test it without one: our 3D robot breaks, and one looks for the cause with the usual checks. It acts out nine prepared faults. It does not calculate physics, and it does not replace a trial on a real robot, which is still missing. None of the three has told us yet what they think of the changed site.
+![The robot before and after the words of a team leader: a claw, then intake and shooter](docs/intake.jpg)
+
+## One test, step by step
+
+To test the site, the fourth team described this fault: *during a match the motors of the robot sometimes stop working, although the Driver Hub stays connected.* The site found the group “Motor and wheel”, but no cause. It offered four general checks: restart, another battery, unplug everything, update. The team did all four, none helped, and at the end the site sent it to the volunteers of the event. It liked that the site is simple, goes step by step, has pictures, asks after every check whether it helped, and keeps a history that can be saved to a file.
+
+![The same sentence before and after: a guess that sounds sure, then a question that narrows the fault down](docs/questions.jpg)
+
+| What the team missed | What the site does now |
+| --- | --- |
+| Clarifying questions | When the words do not name one fault, the site asks: what happened just before, what made the robot work again, what the Driver Station says. At most five questions. The number of possible faults stands above every question and falls. At the end the site names the fault and repeats the answers that speak for it |
+| The exact cause | “Motors stop now and then, but the robot stays connected” is a problem of its own with eight checks: a gamepad that lost its contact, the message on the Driver Station, voltage, cables between the hubs, a loose motor plug, heat, the log file, a loop that waits. When no check helped, the page goes on with the next cause that fits the answers |
+| Instructions that a beginner understands | An AI read all 187 steps as a beginner would and found 85 unclear. 75 steps have new words now: where to tap, how to see that it worked, and what to do if it did not. “No motor turns” begins with INIT and the start button, because that is the most ordinary cause |
+| Sources that prove the advice | The example of the team was right: “charge batteries before a match” does not say why a new battery should help now. The same audit compared every step with its quote: 76 quotes did not prove their step completely. 69 quotes are new, and 30 more steps got a better reason or source. Where the page only speaks about the subject, the step is marked as our conclusion: 84 are marked so, 69 before |
+
+An AI reviewer then played 53 cases of teams with these questions and answered as such a team would. The right fault came first in 37 of them. After its corrections it is 44. These are played cases, not measurements on robots, and the team has not tried its fault again yet.
+
+**Two of the four people had no robot at hand.** That is why the practice exists. It acts out nine prepared faults. It does not calculate physics, and it does not replace a trial on a robot, which is still missing.
 
 Do you want to be in this table? [Tell us](https://github.com/Aidybln/ftc-repair/issues/new?title=Feedback), in English, Russian or Kazakh.
 
-## Reviews by AI
+## Tests by AI
 
-On the first day no person from FTC had seen the site yet, so AI reviewers with different tasks tried to break it: checking facts against the official pages, reading the Russian and Kazakh texts, using it on phone and laptop sizes, reading the code, judging the pictures. They found many things. The ones that mattered most:
+The reviewers here were new sessions of Claude, the same AI that wrote the checks. They did not know our conversation, but they can share its blind spots. So we count this as testing, not as feedback.
+
+<details>
+<summary>What they found, and what we repaired</summary>
+
+**28 December, before anybody from FTC had seen the site.** Reviewers compared facts with the official pages, read the Russian and Kazakh texts, used the site on phone and laptop sizes, read the code and judged the pictures.
 
 | What they found | What we changed |
 | --- | --- |
@@ -26,28 +49,33 @@ On the first day no person from FTC had seen the site yet, so AI reviewers with 
 | The log reader did not know the messages of the current FTC software | Its texts now come from the source of versions 8.0 to 12.0 |
 | On a phone the way to the red page lay below the screen | "SOS" stands at the top of every page |
 | A guess of the AI looked like a fact | It says "A guess of our AI" |
-| Words such as "mecanum" stood in the checks but could not be found | Search for words, and a page with all problems |
 | Opening a second robot log left programs of the first one in the list, and lines that Android had written twice were counted twice | Repaired, a test holds it. One public log fell from 66 programs to 33 |
-| 7 checks had no source at all, 12 only a forum | An AI researcher looked for official pages: 2 and 8 were left. With the checks added on 29 December it is 4 without a source and 15 from the forum |
 
-On 29 December three AI judges went through the whole project by the criteria of the hackathon: one as an FTC student with faults from public threads, one as an engineer, one as a busy member of the jury. What they found, repaired the same afternoon:
+**29 December, afternoon.** Three AI judges went through the project by the criteria of the hackathon.
 
 | What they found | What we changed |
 | --- | --- |
-| Ordinary mechanics was missing. "Chain came off", "belt slipping" and "lift falls down when power off" led nowhere, "odometry" and "ESD" found nothing | Three new problems with 18 checks: a chain, belt or string that slips, a lift that falls down, an autonomous that ends somewhere else every time. A list of words leads to them, because the AI has not learned them |
-| 11 of 29 problems had no deeper check, among them the most frequent one, "One motor does not turn" | Deeper checks for ten of them. For the hub that keeps blinking blue nothing good enough was found |
+| Ordinary mechanics was missing. "Chain came off", "belt slipping" and "lift falls down when power off" led nowhere | Three new problems with 18 checks: a chain, belt or string that slips, a lift that falls down, an autonomous that ends somewhere else every time |
+| 11 of 29 problems had no deeper check, among them "One motor does not turn" | Deeper checks for ten of them |
 | The black box put a line of the program under a lost connection, although the program was not at fault | Such a line now stands only under errors of the program. A test holds it |
 | The history said "This helped" about checks that only find the cause | It now asks what the cause was, and reminds the team of it the next time |
 
-In the evening of 29 December four AI reviewers checked the new intake, shooter and stopper: facts, languages, the site on nine sizes of screens, film and slides. They found 46 things. After the repairs two more read the texts again and found 19. The ones that mattered most:
+**29 December, evening: intake, shooter and stopper.** Six reviewers in two rounds found 65 things.
 
 | What they found | What we changed |
 | --- | --- |
-| Flywheel and rollers on the screen turned backwards, and a ball that fell short dropped through the intake | They turn the way that the ball goes, and the ball flies over the intake. Two tests hold it |
+| Flywheel and rollers on the screen turned backwards, and a ball that fell short dropped through the intake | They turn the way that the ball goes. Two tests hold it |
 | The checks knew one kind of ball. BIOBUZZ has two, pollen with 7.1 cm and nectar with 9.1 cm | The checks for intake and shooter name both |
 | A flywheel goes on turning when the power is gone, and the checks did not say so | "Wait until the flywheel stands still" and "Nobody may stand in front of the robot" |
-| One check told the team to change the space at the flywheel before it said to turn the robot off | First off, battery unplugged, wait until it stands still. Then the space |
-| Of 61 new sentences about intake, shooter and stopper only 27 brought the right problem first | More words in the list. With 60 other sentences that it had never seen it was 42. The commonest missing words were added after that |
-| Nothing helped a team whose flywheel is still too slow with speed control | A deeper check with the formulas of REV for the PIDF values |
-| Two faults ended with a healthy robot, so whoever looked later saw nothing | The part at fault stays red |
-| Whoever had turned the robot around saw the faults from behind | It turns back to the front when a fault begins |
+
+**29 December, night: questions and clearer steps.** One critic used the published site like a team, two reviewers checked the questions, the facts and the translations.
+
+| What they found | What we changed |
+| --- | --- |
+| "We press INIT but the robot does not move" got a sure answer that says the opposite: "The robot moves as soon as you press INIT" | A word rule leads to "No motor turns". The first check there is the start button |
+| "Brownout" and "app is obsolete" found nothing | Both words are known, and an obsolete app is a problem of its own |
+| On a phone the picture stood between the instruction and its explanation: on 91 of 197 check pages not one line of the explanation was visible | The text comes first now, the picture after it |
+| The questions took a weak battery for something else as soon as the team saw no message | New weights and four new answers, for example "Another battery" |
+| One Kazakh answer had said the opposite of the English one | Corrected, with 22 more Kazakh and 9 Russian sentences |
+
+</details>
