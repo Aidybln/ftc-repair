@@ -16,6 +16,7 @@ export const WORDS: { in: RegExp; name: Text; means: Text }[] = [
   { in: /mecanum/, name: 'mecanum wheels', means: 'wheels with slanted rollers that let the robot drive sideways' },
   { in: /LinearOpMode/, name: 'LinearOpMode', means: 'the usual kind of program: it runs from top to bottom in runOpMode()' },
   { in: /setPosition/, name: 'setPosition()', means: 'the command in your program that turns a servo' },
+  { in: /telemetry/, name: 'telemetry', means: 'the lines of text that your program writes on the Driver Station' },
   { in: /multimeter/, name: 'multimeter', means: 'a device that measures voltage' },
 ]
 export const wordsIn = (...texts: (string | undefined)[]) => WORDS.filter((w) => texts.some((text) => text && w.in.test(text)))

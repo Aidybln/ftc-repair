@@ -120,6 +120,9 @@ export const Bulb = ({ light, className = '' }: { light: { color: string; blinks
   </i>
 )
 
+/** The first sentence says what to do, the rest what to look for. A short first one takes the next with it. */
+export const split = (text: string) => /^(.{20,}?[.!?])\s+(.+)$/s.exec(text)?.slice(1) ?? [text, '']
+
 export const useMedia = (query: string) =>
   useSyncExternalStore(
     (change) => {

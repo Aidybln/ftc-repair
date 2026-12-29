@@ -116,6 +116,7 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
             rows={[
               { href: link('box'), text: t('Read the log of the robot') },
               { href: link('part', 'program'), text: t('A problem in the program') },
+              { href: link('deep'), text: t('For experienced teams') },
               { href: link('all'), text: t('All problems') },
               { href: link('fix', 'other'), text: t('Something else is wrong') },
             ]}

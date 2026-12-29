@@ -9,7 +9,8 @@
 **Main features**
 
 - Describe the fault in your own words, tap a part of the 3D robot, choose the color of the status light, or look for a word. The robot on the screen acts the fault out, so that a beginner can compare it with the robot on the table.
-- 120 checks, one at a time, for 29 problems and for the case that none of them fits: what to do, where to look, and which page says so. Every check is marked as official, a conclusion, a tip from the forum or a suggestion of an AI.
+- 140 checks, one at a time, for 29 problems and for the case that none of them fits: what to do, where to look, and which page says so. Every check is marked as official, a conclusion, a tip from the forum or a suggestion of an AI.
+- 20 of the checks go deeper, for experienced teams: current of each motor, loop time, traces in the log file. “I know the basics” leads straight to them.
 - A history of repairs: what broke, what helped, how long it took, and which part keeps breaking.
 - The black box reads the log file of the robot in the browser and plays it on the 3D robot.
 - No robot at hand? In the practice our 3D robot breaks in nine ways, and you look for the cause with the same steps as on a real one: https://aidybln.github.io/ftc-repair/#/practice

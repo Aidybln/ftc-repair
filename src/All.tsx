@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { findChecks } from './find.ts'
 import { PARTS } from './parts.ts'
-import { problem } from './problems.ts'
+import { problem, PROBLEMS } from './problems.ts'
 import { Robot } from './Robot.tsx'
 import { link } from './route.ts'
 import { t } from './t.ts'
-import { Rows, STAGE } from './ui.tsx'
+import { Rows, split, STAGE } from './ui.tsx'
 
 /** Every problem that we have, by the part that it belongs to, and a search for words in the checks. */
 export function All() {
@@ -35,6 +35,26 @@ export function All() {
             </section>
           ))
         )}
+      </div>
+      <div className={`max-lg:-order-1 ${STAGE}`}>
+        <Robot beside={42} className="relative h-64 lg:h-full" />
+      </div>
+    </div>
+  )
+}
+
+/** The deeper checks on one page. A programmer of a team had found our answers too basic (FEEDBACK.md). */
+export function Deep() {
+  const rows = PROBLEMS.flatMap((p) => p.checks.flatMap((c, i) => (c.deep ? [{ href: link('fix', p.id, i + 1), text: split(t(c.do))[0], hint: t(p.title), act: p.id }] : [])))
+  return (
+    <div className="flex flex-col lg:block">
+      <title>{`${t('For experienced teams')} - Solid Green`}</title>
+      <div className="px-4.5 pt-4 pb-14 lg:relative lg:z-10 lg:ml-10 lg:w-[38rem] lg:px-0 lg:pt-6">
+        <h1 tabIndex={-1} data-focus className="text-[2.5rem] leading-none tracking-tight outline-none lg:text-6xl">
+          {t('For experienced teams')}
+        </h1>
+        <p className="mt-4 mb-6">{t('These checks go deeper. Do the simple ones first if you have not.')}</p>
+        <Rows rows={rows} />
       </div>
       <div className={`max-lg:-order-1 ${STAGE}`}>
         <Robot beside={42} className="relative h-64 lg:h-full" />

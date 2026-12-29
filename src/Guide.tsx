@@ -9,7 +9,7 @@ import { Robot } from './Robot.tsx'
 import { go, leave, link } from './route.ts'
 import { Lights } from './Start.tsx'
 import { t, type Text } from './t.ts'
-import { Button, ButtonLink, Evidence, Feedback, Mark, Rows, SourceLink, STAGE, Ways } from './ui.tsx'
+import { Button, ButtonLink, Evidence, Feedback, Mark, Rows, SourceLink, split, STAGE, Ways } from './ui.tsx'
 import { wordsIn } from './words.ts'
 
 type Result = 'no' | 'skipped' | 'done'
@@ -44,9 +44,6 @@ function useWork(id: string) {
   }
   return { ...work, set, clear }
 }
-
-/** The first sentence says what to do, the rest what to look for. A short first one takes the next with it. */
-const split = (text: string) => /^(.{20,}?[.!?])\s+(.+)$/s.exec(text)?.slice(1) ?? [text, '']
 
 type Props = { p: Problem; step: number; fixed: boolean; log: Repair[]; save: (change: Change) => boolean; practice: Practice }
 

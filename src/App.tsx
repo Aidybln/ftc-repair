@@ -1,6 +1,6 @@
 import { Component, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { About } from './About.tsx'
-import { All } from './All.tsx'
+import { All, Deep } from './All.tsx'
 import { Box } from './Box.tsx'
 import { danger } from './danger.ts'
 import { Danger } from './Danger.tsx'
@@ -166,6 +166,8 @@ export default function App() {
           <Box />
         ) : page === 'all' ? (
           <All />
+        ) : page === 'deep' ? (
+          <Deep />
         ) : page === 'about' ? (
           <About />
         ) : (
