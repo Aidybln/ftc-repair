@@ -1,4 +1,6 @@
 import { type FormEvent, useState } from 'react'
+import { ask } from './ask.ts'
+import { told } from './Ask.tsx'
 import { Gamepad } from './Gamepad.tsx'
 import { Hub } from './Hub.tsx'
 import { type Change, helped, lastTime, type Repair, today } from './log.ts'
@@ -76,11 +78,12 @@ export function Guide({ p, step, fixed, log, save, practice }: Props) {
   // Where to look: ports on the hub or buttons on the gamepad. The first check begins with the robot that shows the fault, so there the drawing stands under the text.
   const drawing = (check?.pad || check?.at) && <Drawing check={check} light={lightOf(p.id)} />
   const picture = (
-    <div className={`max-lg:-mx-4.5 lg:-z-1 ${STAGE}`}>
+    // On a phone the text comes first: the picture had pushed it under the buttons.
+    <div className={`max-lg:-mx-4.5 lg:-z-1 ${step > 1 ? 'max-lg:order-1' : ''} ${STAGE}`}>
       {drawing && step > 1 ? (
         <div className="px-4.5 pt-6 lg:flex lg:h-full lg:flex-col lg:justify-center lg:pt-5 lg:pr-10 lg:pb-5 lg:pl-[45rem]">{drawing}</div>
       ) : (
-        <Robot again show={check?.part ?? (home && onRobot(home))} act={p.id} from={step > 1 ? Infinity : undefined} lamp={lightOf(p.id)} beside={42} className="relative mt-4 h-60 lg:mt-0 lg:h-full" />
+        <Robot again show={check?.part ?? (home && onRobot(home))} act={p.id} from={step > 1 ? Infinity : undefined} lamp={lightOf(p.id)} beside={42} className="relative mt-4 h-48 lg:mt-0 lg:h-full" />
       )}
     </div>
   )
@@ -95,7 +98,7 @@ export function Guide({ p, step, fixed, log, save, practice }: Props) {
         <>
           {lesson && (!right || step === 1 || work.results[step - 1] === 'no') && (
             <p role="status" className="mt-3 rounded bg-raise px-4 py-3">
-              {t(!right ? 'Our robot shows something else. Compare once more.' : step === 1 ? 'Right, this is the fault. Now do the checks to find its cause.' : 'Our robot passed check {n}. That was not the cause.', { n: step - 1 })}
+              {t(!right ? 'Our robot shows something else. Compare once more.' : step === 1 ? 'Right, this is the fault. Now do the checks to find its cause.' : 'After check {n} the fault is still there. Go on.', { n: step - 1 })}
             </p>
           )}
           <div aria-hidden className="mt-3 flex gap-1.5 lg:mt-5">
@@ -118,6 +121,7 @@ export function Guide({ p, step, fixed, log, save, practice }: Props) {
           <h2 tabIndex={-1} data-focus className={`mt-3 leading-[1.15] tracking-tight outline-none lg:mt-4 ${action.length > 90 ? 'text-2xl lg:text-[2rem]' : 'text-[1.75rem] max-[24rem]:text-2xl lg:text-[2.5rem]'}`}>
             {action.replaceAll('Wi-Fi', 'Wi\u2060-\u2060Fi')}
           </h2>
+          <div className="flex flex-col">
           {picture}
           {details && <p className="mt-3 text-xl leading-normal">{details}</p>}
           {check.test && (
@@ -128,6 +132,7 @@ export function Guide({ p, step, fixed, log, save, practice }: Props) {
             </ol>
           )}
           {check.why && <p className={`mt-3 leading-normal ${details || check.test ? 'text-soft' : 'text-xl'}`}>{t(check.why)}</p>}
+          </div>
           {check.erases && (
             <p role="note" className="mt-4 rounded bg-warn px-4 py-3 text-on-warn">
               <strong className="block">{t('Is your program made in Android Studio? This step erases it from the robot.')}</strong>
@@ -313,6 +318,8 @@ function NothingHelped({ p, results, add }: { p: Problem; results: Record<number
   const [copied, setCopied] = useState<'yes' | 'no'>()
   const [failed, setFailed] = useState(false)
   const tried = Object.values(results).includes('no')
+  // The answers from before go on here, if they had led to this problem.
+  const { words, path } = told.path.some(Boolean) && ask(told.words, told.path).possible.some((x) => x.id === p.id) ? told : { words: '', path: [] }
   const report = (say: (text: Text) => string) => [say(p.title), '', say('What we tried:'), ...p.checks.map((c, i) => `- ${say(c.do)} (${say(results[i + 1] ? RESULT[results[i + 1]] : 'not done')})`)].join('\n')
   // The support of REV reads English.
   const english = report((text) => text)
@@ -329,11 +336,19 @@ function NothingHelped({ p, results, add }: { p: Problem; results: Record<number
       <h2 tabIndex={-1} data-focus className="mt-6 text-[1.875rem] leading-tight outline-none lg:text-[2.5rem]">
         {t(tried ? 'None of the checks helped' : 'Some checks are still open')}
       </h2>
-      <p className="mt-4">{t(tried ? 'Show this list to the FTA or CSA, the volunteers who help with robots at an event. After the event, send it to REV support.' : 'Go back to the ones that you can do, or show the list to a mentor.')}</p>
+      <p className="mt-4">{t(tried ? 'Then it is probably another fault. Answer a few questions, or open the log file of the robot.' : 'Go back to the ones that you can do, or show the list to a mentor.')}</p>
+      {tried && (
+        <div className="mt-5 mb-10 flex flex-wrap gap-2">
+          <ButtonLink look="main" href={link('ask', words, [...path, `not.${p.id}`].join(','))}>{t(path.length ? 'Show the next cause that fits' : 'Answer a few questions')}</ButtonLink>
+          <ButtonLink href={link('box')}>{t('Black box: the log of the robot')}</ButtonLink>
+        </div>
+      )}
+      {tried && <h2 className="text-xl">{t('What you have tried')}</h2>}
       <Checks p={p} results={results} />
+      {tried && <p className="mt-4">{t('Show this list to the FTA or CSA, the volunteers who help with robots at an event. After the event, send it to REV support.')}</p>}
       {failed && <NoStorage />}
       <div className="mt-5 flex flex-wrap gap-2">
-        <Button look="main" onClick={copy}>
+        <Button look={tried ? 'other' : 'main'} onClick={copy}>
           {t(copied === 'yes' ? 'The list is copied' : 'Copy the list')}
         </Button>
         <ButtonLink href={`mailto:support@revrobotics.com?subject=${encodeURIComponent(p.title)}&body=${encodeURIComponent(english)}`}>{t('Write to REV support')}</ButtonLink>

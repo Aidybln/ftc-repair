@@ -1,4 +1,5 @@
 import exam from './ai-exam.json'
+import { MOST } from './ask.ts'
 import { PROBLEMS, proof } from './problems.ts'
 import { useRelease } from './release.ts'
 import { Robot } from './Robot.tsx'
@@ -37,7 +38,8 @@ export function About() {
         </section>
         <section>
           <h2>{t('Cone 160K, our AI')}</h2>
-          <p>{t('It reads your words and chooses up to three problems from our list. It never writes advice, so it cannot invent any. It can still choose the wrong problem, so the last word is yours.')} {t('It does not know our three newest problems yet: chains and belts, a falling lift and an inaccurate autonomous. A short list of words finds them.')}</p>
+          <p>{t('It reads your words and chooses up to three problems from our list. It never writes advice, so it cannot invent any. It can still choose the wrong problem, so the last word is yours.')} {t('It does not know the {n} newest problems of our list yet, for example a falling lift, balls that fall short or motors that stop now and then. A list of words finds them.', { n: PROBLEMS.filter((p) => p.id !== 'other' && !trained.ids.includes(p.id)).length })}</p>
+          <p>{t('When it is not sure, the site asks up to {n} questions. No AI chooses them: a table that we wrote says how well each answer fits each fault, and the site asks what tells the remaining ones apart best. The last answer names the fault and says why.', { n: MOST })}</p>
           <p>{t('Cone 160K is not a chatbot but a small model of our own, trained from zero. It has 160 thousand numbers inside and has learned from {n} sentences in three languages. It works in your browser, also without internet, and your words are not sent anywhere.', { n: trained.sentences })}</p>
           <p>
             {t(

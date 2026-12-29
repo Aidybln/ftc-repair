@@ -1,5 +1,7 @@
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react'
 import { Found } from './All.tsx'
+import { ask } from './ask.ts'
+import { heading, Questions, told } from './Ask.tsx'
 import { danger } from './danger.ts'
 import { findChecks } from './find.ts'
 import { Hub } from './Hub.tsx'
@@ -13,25 +15,32 @@ import { Robot } from './Robot.tsx'
 import { PART_IDS, readyRobot, theRobot } from './robot.ts'
 import { go, link } from './route.ts'
 import { t, type Text } from './t.ts'
-import { byTerms } from './terms.ts'
+import { byTerms, halted } from './terms.ts'
 import { Bulb, Button, ButtonLink, Evidence, Rows, STAGE, useMedia, Ways, WIDE } from './ui.tsx'
 
 /** Under this the first guess of the AI was right in only half of the test questions, over it in nine of ten (npm run ai). So it says that it is not sure. */
 const SURE = 0.7
 
 /** The start page. The robot stays in place, and what the user picked opens beside it: a part, a light or an answer of the AI. */
-export function Start({ view, id, log, lesson }: { view: string; id: string; log: Repair[]; lesson: Practice['lesson'] }) {
+export function Start({ view, id, answers, log, lesson }: { view: string; id: string; answers: string; log: Repair[]; lesson: Practice['lesson'] }) {
   const part = view === 'part' && Object.hasOwn(PARTS, id) ? (id as keyof typeof PARTS) : undefined
   const chosen = view === 'light' ? LIGHTS.find((l) => l.id === id) : undefined
   const query = view === 'find' ? id : ''
   // Some words name the fault by themselves. They come before the guess of the AI, and the page says that it was the words.
   const named = byTerms(query)
-  const ranked = query ? rank(query).filter((m) => !named.includes(m.id)).slice(0, 3 - named.length) : []
+  // "It does not move after INIT" sounds to our AI like the opposite.
+  const ranked = query ? rank(query).filter((m) => !named.includes(m.id) && !(named.includes('no-motors') && m.id === 'moves-on-init')).slice(0, 3 - named.length) : []
   const found = named.length && !(ranked[0]?.score >= SURE) ? [] : ranked
+  // Words that do not name one fault: then the site asks, instead of guessing.
+  const path = view === 'ask' ? answers.split(',') : []
+  const talk = view === 'ask' ? ask(id, path) : query && (named.includes('cuts-out') || halted(query).length || (!named.length && !(ranked[0]?.score >= SURE))) ? ask(query, []) : undefined
+  useEffect(() => {
+    if (talk) Object.assign(told, { words: id, path })
+  })
   const guesses: Text | undefined = !found.length ? undefined : found[0].score < SURE ? 'Cone 160K is not sure' : found.length > 1 ? 'Cone 160K thinks it is one of these' : 'Cone 160K thinks it is this'
   // Few words, or an AI that is not sure: somebody may look for a word and not for a fault.
   const inChecks = query && (query.trim().split(/\s+/).length < 4 || !(found[0]?.score >= SURE)) ? findChecks(query).filter((c) => !named.includes(c.problem.id) && !found.some((m) => m.id === c.problem.id)).slice(0, 5) : []
-  const open = !!(part || chosen || query)
+  const open = !!(part || chosen || query || talk)
   const beside = open ? 'hidden' : ''
   const wide = useMedia(WIDE)
 
@@ -50,8 +59,8 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
   // Smoke or a caught hand comes before every guess: the robot goes dark, and only the way to the red page is left.
   const alarm = open ? undefined : danger(heard)
   const word = !open && !alarm ? byTerms(heard)[0] : undefined
-  const guess = !open && !alarm && heard.trim() ? rank(heard)[0] : undefined
-  const fault = open ? (named[0] ?? found[0]?.id) : (word ?? (guess && guess.score >= SURE ? guess.id : undefined))
+  const guess = !open && !alarm && heard.trim() && !halted(heard).length ? rank(heard)[0] : undefined
+  const fault = talk ? (talk.possible[0].p > 0.3 ? talk.possible[0].id : undefined) : open ? (named[0] ?? found[0]?.id) : (word ?? (guess && guess.score >= SURE ? guess.id : undefined))
   const light = chosen ?? (fault ? lightOf(fault) : undefined)
   // In the practice the robot stays broken in the same way, whatever the reader thinks of.
   const act = alarm ? 'off' : lesson ? lesson.problem : light ? light.fault : fault
@@ -82,6 +91,8 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
               <a href={link('practice')} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">
                 {t('No robot at hand? Practise on ours.')}
               </a>
+              {/* Not on a laptop: there the page would get a scroll bar. */}
+              <span className="mt-1 block text-base lg:hidden">{t('Open this page once at home. At the event it opens without internet.')}</span>
             </p>
           )}
         </div>
@@ -93,10 +104,14 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
                 <a href={link('find', heard.trim())} className="py-2 text-2xl font-bold text-bad underline underline-offset-4">
                   {t(alarm === 'fire' ? 'Stop. Move away from the robot.' : 'Stop. Turn the robot off.')}
                 </a>
-              ) : fault ? (
+              ) : fault && word !== 'cuts-out' ? (
                 <a href={answer(fault).href} className="py-2 text-lg font-semibold text-go underline underline-offset-4">
                   <span className="mr-1.5 inline-block font-normal text-ink">{t(word ? 'Found by your words:' : 'A guess of our AI:')} </span>
                   {answer(fault).text}
+                </a>
+              ) : heard.trim().includes(' ') ? (
+                <a href={link('ask', heard.trim())} className="py-2 text-lg font-semibold underline underline-offset-4">
+                  {t('Not clear yet: answer a few questions')}
                 </a>
               ) : (
                 !words &&
@@ -127,7 +142,7 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
               { href: link('part', 'program'), text: t('A problem in the program') },
               { href: link('deep'), text: t('Deeper checks') },
               { href: link('all'), text: t('All problems') },
-              { href: link('fix', 'other'), text: t('Something else is wrong') },
+              { href: link('ask'), text: t('I do not know what it is') },
             ]}
           />
         </section>
@@ -165,7 +180,19 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
             </div>
           </Sheet>
         )}
-        {query && (
+        {talk && (
+          <Sheet key={`${id} ${answers}`} title={heading(talk)}>
+            <Questions talk={talk} words={id} path={path} />
+            {inChecks.length > 0 && (
+              <>
+                <h3 className="mt-8 mb-2 text-lg text-soft">{t('These words stand in the checks')}</h3>
+                <Found checks={inChecks} rest={act} />
+              </>
+            )}
+            <div className="mt-8">{search}</div>
+          </Sheet>
+        )}
+        {query && !talk && (
           <Sheet key={query} title={t(named.length ? 'Found by your words' : (guesses ?? (inChecks.length ? 'These words stand in the checks' : 'Nothing in our list is close to these words')))}>
             {named.length > 0 && (
               <div className="mt-5">
@@ -181,7 +208,7 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
               <div className="-mt-px">
                 <Rows
                   rows={[
-                    { href: link('fix', 'other'), text: t('None of these: general checks'), strong: false },
+                    { href: link('ask', query), text: t('None of these: answer a few questions'), strong: false },
                     { href: link('all'), text: t('All problems'), strong: false },
                   ]}
                 />

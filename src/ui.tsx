@@ -23,7 +23,7 @@ export const ButtonLink = ({ look = 'other', className = '', ...props }: Compone
 )
 
 /** A list of big links under each other. While one with `act` is pointed at, the robot shows this fault, then `rest` again. `pairs`: on a wide screen two stand side by side. */
-export const Rows = ({ rows, rest, pairs }: { rows: { href: string; text: string; strong?: boolean; note?: string; hint?: string; act?: string }[]; rest?: string; pairs?: boolean }) => {
+export const Rows = ({ rows, rest, pairs }: { rows: { href: string; text: string; strong?: boolean; note?: string; hint?: string; act?: string; light?: Parameters<typeof Bulb>[0]['light'] }[]; rest?: string; pairs?: boolean }) => {
   const acts = rows.some((r) => r.act)
   // A row that vanishes under the mouse does not say that the mouse has left.
   useEffect(() => (acts ? () => readyRobot()?.play(rest) : undefined), [acts, rest])
@@ -33,7 +33,14 @@ export const Rows = ({ rows, rest, pairs }: { rows: { href: string; text: string
     {rows.map((r) => (
       <li key={r.text}>
         <a href={r.href} {...show(r.act)} className={`flex min-h-14 flex-col justify-center py-3.5 text-xl leading-snug hover:text-go ${r.strong === false ? '' : 'font-semibold'}`}>
-          {r.text}
+          {r.light ? (
+            <span className="flex items-center gap-3">
+              <Bulb light={r.light} className="size-8" />
+              {r.text}
+            </span>
+          ) : (
+            r.text
+          )}
           {r.note && <span className="text-base font-normal text-warn">{r.note}</span>}
           {r.hint && <span className="text-base font-normal text-soft">{r.hint}</span>}
         </a>

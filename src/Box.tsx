@@ -140,7 +140,7 @@ export function Box() {
                 setPicked(picked + 1)
               }}
             />
-            <p className="mt-4 text-base text-soft">{t('The log says what happened. It does not say why: the checks help to find that.')}</p>
+            <p className="mt-4 text-base text-soft">{t('The log says what happened. It does not say why: the checks help to find that.')} {t('Nothing at the second when it happened? Then look at the motor, its plug and the loops of the program: the robot does not write these down.')}</p>
           </>
         )}
         {log && !run && !log.between.length && <p className="mt-5 text-xl">{t('We know none of the messages in this log. That does not mean that all is well.')}</p>}

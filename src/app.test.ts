@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { NOT_ROBOTS, PHRASES } from '../scripts/phrases.ts'
+import { ask, MOST, QUESTIONS, UNKNOWN } from './ask.ts'
 import { danger } from './danger.ts'
 import { findChecks } from './find.ts'
 import { findRepairs, health, mergeLogs, parseLog, type Repair, showDate, today, tr } from './log.ts'
@@ -106,16 +107,58 @@ test('words that name a fault lead to it, and ordinary sentences do not', () => 
     slips: ['the chain came off', 'belt slipping', 'string came off the linear slide pulley', 'слетела цепь', 'ремень проскальзывает', 'слетела нить лифта', 'шынжыр түсіп қалды', 'лифттің жібі шатасып қалды'],
     falls: ['lift falls down when power off', 'slides wont stay up', 'лифт падает когда выключаем', 'подъёмник сам опускается', 'лифт түсіп кетеді', 'қол орнында тұрмайды'],
     drifts: ['auto is different every run', 'pinpoint odometry drifts', 'автономка каждый раз едет по разному', 'одометрия врёт', 'автономды режим әр жолы басқа жерге барады'],
-    'one-motor': ['the flywheel does not spin', 'маховик не крутится'],
+    'one-motor': ['the flywheel does not spin', 'маховик не крутится', 'один мотор иногда останавливается'],
+    'no-motors': ['we press INIT but the robot does not move', 'нажали INIT, но ничего не происходит', 'после INIT робот не двигается', 'INIT басқаннан кейін робот қозғалмайды', 'the motor works in Test Hardware but not in TeleOp'],
+    'brown-out': ['brownout', 'we keep browning out'],
+    versions: ['Robot Controller and Driver Station versions do not match', 'приложение устарело', 'driver station app is obsolete'],
     servo: ['the stopper shakes', 'стопер дёргается', 'стопер дірілдейді'],
     leaks: ['the stopper lets balls through', 'стоппер не открывается', 'стопор не открывается', 'стопер ашылмайды', 'мяч проскакивает в шутер раньше времени'],
     jam: ['balls get stuck in the intake', 'мяч застрял', 'мячи не заходят в интейк', 'balls just bounce off the rollers', 'интейк не работает', 'доп тұрып қалды', 'интейк допты алмайды'],
-    short: ['shooter is inconsistent', 'balls fall short', 'мяч недолетает', 'шутер каждый раз бросает по-разному', 'flywheel takes forever to spin up', 'шутер не стреляет', 'доп жетпей түседі', 'маховик баяу айналады'],
+    short: ['shooter is inconsistent', 'balls fall short', 'мяч недолетает', 'шутер каждый раз бросает по-разному', 'flywheel takes forever to spin up', 'шутер не стреляет', 'доп жетпей түседі', 'маховик баяу айналады', 'робот не попадает в улей', 'мяч летит влево', 'маховик не раскручивается'],
     static: ['ESD'],
     late: ['loop times are super slow'],
   }
   for (const [id, texts] of Object.entries(named)) for (const text of texts) assert.equal(byTerms(text)[0], id, text)
-  for (const text of ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection', 'camera does not see the balls', 'датчик не видит мяч', 'voltage drops when the shooter spins', 'клешня дёргается', 'робот теряет связь', 'лифт не поднимается', 'рука застряла', 'автономка не запускается', 'the arm is stuck']) assert.deepEqual(byTerms(text), [], text)
+  for (const text of ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection', 'camera does not see the balls', 'датчик не видит мяч', 'voltage drops when the shooter spins', 'клешня дёргается', 'робот теряет связь', 'лифт не поднимается', 'рука застряла', 'автономка не запускается', 'the arm is stuck', 'робот не едет прямо', 'robot moves as soon as we press INIT']) assert.deepEqual(byTerms(text), [], text)
+})
+
+test('the questions find every fault with the answers that fit it, and with no answers they still end', () => {
+  for (const [, fits] of QUESTIONS.flatMap((q) => q.answers)) for (const id of Object.keys(fits)) assert.ok(problem(id) && id !== 'other', id)
+  const talk = (words: string, answer: (q: (typeof QUESTIONS)[number]) => number | string) => {
+    const path: string[] = []
+    for (;;) {
+      const now = ask(words, path)
+      if (now.done) return { ...now, path }
+      path.push(`${now.next!.id}.${answer(now.next!)}`)
+      assert.ok(path.length <= MOST)
+    }
+  }
+  for (const { id } of PROBLEMS) {
+    if (id === 'other') continue
+    const { possible, path } = talk('', (q) => {
+      const fits = q.answers.map(([, f]) => f[id] ?? 0)
+      return Math.max(...fits) ? fits.indexOf(Math.max(...fits)) : UNKNOWN
+    })
+    assert.equal(possible[0].id, id, path.join(' '))
+  }
+  assert.equal(talk('', () => UNKNOWN).path.length, MOST)
+})
+
+test('motors that stop now and then: the site asks about the moment and names a cause (the test of a team)', () => {
+  const said = ['во время матча моторы робота иногда перестают работать, хотя Driver Hub остаётся подключённым', 'матч кезінде моторлар кейде тоқтап қалады', 'the motors randomly stop for a few seconds during the match', 'робот иногда замирает на пару секунд']
+  for (const words of said) assert.equal(byTerms(words)[0], 'cuts-out', words)
+  for (const words of ['моторы не работают', 'one motor stops sometimes', 'левый мотор иногда останавливается', 'the robot does not stop', 'the servo sometimes stops']) assert.ok(!byTerms(words).includes('cuts-out'), words)
+  const cause = (...path: string[]) => ask(said[0], path).possible[0].id
+  assert.ok(['stopped', 'again', 'message', 'before'].includes(ask(said[0], []).next!.id))
+  assert.equal(cause('again.0', 'message.0'), 'brown-out')
+  assert.equal(cause('again.0', 'stopped.1'), 'expansion-hub')
+  assert.equal(cause('again.1'), 'gamepad')
+  assert.equal(cause('again.2', 'message.3'), 'red-error')
+  assert.equal(cause('stopped.2', 'again.3'), 'one-motor')
+  assert.equal(cause('again.x', 'message.x', 'before.x', 'stopped.x'), 'cuts-out')
+  assert.notEqual(cause('again.0', 'message.0', 'not.brown-out'), 'brown-out')
+  for (const words of ['the robot stopped', 'why did our robot stop', 'робот остановился', 'робот останавливается после удара', 'лифт иногда останавливается']) assert.ok(ask(words, []).many && ask(words, []).possible.length > 4, words)
+  for (const words of ['робот не останавливается', 'the robot does not stop', 'robot never stops']) assert.ok(!ask(words, []).many, words)
 })
 
 test('an imported log cannot bring broken or foreign data', () => {
@@ -187,6 +230,9 @@ test('the log reader knows the messages of the FTC software, old and new', () =>
     ['error', 'NullPointerException', 'E OpModeManager: User code threw an uncaught exception', 'E OpModeManager: java.lang.NullPointerException: Attempt to invoke virtual method'],
     ['stuck', 'loop', "E RobotCore: OpMode 'Drive' stuck in loop(). Restarting robot controller app."],
     ['link', 'TeleOp Drive', 'I EventLoopManager: Lost connection while running OpMode: TeleOp Drive'],
+    ['pad', '1', 'V EventLoopManager: synthetic gamepad received: id=-2 user=ONE atRest=true'],
+    ['battery', 'Expansion Hub 2', warning('Expansion Hub 2 temporarily reported that the battery was too low to run motors and servos while an OpMode was running. Check your wiring, battery, and power switch.')],
+    ['hub', 'Expansion Hub 2', warning('Expansion Hub 2 temporarily stopped responding to commands while an OpMode was running.')],
     // Older ones, from logs of teams.
     ['battery', '', 'V LynxModule: received status: LynxGetModuleStatusResponse(status=0x14 alerts=0x00: FailSafe|Battery)'],
     ['error', 'NullPointerException', 'D RobotCore: system telemetry: key=$System$Error$ msg="User code threw an uncaught exception: NullPointerException - Attempt to invoke"'],
@@ -293,6 +339,11 @@ test('a history file with strange words cannot break the page', () => {
 
 test('the day of a repair is the local day', () => {
   assert.equal(today(new Date(2026, 11, 8, 0, 5)), '2026-12-08')
+})
+
+test('an answer that leads to one check leads to the right one', () => {
+  const step = (to: string) => { const [, id, n] = to.split('/'); return problem(id)!.checks[+n - 1].do }
+  for (const [to, words] of [['fix/no-motors/8', 'getPower()'], ['fix/servo/6', 'setPosition()'], ['fix/camera/4', 'in your code'], ['fix/imu/5', 'ConceptExploringIMUOrientation'], ['fix/cannot-connect/2', 'network'], ['fix/versions/2', 'Driver Station app'], ['fix/versions/3', 'Robot Controller app']]) assert.ok(step(to).includes(words), to)
 })
 
 test('every lesson of the practice can be solved: its cause is a simple check of its problem that repairs something', () => {

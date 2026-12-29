@@ -173,7 +173,7 @@ export default function App() {
         ) : page === 'about' ? (
           <About />
         ) : (
-          <Start view={page} id={id} log={log} lesson={lesson} />
+          <Start view={page} id={id} answers={step} log={log} lesson={lesson} />
         )}
         </Guard>
       </main>

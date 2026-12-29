@@ -304,6 +304,16 @@ export const MOVES: Record<string, Move> = {
       return { ...roll(0.9 * on, 0, 0.9 * on, 0.9 * on), ly: on, yaw: 0.3 * on }
     },
   },
+  'cuts-out': {
+    for: 4.9,
+    stays: true,
+    bad: [1, 2, 3, 4],
+    // The stick is pushed all the time and every light is fine, but the wheels stop for a moment, go on, and stop again.
+    at: (s) => {
+      const on = between(s, 0.2, 1.5, 0.12) + between(s, 2.5, 3.5, 0.12)
+      return { ...drive(0.95 * on), ly: between(s, 0.1, 4.8), fault: +((s > 1.45 && s < 2.5) || s > 3.45) }
+    },
+  },
   'no-motors': {
     for: 4,
     stays: true,
@@ -470,6 +480,12 @@ export const MOVES: Record<string, Move> = {
     bad: [2],
     // INIT is pressed, and at once there is an error: the program cannot find one of the motors.
     at: (s) => ({ near: ramp(s, 0, 0.6), tap: between(s, 0.7, 1.1, 0.1), alarm: +(s > 1.3), words: +(s > 1.3), fault: +(s > 1.3) }),
+  },
+  versions: {
+    for: 1.9,
+    stays: true,
+    // The screen comes nearer and shows a message, nothing else happens.
+    at: (s) => ({ near: ramp(s, 0, 0.6), alarm: +(s > 0.8), words: +(s > 0.8) }),
   },
   'not-in-list': {
     for: 2.2,

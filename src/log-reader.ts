@@ -9,10 +9,11 @@ export const KINDS = {
   device: { has: ['Unable to find a hardware device'], find: /Unable to find a hardware device with (?:the )?name "([^"]+)"/, title: 'The program asked for "{name}", but the configuration has no such device', part: 'hub', open: 'device-name' },
   error: { has: ['uncaught exception'], find: /User code threw an uncaught exception: (\w+)/, title: 'The program stopped with the error {name}', part: 'hub', open: 'red-error' },
   stuck: { has: ['stuck in'], find: /OpMode (?:'[^']+' )?stuck in (\w+)/, title: 'The program did not answer in {name}(), so the app started again', part: 'hub', open: 'wont-stop' },
+  pad: { has: ['synthetic gamepad received'], find: /synthetic gamepad received: id=-2 user=(ONE|TWO)/, title: 'Gamepad {name} was lost or chosen again', part: 'gamepad', open: 'cuts-out' },
   link: { has: ['Lost connection while running'], find: /Lost connection while running op ?mode: (?!\$)(.+)/i, title: 'The robot lost the Driver Station while the program was running', part: 'driver', open: 'drops-out' },
   hub: {
     has: ['Expansion Hub', 'is currently unresponsive', 'was missing at startup', 'responding to commands'],
-    find: /((?:REV Robotics USB )?Expansion Hub(?: Portal)?(?: \d+)?)"?(?: \[\w+\])?"? (?:is missing|detached)|unable to open (REV Robotics USB Expansion Hub Portal)|^(.+?) is currently unresponsive|(?:msg="|; |^)([^";]+?) (?:was missing at startup|not currently responding to commands)/,
+    find: /((?:REV Robotics USB )?Expansion Hub(?: Portal)?(?: \d+)?)"?(?: \[\w+\])?"? (?:is missing|detached)|unable to open (REV Robotics USB Expansion Hub Portal)|^(.+?) is currently unresponsive|(?:msg="|; |^)([^";]+?) (?:was missing at startup|not currently responding to commands|temporarily stopped responding to commands)/,
     title: 'The app lost the hub "{name}"',
     part: 'expansion',
     open: 'expansion-hub',
@@ -21,7 +22,7 @@ export const KINDS = {
   sensor: { has: ['roblem with ', 'I2C device(s)'], find: /problem with "([^"]+)"|(?:msg="|; |^)Problem with "?([^".;]+)|I2C device\(s\) +'([^']+)'/, title: 'The device "{name}" gave no proper answer', part: 'sensor', open: 'sensor' },
   battery: {
     has: ['alerts=', 'attery'],
-    find: /alerts=[^)\n]*?Battery()|^(.+?) currently has a battery too low|(?:msg="|; |\. |^)([^";.]+?) reported that the battery is (?:currently )?too low/,
+    find: /alerts=[^)\n]*?Battery()|^(.+?) currently has a battery too low|(?:msg="|; |\. |^)([^";.]+?) (?:temporarily )?reported that the battery (?:is|was) (?:currently )?too low/,
     title: '{name}: too little voltage',
     part: 'battery',
     open: 'brown-out',
@@ -124,9 +125,11 @@ export function readLog(text: string): { runs: Run[]; between: Event[] } {
       if (!k.has.some((h) => line.includes(h))) continue
       const names = k.find.exec(words) ?? k.find.exec(line)
       if (!names) continue
-      const name = names.slice(1).find((n) => n !== undefined) ?? ''
+      const name = (names.slice(1).find((n) => n !== undefined) ?? '').replace(/^ONE$/, '1').replace(/^TWO$/, '2')
       // Every hub reports a reset when the robot is switched on. Only in a running program it means trouble.
       if (kind === 'reset' && !name && !(run && now - run.init > 3000)) continue
+      // Before START somebody chooses the gamepads, and the line stands there too.
+      if (kind === 'pad' && !run?.start) continue
       // One warning can speak about several hubs: "Control Hub, Expansion Hub 2 reported that ...".
       const hubs = kind === 'hub' || kind === 'battery' || kind === 'reset' ? name.split(', ') : [name]
       for (const hub of hubs) add(kind as Event['kind'], hub.trim().replace('REV Robotics USB ', ''), line)

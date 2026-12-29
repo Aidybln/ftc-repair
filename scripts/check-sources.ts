@@ -26,7 +26,7 @@ await Promise.all(
     if (!used.length) return void console.log(`UNUSED  ${key}`)
     const url = source.url.split('#')[0]
     // REV, the forum and GitHub build their pages in the browser, but they also give the plain text.
-    const page = await fetch(url.includes('revrobotics') ? url + '.md' : url.includes('/t/') ? url + '.json' : url.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/'))
+    const page = await fetch(url.includes('revrobotics') ? url + '.md' : url.includes('/t/') ? url + '.json' : url.includes('/blob/') ? url.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/') : url)
     const body = page.ok ? await page.text() : ''
     const text = plain(url.includes('/t/') && body ? JSON.parse(body).post_stream.posts.map((p: { cooked: string }) => p.cooked).join(' ') : body)
     if (!page.ok) bad++
