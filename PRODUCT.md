@@ -19,7 +19,7 @@
 
 **Known limitations**
 
-- No FTC mentor has checked the advice yet. The AI assistant Claude wrote the checks from official pages, and a script compares every quote with its page.
+- No FTC mentor has checked the advice yet. The AI assistant Claude wrote the checks from official pages and threads of the FTC forum. A script looks for the quotes on these pages; a few from PDF files and pictures were compared by eye.
 - It does not see the robot and cannot confirm a cause.
 - It is written for the REV Control Hub, Expansion Hub and Driver Hub.
 - The list of danger words does not know every sentence. "SOS" at the top of every page opens the red page too.
