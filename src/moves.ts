@@ -321,7 +321,6 @@ export const MOVES: Record<string, Move> = {
   },
   position: {
     for: 4.9,
-    close: true,
     // The lift shall stop at the green line, but it goes too far, comes back, and goes too far again.
     at: (s) => ({ lift: s < 0.9 ? ramp(s, 0, 0.7) : (0.45 + 0.55 * Math.exp((0.9 - s) * 0.55) * Math.cos((s - 0.9) * 5.2)) * (1 - ramp(s, 4.3, 4.8)), goal: between(s, 0.4, 4.85) }),
   },
@@ -350,7 +349,6 @@ export const MOVES: Record<string, Move> = {
   },
   slips: {
     for: 4.8,
-    close: true,
     stays: true,
     bad: [9],
     // The motor winds and winds. The lift climbs a little, the chain jumps over the teeth, and it drops back.
@@ -364,6 +362,7 @@ export const MOVES: Record<string, Move> = {
   short: {
     for: 4.9,
     close: true,
+    stays: true,
     bad: [5],
     // Both balls leave the robot too slowly and fall down in front of it.
     at: (s) => {
@@ -373,10 +372,10 @@ export const MOVES: Record<string, Move> = {
       return {
         fly: 0.9 * between(s, 0.1, 4.7, 0.5),
         take: 0.8 * between(t, 1.1, 2.1),
-        gate: between(t, 0.98, 1.4, 0.1),
+        gate: between(t, 0.98, 1.6, 0.1),
         balls: t > shot && t < 2.4 ? Math.min(1, (t - shot) / 1.1) : 0,
         weak: +(t > shot && t < 2.4),
-        fault: between(s, 1.2, 4.7),
+        fault: ramp(s, 1.2, 1.5),
       }
     },
   },
@@ -395,9 +394,10 @@ export const MOVES: Record<string, Move> = {
   leaks: {
     for: 4.6,
     close: true,
+    stays: true,
     bad: [7],
     // The stopper stands still, too far aside. A ball slips past it before the flywheel is fast.
-    at: (s) => ({ gate: 0.55 * between(s, 0.2, 4.5, 0.3), take: 0.9 * between(s, 0.4, 3.6), fly: 0.7 * between(s, 0.3, 4.4, 0.8), balls: s > 1.3 && s < 2.4 ? Math.min(1, (s - 1.3) / 1.05) : 0, weak: +(s > 1.3 && s < 2.4), fault: between(s, 0.8, 4.5) }),
+    at: (s) => ({ gate: 0.95 * ramp(s, 0.2, 0.5), take: 0.9 * between(s, 0.4, 3.6), fly: 0.7 * between(s, 0.3, 4.4, 0.8), balls: s > 1.3 && s < 2.4 ? Math.min(1, (s - 1.3) / 1.05) : 0, weak: +(s > 1.3 && s < 2.4), fault: ramp(s, 0.8, 1.1) }),
   },
   falls: {
     for: 4.6,
@@ -549,9 +549,9 @@ export function ballAt(way: number, weak: number): [number[], number] {
   const f = (k - 0.4) / 0.6
   const [oy, oz] = [25.13, -0.13]
   if (!weak) return [[x, oy + 95 * f - 14 * f * f, oz + 105 * f], f > 0.9 ? Math.max(0, (1 - f) * 10) : 1]
-  // It drops, bounces once and lies still.
+  // It flies over the intake, drops, bounces a little and lies still. There it fits under what the drivers hold.
   const [fall, hop] = [Math.min(1, f / 0.6), Math.max(0, Math.min(1, (f - 0.6) / 0.25))]
-  return [[x + 8 * Math.max(0, (f - 0.55) / 0.45), f < 0.6 ? oy + 30 * fall - 51.58 * fall * fall : 3.55 + 14 * hop * (1 - hop), oz + 28 * Math.min(1, f / 0.7)], f > 0.94 ? Math.max(0, (1 - f) / 0.06) : 1]
+  return [[x, f < 0.6 ? oy + 30 * fall - 51.58 * fall * fall : 3.55 + 2.4 * hop * (1 - hop), oz + 32 * fall], f > 0.94 ? Math.max(0, (1 - f) / 0.06) : 1]
 }
 
 /** The matrices of all joints of scripts/robot.py for a pose. `wheels` are angles: the four wheels, the flywheel and the rollers. */
@@ -569,8 +569,8 @@ export function skeleton(pose: typeof REST, wheels: number[]) {
   const robot = [
     still,
     ...([[-19.4, 14.5], [19.4, 14.5], [-19.4, -14.5], [19.4, -14.5]] as const).map(([x, z], i) => spin(0, wheels[i], [x, 4.85, z])),
-    spin(0, -wheels[4], [0, 20, 5]),
-    spin(0, -wheels[5], [0, 8.7, 21.9]),
+    spin(0, wheels[4], [0, 20, 5]),
+    spin(0, wheels[5], [0, 8.7, 21.9]),
     spin(1, -1.5 * pose.gate, [-1.75, 0, 5]),
     ball(0),
     lift,
@@ -583,5 +583,5 @@ export function skeleton(pose: typeof REST, wheels: number[]) {
     const [less, far] = [part - 1, along[0] * end[0] + along[1] * end[1] + along[2] * end[2]]
     return still.map((v, i) => (i < 12 && i % 4 < 3 ? v + less * along[i >> 2] * along[i % 4] : i > 11 && i < 15 ? -less * along[i - 12] * far : v))
   }
-  return [...robot, stick(pose.lx, pose.ly, [-13.96, 9.1, 38]), stick(pose.rx, pose.ry, [-8.64, 9.1, 37]), camera, body, body, still, rocker, still, still, shorter(pose.row, [4.58, 9.66, 37.34]), still, shorter(pose.volt, [3.32, 8.84, 39.45]), still, still, times(body, ball(1)), times(body, ball(2)), times(body, spin(0, -wheels[5], [0, 14.1, 16.4]))]
+  return [...robot, stick(pose.lx, pose.ly, [-13.96, 9.1, 38]), stick(pose.rx, pose.ry, [-8.64, 9.1, 37]), camera, body, body, still, rocker, still, still, shorter(pose.row, [4.58, 9.66, 37.34]), still, shorter(pose.volt, [3.32, 8.84, 39.45]), still, still, times(body, ball(1)), times(body, ball(2)), times(body, spin(0, wheels[5], [0, 14.1, 16.4]))]
 }

@@ -54,6 +54,7 @@ type Props = {
 
 export function Robot({ show, act, from, again, turn, lamp, counts, links, beside = 0, panel = 0, className = '' }: Props) {
   const box = useRef<HTMLDivElement>(null)
+  const edge = useRef<SVGPathElement>(null)
   const thin = useRef<SVGPathElement>(null)
   const ends = useRef<SVGPathElement>(null)
   const [robot, setRobot] = useState(readyRobot)
@@ -126,7 +127,7 @@ export function Robot({ show, act, from, again, turn, lamp, counts, links, besid
             if (name !== 'lamp' && !dot && !corner) {
               // Names must not cover each other, however the robot turns: take the nearest free row.
               const free = (row: number) => row > 18 && row < height - 18 && !taken.some((t) => Math.abs(t.x - at.x) < (t.w + w) / 2 + 4 && Math.abs(t.y - row) < 38)
-              at.y = [0, -1, 1, -2, 2, -3, 3].flatMap((n) => [at.y + n * 38, at.y + n * 38 - 16]).find(free) ?? Math.min(at.y, height - 18)
+              at.y = [0, -1, 1, -2, 2, -3, 3, -4, -5].flatMap((n) => [at.y + n * 38, at.y + n * 38 - 16]).find(free) ?? Math.min(at.y, height - 18)
             }
             if (!dot) taken.push(at)
             el.style.transform = `translate(${at.x}px, ${at.y}px) translate(-50%, -50%)`
@@ -138,7 +139,7 @@ export function Robot({ show, act, from, again, turn, lamp, counts, links, besid
             const to = Math.min(at.y, end)
             if (right && 'on' in el.dataset) path = [at.x + w / 2, at.y, width, to]
           }
-          thin.current?.setAttribute('d', lines)
+          for (const path of [edge, thin]) path.current?.setAttribute('d', lines)
           ends.current?.setAttribute('d', dots)
           return path
         },
@@ -182,7 +183,9 @@ export function Robot({ show, act, from, again, turn, lamp, counts, links, besid
     <div ref={box} data-wakes={wakes || undefined} className={`overflow-hidden ${none ? 'max-lg:hidden' : ''} ${className}`}>
       {robot && (
         <svg aria-hidden className="lines pointer-events-none absolute inset-0 size-full fill-none stroke-soft">
-          <path ref={thin} strokeWidth="1.25" />
+          {/* A dark edge, so that a line can be followed over a bright part. */}
+          <path ref={edge} strokeWidth="4" className="stroke-ground" />
+          <path ref={thin} strokeWidth="1.25" className="stroke-ink" />
           <path ref={ends} strokeWidth="6" strokeLinecap="round" />
         </svg>
       )}
@@ -190,7 +193,8 @@ export function Robot({ show, act, from, again, turn, lamp, counts, links, besid
         className={robot ? '' : `late relative flex-wrap gap-2 p-4 lg:flex lg:pl-(--beside) [&_.tag]:static [&_.tag]:transform-none! ${links ? 'hidden' : 'flex'}`}>
         {PART_IDS.map((id, i) => {
           const name = t(PARTS[id].name)
-          const tag = { 'data-name': id, className: 'tag', style: { '--i': i } as CSSProperties }
+          // Hidden until the first picture has given it its place: otherwise it would flash in the corner.
+          const tag = { 'data-name': id, className: 'tag', style: { '--i': i, visibility: robot ? 'hidden' : undefined } as CSSProperties }
           if (counts) return counts[id] ? <span key={id} {...tag} data-on="count">{`${name}: ${counts[id]}`}</span> : null
           if (links)
             return (

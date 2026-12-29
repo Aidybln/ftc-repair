@@ -147,7 +147,7 @@ plate("switch", [(-2.4, 0), (2.4, 0), (2.4, 4), (1.7, 4.7), (-1.7, 4.7), (-2.4, 
 FX, FY, FZ = -.6, -9.4, 8.35
 box("battery", (3.4, 1.4, .9), (FX, FY, FZ), "black", .15); box("battery", (2.1, 1.6, .74), (FX, FY, FZ + .55), "yellow", .1); text("battery", "20", .85, (FX, FY, FZ + .94), "black", (0, 0, 0), .01)
 
-# ---- Lift. It carries a chute that puts balls into the flowers of the season BIOBUZZ
+# ---- Lift. It carries a tray with a ball, which leans against the cross bar
 for s in (-1, 1):
     x = s * 10.6
     box("lift", (2.5, 1.5, 29), (x, 11.3, 17.6), "alu", .12); box("lift", (1.7, 1.1, 27), (x, 10.3, 23.5), "dark", .1); joint(9, box("lift", (1.3, .9, 14), (x, 9.6, 32), "alu", .1))
@@ -193,6 +193,7 @@ for s in (-1, 1): side("intake", [(-14.2, 2.7), (-18.5, 1.2), (-23.6, 6.6), (-23
 shell("intake", IY, IZ, 8.9, -74, -22, 0, 23, "dark", .3)
 side("intake", [(-13.65, 5.4), (-11.7, 8.85), (-11.7, 9.15), (-12, 9.15), (-13.95, 5.5)], -11, 7.6, "dark")
 box("intake", (.35, 5, 7), (-2.9, -14.4, 9.4), "alu", .08)
+box("intake", (15.4, .35, 6.4), (4.3, -16.4, 4.9), "alu", .06, (0, 0, -19.7))  # Leads the balls from the right to the channel at the left, past the battery
 def rubber(n, y, z, r, xs, long, mid):
     joint(n, cyl("intake", .5, long, (mid, y, z), "alu", "X", 8))
     for x in xs:
@@ -202,7 +203,7 @@ rubber(6, IY, IZ, IR, (-9.6, -6.4, -3.2, 0, 3.2, 6.4, 9.6), 23, 0); rubber(26, J
 box("intake", (.35, 3.4, 4), (-2.9, -16.2, 13.9), "alu", .08)
 for x, r, h, m in ((-12.9, 1.75, 1.5, "grey"), (-14.9, 1.7, 2.6, "alu"), (-16.6, 1.45, .9, "black")): cyl("intake", r, h, (x, JY, JZ), m, "X", 24, .15)
 ball("intake", 24, (55, 47, BALL), BALL, "yellow"); ball("intake", 25, (45, 47, BALL), BALL, "yellow")
-ball("lift", 9, (4.4, 2.3, 41.35), 4.55, "red")
+ball("lift", 9, (4.4, 4.8, 40.15), BALL, "yellow")
 
 # ---- Camera and colour sensor at the front
 box("frame", (15, .9, .9), (4.3, -16.6, 11.6), "alu", .08); box("frame", (.9, 2.4, .9), (10, -17.6, 11.6), "alu", .08)

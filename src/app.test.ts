@@ -106,15 +106,16 @@ test('words that name a fault lead to it, and ordinary sentences do not', () => 
     slips: ['the chain came off', 'belt slipping', 'string came off the linear slide pulley', 'слетела цепь', 'ремень проскальзывает', 'слетела нить лифта', 'шынжыр түсіп қалды', 'лифттің жібі шатасып қалды'],
     falls: ['lift falls down when power off', 'slides wont stay up', 'лифт падает когда выключаем', 'подъёмник сам опускается', 'лифт түсіп кетеді', 'қол орнында тұрмайды'],
     drifts: ['auto is different every run', 'pinpoint odometry drifts', 'автономка каждый раз едет по разному', 'одометрия врёт', 'автономды режим әр жолы басқа жерге барады'],
+    'one-motor': ['the flywheel does not spin', 'маховик не крутится'],
     servo: ['the stopper shakes', 'стопер дёргается', 'стопер дірілдейді'],
-    leaks: ['the stopper lets balls through', 'стоппер не открывается', 'стопер ашылмайды'],
-    jam: ['balls get stuck in the intake', 'мяч застрял', 'мячи не заходят в интейк', 'доп тұрып қалды'],
-    short: ['shooter is inconsistent', 'balls fall short', 'мяч недолетает', 'шутер каждый раз бросает по-разному', 'доп жетпей түседі'],
+    leaks: ['the stopper lets balls through', 'стоппер не открывается', 'стопор не открывается', 'стопер ашылмайды', 'мяч проскакивает в шутер раньше времени'],
+    jam: ['balls get stuck in the intake', 'мяч застрял', 'мячи не заходят в интейк', 'balls just bounce off the rollers', 'интейк не работает', 'доп тұрып қалды', 'интейк допты алмайды'],
+    short: ['shooter is inconsistent', 'balls fall short', 'мяч недолетает', 'шутер каждый раз бросает по-разному', 'flywheel takes forever to spin up', 'шутер не стреляет', 'доп жетпей түседі', 'маховик баяу айналады'],
     static: ['ESD'],
     late: ['loop times are super slow'],
   }
   for (const [id, texts] of Object.entries(named)) for (const text of texts) assert.equal(byTerms(text)[0], id, text)
-  for (const text of ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection', 'клешня дёргается', 'робот теряет связь', 'лифт не поднимается', 'рука застряла', 'автономка не запускается', 'the arm is stuck']) assert.deepEqual(byTerms(text), [], text)
+  for (const text of ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection', 'camera does not see the balls', 'датчик не видит мяч', 'voltage drops when the shooter spins', 'клешня дёргается', 'робот теряет связь', 'лифт не поднимается', 'рука застряла', 'автономка не запускается', 'the arm is stuck']) assert.deepEqual(byTerms(text), [], text)
 })
 
 test('an imported log cannot bring broken or foreign data', () => {
@@ -238,9 +239,19 @@ test('a ball does not jump on its way, and the balls do not touch each other', (
     for (let way = 0; way < 3; way += 0.01) {
       const [[a, sizeA], [b, sizeB]] = [ballAt(way, weak), ballAt(way + 0.01, weak)]
       assert.ok(far(a, b) < 3.2 || !sizeA || !sizeB, `${weak} ${way}: ${far(a, b)}`)
+      if (way < 1) assert.ok(far(a, ballAt(way + 2, weak)[0]) > 7, `${weak} ${way}: ${far(a, ballAt(way + 2, weak)[0])}`)
       if (way < 2) assert.ok(far(a, ballAt(way + 1, weak)[0]) > 7, `${weak} ${way}: ${far(a, ballAt(way + 1, weak)[0])}`)
     }
   assert.equal(skeleton(REST, [0, 0, 0, 0, 0, 0]).length, JOINTS)
+})
+
+test('flywheel and rollers turn the way that the ball goes', () => {
+  const joints = skeleton(REST, [0, 0, 0, 0, 0.1, 0.1])
+  const moved = (joint: number, [x, y, z]: number[]) => [0, 1, 2].map((r) => joints[joint][r] * x + joints[joint][4 + r] * y + joints[joint][8 + r] * z + joints[joint][12 + r] - [x, y, z][r])
+  // Under the flywheel and under the lower roller it goes into the robot, behind the upper roller it goes up.
+  assert.ok(moved(5, [0, 15.9, 5])[2] < -0.1)
+  assert.ok(moved(6, [0, 6.5, 21.9])[2] < -0.1)
+  assert.ok(moved(26, [0, 14.1, 15])[1] > 0.1)
 })
 
 test('a word that stands in a check is found, in every language and with other endings', () => {

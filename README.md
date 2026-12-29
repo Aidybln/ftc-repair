@@ -57,7 +57,7 @@ The AI assistant Claude wrote the checks from the pages of FIRST and REV Robotic
 - **Not verified, from the FTC forum**: a tip from a conversation, with the quote and the link.
 - **Not verified, suggested by AI**: we found no page about it.
 
-Checks with `deep: true` go deeper. They stand after the simple ones, the button “I know the basics” leads to them, and all of them are on one page: https://aidybln.github.io/ftc-repair/#/deep. The first 20 came on 29 December in the morning: two AI researchers had proposed 28, a third one tried to refute each. In the afternoon the same way brought 32 more checks, simple and deep ones, out of 38: a chain, belt or string that slips, a lift that falls down, an autonomous that ends somewhere else every time, and deeper checks for ten problems that had none. In the evening a team leader told us that this season needs an intake and a shooter, and 14 checks for them followed; the assistant wrote these alone, and the script compared their quotes.
+Checks with `deep: true` go deeper. They stand after the simple ones, the button “I know the basics” leads to them, and all of them are on one page: https://aidybln.github.io/ftc-repair/#/deep. The first 20 came on 29 December in the morning: two AI researchers had proposed 28, a third one tried to refute each. In the afternoon the same way brought 32 more checks, simple and deep ones, out of 38: a chain, belt or string that slips, a lift that falls down, an autonomous that ends somewhere else every time, and deeper checks for ten problems that had none. In the evening a team leader told us that this season needs an intake and a shooter, and 15 checks for them followed. The assistant wrote them, the script compared their quotes, and two AI reviewers tried to refute them.
 
 Quotes in pictures and PDF files cannot be read by the script. They are marked `byEye` in `src/problems.ts` and were compared by eye.
 
@@ -93,7 +93,7 @@ It knows eleven kinds of messages that the FTC software writes when something go
 
 ## How we test it
 
-- `npm test`: the links between problems, parts and pages, the translations, the literal messages of the FTC software, more than 1500 sentences about danger and without it, the history, the moves of the robot.
+- `npm test`: the links between problems, parts and pages, the translations, the literal messages of the FTC software, more than 1800 sentences about danger and without it, the history, the moves of the robot.
 - Scripts open the site in Chrome in three languages and ten sizes from 320 to 1440 pixels and look for text that sticks out, names that cover each other and buttons that are too small. Others switch off the internet, the 3D graphics, the storage or the motion.
 - The way from the description of a fault to the saved repair also runs in the engines of Safari (WebKit) and Firefox.
 - AI reviewers with different tasks, see [FEEDBACK.md](FEEDBACK.md).

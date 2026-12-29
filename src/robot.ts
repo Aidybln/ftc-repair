@@ -564,7 +564,10 @@ async function build(): Promise<Engine | null> {
     /** Lets the robot show a problem or another move by its name. No name: it rests. `from`: after how many seconds of the move to begin, Infinity for only how it looks afterwards. `turn`: the same move with another one begins again. */
     play(name?: string, from = 0, turn?: number, done?: () => void) {
       // The robot goes on from one page to the next. Who asked for less motion sees only how it ends.
-      if (name !== move?.name || turn !== move?.turn) begin(name, calm.matches ? Infinity : from, turn, done)
+      if (name === move?.name && turn === move?.turn) return
+      // The moves are made to be seen from the front. Who has turned the robot around on another page would see nothing.
+      if (name) Object.assign(want, { turn: HOME.turn + 2 * Math.PI * Math.round((want.turn - HOME.turn) / (2 * Math.PI)), tilt: HOME.tilt })
+      begin(name, calm.matches ? Infinity : from, turn, done)
     },
     /** The reader wants to see it, so it moves in any case. */
     again: (name: string) => begin(name, 0),
