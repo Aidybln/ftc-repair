@@ -8,18 +8,20 @@ import { WIDE } from './ui.tsx'
 
 /** Where the name of a part stands: a point on the part, then how far beside it, in pixels. A thin line joins them. */
 const NAMES: Record<PartId, [x: number, y: number, z: number, right: number, down: number]> = {
-  battery: [-9.4, 11.4, -3, -40, -14],
-  switch: [0, 10.6, 8.6, -94, 88],
+  battery: [10.6, 7.6, 9.6, 96, 30],
+  switch: [0, 11.6, 8.6, -205, -52],
   hub: [11, 11.4, -3, 92, -16],
   expansion: [6, 23.6, -8, 104, -22],
   motor: [21.4, 4.8, 14.5, 40, 58],
-  servo: [-2.4, 37.4, 4.4, -96, -34],
+  servo: [-1.8, 13.4, 5, 70, -60],
   lift: [11.6, 31, -10, 62, -10],
-  camera: [10, 13.4, 20.4, 44, 78],
-  sensor: [-7.4, 11, 21.6, -58, -26],
+  camera: [7.6, 13.4, 20.4, 60, 96],
+  sensor: [0, 13.7, 17.6, 0, 96],
+  shooter: [-8, 23, 2, -84, -40],
+  intake: [-6.4, 9.8, 23.6, -110, -10],
   driver: [18, 8.6, 41, 58, 34],
   gamepad: [-12, 10, 34, -16, -52],
-  frame: [-16.9, 7.6, 6, -52, -26],
+  frame: [16.7, 7.2, -13, 120, 34],
 }
 /** The status light on the Control Hub. */
 const LAMP = [3.4, 10.5, -6.9] as const

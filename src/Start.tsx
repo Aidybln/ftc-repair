@@ -203,7 +203,7 @@ function Seen({ problem: id }: { problem: string }) {
 }
 
 /** What a user can write. The robot shows each of these faults. */
-const EXAMPLES: Text[] = ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection']
+const EXAMPLES: Text[] = ['the stopper shakes', 'a wheel turns backwards', 'the robot loses connection']
 
 /** What the AI names is a problem or a color of the light. */
 const answer = (id: string) => {

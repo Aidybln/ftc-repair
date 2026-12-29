@@ -14,8 +14,17 @@ export const REST = {
   goX: 0,
   goZ: 0,
   turn: 0,
-  /** 1 closed, -1 open. */
-  claw: 0,
+  /** The arm of the stopper: 0 closes the way to the flywheel, 1 is open. */
+  gate: 0,
+  /** Flywheel of the shooter and rollers of the intake, in turns a second. */
+  fly: 0,
+  take: 0,
+  /** How far the balls have moved on: at 1 the first one has been shot and the next one lies in its place, so 1 looks like 0. */
+  balls: 0,
+  /** 0: a ball flies away. 1: it falls down in front of the robot. */
+  weak: 0,
+  /** The ball in the intake has moved on alone, as a part of its way. */
+  stuck: 0,
   /** 0 up, 1 down. */
   lift: 0,
   /** The main switch: 1 is on. */
@@ -65,7 +74,7 @@ export const REST = {
 }
 export type Pose = Partial<typeof REST>
 /** Places, not amounts: they follow a move at once and do not flow. */
-export const PLACES: readonly string[] = ['wave', 'charge', 'link', 'spark']
+export const PLACES: readonly string[] = ['wave', 'charge', 'link', 'spark', 'balls', 'weak']
 /** `since`: seconds into the move. */
 type Light = { color: string; blinks: boolean; since?: number }
 export type Move = {
@@ -103,6 +112,17 @@ const ALONE = { alarm: 1, link: 0, volt: 0 }
 const wakes = (s: number, at: number): Pose => ({ power: s < at - 0.3 ? 0.12 : 1, wave: Math.max(0, s - at) * 190, ...(s < at + 0.5 && ALONE) })
 /** The hub had no power, so the current comes back first. */
 const powers = (s: number, at: number): Pose => ({ ...wakes(s, at), charge: Math.max(0, s - at + 1.6) * 110, led: +(s > at - 1.3), led2: +(s > at - 1) })
+/** The flywheel runs, and at each of these times the stopper opens and a ball flies. The intake brings the next one. */
+const shoots = (s: number, times: number[]): Pose => {
+  const last = times.at(-1)!
+  const shot = times.findLast((at) => s >= at) ?? Infinity
+  return {
+    fly: 3 * between(s, times[0] - 0.9, last + 0.8, 0.4),
+    take: 1.4 * between(s, times[0] - 0.1, last + 0.7),
+    gate: times.reduce((sum, at) => sum + between(s, at - 0.12, at + 0.3, 0.1), 0),
+    balls: s < shot + 0.55 ? Math.max(0, s - shot) / 0.55 : 0,
+  }
+}
 const falls = (s: number) => 1 - 0.85 * ramp(s, 0.2, 1.3)
 
 /** What the robot does: when it is turned on, when it is fixed, and how each problem looks. The names are ids of problems. */
@@ -118,7 +138,9 @@ export const MOVES: Record<string, Move> = {
       led2: +(s > 0.95),
       wave: Math.max(0, s - 1.45) * 150,
       lift: 1 - ramp(s, 1.5, 2.2),
-      claw: between(s, 0, 1.9, 0.01) - between(s, 1.9, 2.5),
+      gate: between(s, 1.6, 2.5),
+      take: 0.8 * between(s, 1.5, 2.7),
+      fly: 1.5 * between(s, 1.5, 2.7),
       look: 0.5 * Math.sin(ramp(s, 1.6, 2.6) * Math.PI * 2),
       ly: between(s, 1.9, 2.5),
     }),
@@ -134,7 +156,7 @@ export const MOVES: Record<string, Move> = {
         w2: -spin,
         w4: -spin,
         lift: 0.9 * between(s, 0, 2.3, 0.5),
-        claw: s > 2.2 ? Math.sin((s - 2.2) * 15) * between(s, 2.2, 3.6) : 0.8 * between(s, 0, 2.2),
+        ...shoots(s, [2.2, 2.75]),
         y: 1.6 * Math.abs(Math.sin((s - 2.2) * 7.5)) * between(s, 2.2, 3.5),
         look: 0.5 * Math.sin(s * 5) * between(s, 2, 3.6),
       }
@@ -308,10 +330,10 @@ export const MOVES: Record<string, Move> = {
     stays: true,
     close: true,
     bad: ['servo'],
-    // It tries to close, shakes under the load, falls back and gets hotter each time.
+    // The arm tries to open, shakes under the load, falls back and gets hotter each time.
     at: (s) => {
       const t = s % 1.6
-      return { claw: s < 4.8 ? 0.55 * between(t, 0.1, 1.3, 0.15) + 0.5 * Math.sin(s * 58) * between(t, 0.3, 1.25, 0.05) : 0, fault: ramp(s, 0.6, 4) }
+      return { gate: s < 4.8 ? 0.45 * between(t, 0.1, 1.3, 0.15) + 0.16 * Math.sin(s * 58) * between(t, 0.3, 1.25, 0.05) : 0, fault: ramp(s, 0.6, 4) }
     },
   },
   stuck: {
@@ -337,6 +359,45 @@ export const MOVES: Record<string, Move> = {
       const climb = ramp(t, 0.05, 0.95) - ramp(t, 0.97, 1.07)
       return { lift: ramp(s, 0, 0.6) - 0.34 * climb + 0.05 * push(t, 1.07) * Math.cos(t * 40), fault: ramp(s, 1.5, 1.8) }
     },
+  },
+  // Intake and shooter
+  short: {
+    for: 4.9,
+    close: true,
+    bad: [5],
+    // Both balls leave the robot too slowly and fall down in front of it.
+    at: (s) => {
+      const second = s > 2.6
+      const t = second ? s - 2.45 : s
+      const shot = 1.1
+      return {
+        fly: 0.9 * between(s, 0.1, 4.7, 0.5),
+        take: 0.8 * between(t, 1.1, 2.1),
+        gate: between(t, 0.98, 1.4, 0.1),
+        balls: t > shot && t < 2.4 ? Math.min(1, (t - shot) / 1.1) : 0,
+        weak: +(t > shot && t < 2.4),
+        fault: between(s, 1.2, 4.7),
+      }
+    },
+  },
+  jam: {
+    for: 4.8,
+    close: true,
+    stays: true,
+    bad: ['intake'],
+    // The rollers pull, the ball moves up a little, is squeezed and slides back. The rollers stop each time.
+    at: (s) => {
+      const t = s % 1.6
+      const pull = s < 4.8 ? between(t, 0.1, 1.35, 0.25) : 0
+      return { take: 1.3 * (between(t, 0.05, 0.5) + 0.12 * pull) * +(s < 4.8), stuck: 0.3 * pull + 0.02 * Math.sin(s * 70) * pull, fault: ramp(s, 0.6, 1.6) }
+    },
+  },
+  leaks: {
+    for: 4.6,
+    close: true,
+    bad: [7],
+    // The stopper stands still, too far aside. A ball slips past it before the flywheel is fast.
+    at: (s) => ({ gate: 0.55 * between(s, 0.2, 4.5, 0.3), take: 0.9 * between(s, 0.4, 3.6), fly: 0.7 * between(s, 0.3, 4.4, 0.8), balls: s > 1.3 && s < 2.4 ? Math.min(1, (s - 1.3) / 1.05) : 0, weak: +(s > 1.3 && s < 2.4), fault: between(s, 0.8, 4.5) }),
   },
   falls: {
     for: 4.6,
@@ -428,7 +489,7 @@ export const MOVES: Record<string, Move> = {
     // INIT is pressed twice, and each time the robot jumps although nobody touches the sticks.
     at: (s) => {
       const [first, second] = [between(s, 1, 1.9, 0.08), between(s, 3, 3.9, 0.08)]
-      return { tap: between(s, 0.6, 1, 0.1) + between(s, 2.6, 3, 0.1), ...drive(0.9 * (first - second)), lift: ramp(s, 0, 0.5) - ramp(s, 1, 1.35), claw: first - second }
+      return { tap: between(s, 0.6, 1, 0.1) + between(s, 2.6, 3, 0.1), ...drive(0.9 * (first - second)), lift: ramp(s, 0, 0.5) - ramp(s, 1, 1.35), gate: first + second }
     },
   },
   'wont-stop': {
@@ -447,7 +508,7 @@ export const MOVES: Record<string, Move> = {
 }
 
 /** How many joints the robot has. */
-export const JOINTS = 24
+export const JOINTS = 27
 
 // Small matrices, written by columns as the graphics card wants them.
 const shift = (x: number, y: number, z: number) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]
@@ -462,32 +523,59 @@ function spin(axis: number, angle: number, [x, y, z]: readonly number[]) {
   return times(times(shift(x, y, z), m), shift(-x, -y, -z))
 }
 
-/** The matrices of all joints of scripts/robot.py for a pose. `wheels` are angles. */
+/** Makes something `size` times as large, around a point, and moves the point elsewhere. */
+const place = ([x, y, z]: readonly number[], to: readonly number[], size: number) => [size, 0, 0, 0, 0, size, 0, 0, 0, 0, size, 0, to[0] - size * x, to[1] - size * y, to[2] - size * z, 1]
+/** Where the balls lie in scripts/robot.py, and where the first two lie at rest: at the stopper and in the intake. */
+const BALLS = [[-55, 3.55, -47], [55, 3.55, -47], [45, 3.55, -47]] as const
+const [STOPPED, TAKEN] = [[-7.2, 12.75, 9.05], [-7.2, 6.7, 16.94]] as const
+/** The way of a ball: 0 on the floor in front of the robot, 1 in the intake, 2 at the stopper, 3 gone. Gives its place and its size. */
+export function ballAt(way: number, weak: number): [number[], number] {
+  const x = -7.2
+  /** On a circle around a roller or the flywheel. */
+  const round = (y: number, z: number, r: number, angle: number) => [x, y + r * Math.sin(angle), z - r * Math.cos(angle)]
+  const line = (a: readonly number[], b: readonly number[], k: number) => a.map((v, i) => v + (b[i] - v) * k)
+  if (way < 0.6) return [line([x, 3.55, 32], [x, 3.35, 21.9], way / 0.6), Math.min(1, way * 8)]
+  if (way < 1) return [round(8.7, 21.9, 5.35, -Math.PI / 2 + ((way - 0.6) / 0.4) * 1.187), 1]
+  if (way < 2) {
+    // Up between the ramp and the upper roller, then level to the stopper.
+    const k = way - 1
+    const [a, b, c] = [TAKEN, [x, 12, 14], STOPPED]
+    return [line(line(a, b, k), line(b, c, k), k), 1]
+  }
+  const k = way - 2
+  // Under the flywheel, up behind it and out over it.
+  if (k < 0.15) return [line(STOPPED, [x, 12.75, 5], k / 0.15), 1]
+  if (k < 0.4) return [round(20, 5, 7.25, -Math.PI / 2 + ((k - 0.15) / 0.25) * 2.356), 1]
+  const f = (k - 0.4) / 0.6
+  const [oy, oz] = [25.13, -0.13]
+  if (!weak) return [[x, oy + 95 * f - 14 * f * f, oz + 105 * f], f > 0.9 ? Math.max(0, (1 - f) * 10) : 1]
+  // It drops, bounces once and lies still.
+  const [fall, hop] = [Math.min(1, f / 0.6), Math.max(0, Math.min(1, (f - 0.6) / 0.25))]
+  return [[x + 8 * Math.max(0, (f - 0.55) / 0.45), f < 0.6 ? oy + 30 * fall - 51.58 * fall * fall : 3.55 + 14 * hop * (1 - hop), oz + 28 * Math.min(1, f / 0.7)], f > 0.94 ? Math.max(0, (1 - f) / 0.06) : 1]
+}
+
+/** The matrices of all joints of scripts/robot.py for a pose. `wheels` are angles: the four wheels, the flywheel and the rollers. */
 export function skeleton(pose: typeof REST, wheels: number[]) {
   const still = shift(0, 0, 0)
-  const [left, right] = [0.36 * pose.claw, -0.36 * pose.claw]
-  // The horn of the servo, its link and the right gear: the link keeps its length, so the angle of the gear gives that of the horn.
-  const [horn, length, gear] = [2.2, 4.32, [2.4, 4.4]]
-  const [dx, dz] = [1.55 * Math.cos(right) - 0.4 * Math.sin(right), -1.55 * Math.sin(right) - 0.4 * Math.cos(right)]
-  const [px, pz] = [gear[0] + dx, gear[1] + dz - 0.05]
-  const far = Math.hypot(px, pz)
-  const turn = Math.atan2(pz, px) - Math.acos((horn ** 2 + far ** 2 - length ** 2) / (2 * horn * far))
-  const [hx, hz] = [horn * Math.cos(turn), horn * Math.sin(turn)]
-  const link = times(shift(hx - horn, 0, hz), spin(1, Math.atan2(3.95, 1.75) - Math.atan2(pz - hz, px - hx), [horn, 0, 0.05]))
   const lift = shift(0, -8 * pose.lift, 0)
   const origin = [0, 0, 0] as const
   const body = times(shift(pose.x, pose.y, pose.z), times(spin(1, pose.yaw, origin), times(spin(0, pose.nod, origin), spin(2, pose.lean, origin))))
+  /** The first ball starts at the stopper, the second in the intake, the third on the floor. */
+  const ball = (i: number) => {
+    const [at, size] = ballAt(Math.min(3, 2 - i + pose.balls + (i === 1 ? pose.stuck : 0)), pose.weak)
+    return place(BALLS[i], at, size)
+  }
   const stick = (x: number, y: number, at: number[]) => times(spin(2, -0.36 * x, at), spin(0, -0.36 * y, at))
   const robot = [
     still,
     ...([[-19.4, 14.5], [19.4, 14.5], [-19.4, -14.5], [19.4, -14.5]] as const).map(([x, z], i) => spin(0, wheels[i], [x, 4.85, z])),
-    times(lift, spin(1, left, [-2.4, 0, 4.4])),
-    times(lift, spin(1, right, [2.4, 0, 4.4])),
-    times(lift, spin(1, -turn, [0, 0, 0.05])),
-    times(lift, link),
+    spin(0, -wheels[4], [0, 20, 5]),
+    spin(0, -wheels[5], [0, 8.7, 21.9]),
+    spin(1, -1.5 * pose.gate, [-1.75, 0, 5]),
+    ball(0),
     lift,
   ].map((m) => times(body, m))
-  const camera = times(body, spin(1, pose.look, [10, 13.6, 19]))
+  const camera = times(body, spin(1, pose.look, [7.6, 13.6, 18.6]))
   const rocker = times(body, spin(0, 0.3 * (1 - pose.press), [0, 10.7, 8.2]))
   /** Makes something shorter along itself, towards one end. Both lie on the tilted screen of the Driver Hub. */
   const along = [0.9925, 0, 0.1219]
@@ -495,5 +583,5 @@ export function skeleton(pose: typeof REST, wheels: number[]) {
     const [less, far] = [part - 1, along[0] * end[0] + along[1] * end[1] + along[2] * end[2]]
     return still.map((v, i) => (i < 12 && i % 4 < 3 ? v + less * along[i >> 2] * along[i % 4] : i > 11 && i < 15 ? -less * along[i - 12] * far : v))
   }
-  return [...robot, stick(pose.lx, pose.ly, [-13.96, 9.1, 38]), stick(pose.rx, pose.ry, [-8.64, 9.1, 37]), camera, body, body, still, rocker, still, still, shorter(pose.row, [4.58, 9.66, 37.34]), still, shorter(pose.volt, [3.32, 8.84, 39.45]), still, still]
+  return [...robot, stick(pose.lx, pose.ly, [-13.96, 9.1, 38]), stick(pose.rx, pose.ry, [-8.64, 9.1, 37]), camera, body, body, still, rocker, still, still, shorter(pose.row, [4.58, 9.66, 37.34]), still, shorter(pose.volt, [3.32, 8.84, 39.45]), still, still, times(body, ball(1)), times(body, ball(2)), times(body, spin(0, -wheels[5], [0, 14.1, 16.4]))]
 }

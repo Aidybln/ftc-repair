@@ -42,10 +42,9 @@ const [WELL, ALARM] = ['vec3(.13, .8, .42)', 'vec3(.95, .16, .12)']
 const point = (p: Point) => `vec3(${p.map((v) => v.toFixed(2)).join(', ')})`
 
 const VERTEX = `#version 300 es
-in vec3 pos; in uvec2 id; in uint joint; in vec3 nor; in vec2 uv; uniform mat4 view, joints[${JOINTS}]; uniform vec3 eye; uniform float drop; out vec2 t; out vec3 n, d, w; flat out uint part, bone; out float flow;
+in vec3 pos; in uvec2 id; in uint joint; in vec3 nor; in vec2 uv; uniform mat4 view, joints[${JOINTS}]; uniform vec3 eye; out vec2 t; out vec3 n, d, w; flat out uint part, bone; out float flow;
 void main() {
   vec3 p = pos * ${info.limit}.; flow = float(id.y) / 2.5; part = id.x; bone = joint;
-  if (part == ${wire('hub', 'servo')}u) p.y -= drop * smoothstep(18., 36., flow); // The wire of the claw goes down with the lift.
   w = (joints[joint] * vec4(p, 1)).xyz; if (part == ${wire('driver', 'hub')}u) w = mix(p, w, min(1., flow / 45.)); // Wi-Fi joins what the drivers hold with the robot.
   n = mat3(joints[joint]) * nor; gl_Position = view * vec4(w, 1); t = vec2(uv.x, 1. - uv.y); d = eye - w;
 }`
@@ -68,7 +67,7 @@ void main() {
   if (int(part) == under) c = mix(c, vec3(1), .1 + edge * .6);
   if (broken) { c = mix(c, vec3(1., .16, .1), (.5 + edge * .4) * fault); awake = max(awake, .85 * fault); }
   c = c * mix(.1, 1., awake) + edge * .14 * (1. - awake); // In the dark only the outline stays.
-  if (bone < 12u) c = mix(c, vec3(1), busy[bone]); // Wheels that turn and sticks that are pushed.
+  if (bone < 12u) c = mix(c, vec3(1), busy[bone]); // Wheels and rollers that turn, and sticks that are pushed.
   if (part == ${PART_IDS.indexOf('lift')}u && abs(w.y - 32.6) < .4) c = mix(c, ${WELL} * 1.2, goal);
   c += accent * exp(-abs(front - 3.) / 4.) * .75 * min(1., wave / 12.); // The first light that comes from the hub.
   for (int i = 0; i < 2; i++) { vec3 l = LED[i] - w; c += lamps[i] * (c + .1) * max(dot(m, normalize(l)), 0.) * mix(26., 7., awake) / (5. + dot(l, l)); }
@@ -79,7 +78,7 @@ void main() {
   if (bone == 19u || bone == 22u) c = mix(c, ${ALARM}, words);
   if (bone == 23u) c = mix(${ALARM}, c, row);
   if (bone == 21u) c = mix(${ALARM}, ${WELL}, smoothstep(.3, .6, volt));
-  if (bone == 15u || bone > 17u) c *= mix(.04, 1., screen);
+  if (bone == 15u || (bone > 17u && bone < 24u)) c *= mix(.04, 1., screen);
   if (bone == 13u || bone == 14u) c = lamps[bone - 13u] * 1.15 + .1;
   vec2 at = gl_FragCoord.xy / size; // Nothing of the robot disturbs the text at the left, and no edge of the picture cuts it off hard.
   o = vec4(c, (text > 0. ? smoothstep(text - .03, text + .06, at.x) : 1.) * smoothstep(0., .08, 1. - at.y) * (narrow == 1 ? smoothstep(0., .08, at.y) : 1.));
@@ -217,7 +216,7 @@ async function build(): Promise<Engine | null> {
   let flow = 0
   let flowUntil = 0
   const pose = { ...REST }
-  const wheels = [0, 0, 0, 0]
+  const wheels = [0, 0, 0, 0, 0, 0]
   let bones = skeleton(pose, wheels)
   const field = { x: 0, z: 0, turn: 0 }
   let move: (Move & { name: string; s: number; turn?: number; done?: () => void }) | undefined
@@ -286,11 +285,10 @@ async function build(): Promise<Engine | null> {
     gl!.uniform1i(main.at('narrow'), stage!.narrow() ? 1 : 0)
     gl!.uniform1i(main.at('picking'), picking ? 1 : 0)
     gl!.uniform1f(main.at('time'), calm.matches ? 0.2 : (flow / 1400) % 1000)
-    gl!.uniform1f(main.at('drop'), 8 * pose.lift)
     gl!.uniform1f(main.at('text'), now.left / canvas.clientWidth)
     gl!.uniform2f(main.at('size'), canvas.width, canvas.height)
-    const [turns, sticks] = [[pose.w1, pose.w2, pose.w3, pose.w4], [Math.hypot(pose.lx, pose.ly), Math.hypot(pose.rx, pose.ry)]]
-    gl!.uniform1fv(main.at('busy[0]'), [0, ...turns.map((v) => 0.2 * Math.min(1, Math.abs(v))), 0, 0, 0, 0, 0, ...sticks.map((v) => 0.85 * Math.min(1, v))])
+    const [turns, sticks] = [[pose.w1, pose.w2, pose.w3, pose.w4, pose.fly, pose.take], [Math.hypot(pose.lx, pose.ly), Math.hypot(pose.rx, pose.ry)]]
+    gl!.uniform1fv(main.at('busy[0]'), [0, ...turns.map((v) => 0.2 * Math.min(1, Math.abs(v))), 0, 0, 0, ...sticks.map((v) => 0.85 * Math.min(1, v))])
     for (const name of ['power', 'wave', 'charge', 'link', 'spark', 'alarm', 'tap', 'screen', 'row', 'volt', 'words', 'goal', 'fault'] as const) gl!.uniform1f(main.at(name), pose[name])
     gl!.drawElements(gl!.TRIANGLES, corners, vertices < 65536 ? gl!.UNSIGNED_SHORT : gl!.UNSIGNED_INT, 0)
   }
@@ -339,7 +337,7 @@ async function build(): Promise<Engine | null> {
       if (Math.abs(left) > 0.003 * Math.max(1, Math.abs(to))) still = false
       else pose[k] = to
     }
-    ;[pose.w1, pose.w2, pose.w3, pose.w4].forEach((turns, i) => (wheels[i] = (wheels[i] + turns * passed * 2 * Math.PI) % (2 * Math.PI)))
+    ;[pose.w1, pose.w2, pose.w3, pose.w4, pose.fly, pose.take].forEach((turns, i) => (wheels[i] = (wheels[i] + turns * passed * 2 * Math.PI) % (2 * Math.PI)))
     bones = skeleton(pose, wheels)
     field.turn += pose.turn * passed
     const [cos, sin] = [Math.cos(field.turn), Math.sin(field.turn)]
@@ -358,8 +356,8 @@ async function build(): Promise<Engine | null> {
     const line = stage.placed(
       Object.fromEntries(
         Object.entries(points).map(([name, [px, py, pz]]) => {
-          // A point goes with what it lies on: the claw with the lift, the rest with the robot, what the drivers hold with nothing.
-          const m = bones[name === 'servo' ? 9 : name === 'driver' || name === 'gamepad' ? 17 : 0]
+          // A point goes with what it lies on: what the drivers hold with nothing, the rest with the robot.
+          const m = bones[name === 'driver' || name === 'gamepad' ? 17 : 0]
           const [x, y, z] = [0, 1, 2].map((r) => m[r] * px + m[4 + r] * py + m[8 + r] * pz + m[12 + r])
           const at = (r: number) => view[r] * x + view[4 + r] * y + view[8 + r] * z + view[12 + r]
           return [name, [((at(0) / at(3) + 1) / 2) * canvas.clientWidth, ((1 - at(1) / at(3)) / 2) * canvas.clientHeight]]

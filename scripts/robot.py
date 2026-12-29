@@ -29,7 +29,7 @@ def box(part, size, loc, m, bevel=.12, rot=(0, 0, 0), seg=2):
     return put(part, bm, m, loc, rot)
 
 def joint(n, *made):
-    """What the site can move. 1-4 wheels (front left, front right, rear left, rear right as seen from the front), 5 and 6 fingers, 7 servo horn, 8 its link, 9 carriage of the lift, 10 and 11 sticks, 12 camera, 16 main switch, 17 what the drivers hold. 13 and 14 are the lights of the hubs. The screen of the Driver Hub: 15 its title, 18 the round button, 22 the first two lines of text, 19 the last line, 23 a frame around its place that cannot be seen at rest, 21 the bar of the voltage, 20 all the rest. These change their colour, and 19 and 21 their length."""
+    """What the site can move. 1-4 wheels (front left, front right, rear left, rear right as seen from the front), 5 flywheel of the shooter, 6 lower roller of the intake, 7 arm of the stopper, 8 the ball at the stopper, 9 carriage of the lift, 10 and 11 sticks, 12 camera, 16 main switch, 17 what the drivers hold. 13 and 14 are the lights of the hubs. The screen of the Driver Hub: 15 its title, 18 the round button, 22 the first two lines of text, 19 the last line, 23 a frame around its place that cannot be seen at rest, 21 the bar of the voltage, 20 all the rest. These change their colour, and 19 and 21 their length. 24 the ball in the intake, 25 the ball in front of the robot, 26 upper roller of the intake."""
     for o in made: o["joint"] = n
     return made[0]
 
@@ -83,8 +83,8 @@ def channel(size, loc, along, faces):
             for su, sv in ((1, 1), (-1, 1), (1, -1), (-1, -1)): disc("frame", .2, c + u * su * .8 * (1 if size["XYZ".index("XYZ"[[float(x) for x in u].index(1.0)])] > 3 else .8) + v * sv * .8, "hole", axis, 6)
 for s in (-1, 1):
     channel((4.6, 43, 4.6), (s * 14.4, 0, 4.9), "Y", [("Z", 2.31), ("X" if s > 0 else "-X", s * 2.31)])
-    channel((24, 4.4, 4.6), (0, s * 19.2, 4.9), "X", [("Z", 2.31), ("-Y" if s < 0 else "Y", s * 2.21)])
-box("frame", (24, 33.8, .3), (0, 0, 2.75), "dark", .05)
+channel((24, 4.4, 4.6), (0, 19.2, 4.9), "X", [("Z", 2.31), ("Y", 2.21)])  # The front is open for the intake.
+box("frame", (24, 29.2, .3), (0, 2.3, 2.75), "dark", .05)
 box("frame", (24.2, 16.2, .35), (0, .4, 8.35), "dark", .08)
 for x in (-11, 11):
     for y in (-6.6, 7.4): cyl("frame", .45, 5.3, (x, y, 5.5), "alu", seg=12, bevel=0)
@@ -94,6 +94,7 @@ for s in (-1, 1):  # Team signs, rules R401 to R403: 18.4 x 7.1 cm, one colour, 
     for z in (14.6, 22.6): box("frame", (.3, 2.4, 1.6), (s * 9.2, 10.7, z), "alu", .05)
 
 # ---- Wheels and drive motors
+MOTOR = {-1: -3.4, 1: 14.5}
 def roller():
     bm = bmesh.new(); rings = []
     for t in (-1, -.55, 0, .55, 1):
@@ -111,7 +112,8 @@ for sx in (-1, 1):
             for i in range(5): a = i * math.tau / 5 + .3; joint(J, disc("motor", .62, c + Vector((side * 1.87, 2.05 * math.cos(a), 2.05 * math.sin(a))), "hole", "X" if side > 0 else "-X", 10))
         joint(J, cyl("motor", 1.15, 4.3, c, "dark", "X", 16), cyl("motor", .45, .5, c + Vector((sx * 2.2, 0, 0)), "white", "X", 8))
         cyl("motor", .4, 5.6, (sx * 14.6, sy * 14.5, 4.85), "alu", "X", 8)
-        for x, r, h, m in ((11.0, 1.85, 2.2, "grey"), (7.6, 1.8, 4.6, "alu"), (4.6, 1.55, 1.4, "black")): cyl("motor", r, h, (sx * x, sy * 14.5, 4.85), m, "X", 24, .15)
+        # The front motors sit further back and drive their wheels with a belt inside the channel: the intake needs their place.
+        for x, r, h, m in ((11.0, 1.85, 2.2, "grey"), (7.6, 1.8, 4.6, "alu"), (4.6, 1.55, 1.4, "black")): cyl("motor", r, h, (sx * x, MOTOR[sy], 4.85), m, "X", 24, .15)
 
 # ---- Control Hub and Expansion Hub: the ports stand where they are on the drawing of the site (src/Hub.tsx)
 K = 14.3 / 394
@@ -135,17 +137,17 @@ box("frame", (18.2, .35, 11.6), (0, 9.7, 18.6), "alu", .05)
 port = lambda M, sx, sy, z=1.9: tuple(M @ Vector(((sy - 188) * K, (sx - 197) * K, z)))
 
 # ---- Battery and main switch
-box("battery", (6.7, 13.2, 2.7), (-6.6, .5, 9.95), "blue", .5, seg=3); 
-for y in (-5.75, 6.75): box("battery", (6.8, .9, 2.8), (-6.6, y, 9.95), "navy", .4, seg=3)
-box("battery", (4.7, 7.2, .1), (-6.6, .5, 11.3), "white", .02); text("battery", "12 V", 2.9, (-6.6, .5, 11.37), "navy", (0, 0, 90), .005)
-for y in (-3.9, 4.9): box("battery", (7.2, 1, 2.95), (-6.6, y, 9.95), "black", .2)
+# The battery lies low at the front, behind the intake, and the fuse in its red cable on top of it.
+BX, BY, BZ = 5.2, -10.9, 5.9
+box("battery", (13.2, 5.2, 3.4), (BX, BY, BZ), "blue", .5, seg=3)
+for s in (-1, 1): box("battery", (.9, 5.3, 3.5), (BX + s * 6.25, BY, BZ), "navy", .4, seg=3); box("battery", (1, 5.7, 3.65), (BX + s * 4.4, BY, BZ), "black", .2)
+box("battery", (7.2, 3.8, .1), (BX, BY, BZ + 1.7), "white", .02); text("battery", "12 V", 2.7, (BX, BY, BZ + 1.77), "navy", (0, 0, 0), .005)
 plate("switch", [(-2.4, 0), (2.4, 0), (2.4, 4), (1.7, 4.7), (-1.7, 4.7), (-2.4, 4)], .3, (0, -7.75, 8.2), "alu", (90, 0, 0)); box("switch", (2.3, .5, 3), (0, -8.2, 10.7), "black", .12); joint(16, box("switch", (1.6, .55, 1.25), (0, -8.42, 11.35), "red", .12, (10, 0, 0)), box("switch", (1.6, .5, 1.2), (0, -8.35, 10.05), "red", .12, (-8, 0, 0))); box("switch", (2, 1.5, 2.6), (0, -6.8, 10.6), "black", .15)
 
-# The fuse sits in the red cable, before the connector.
-box("battery", (3.4, 1.4, 1), (-6.7, -7.05, 9.05), "black", .15); box("battery", (3.5, 1.5, .95), (-6.7, -7.05, 10.07), "black", .15); box("battery", (2.1, 1.6, .74), (-6.7, -7.05, 10.23), "yellow", .1); text("battery", "20", .85, (-6.7, -7.87, 10.22), "black", (90, 0, 0), .01)
-for x in (-3.85, -2.9): box("battery", (.88, 1.25, .8), (x, -6.8, 9.1), "yellow", .1)
+FX, FY, FZ = -.6, -9.4, 8.35
+box("battery", (3.4, 1.4, .9), (FX, FY, FZ), "black", .15); box("battery", (2.1, 1.6, .74), (FX, FY, FZ + .55), "yellow", .1); text("battery", "20", .85, (FX, FY, FZ + .94), "black", (0, 0, 0), .01)
 
-# ---- Lift, claw and its servo
+# ---- Lift. It carries a chute that puts balls into the flowers of the season BIOBUZZ
 for s in (-1, 1):
     x = s * 10.6
     box("lift", (2.5, 1.5, 29), (x, 11.3, 17.6), "alu", .12); box("lift", (1.7, 1.1, 27), (x, 10.3, 23.5), "dark", .1); joint(9, box("lift", (1.3, .9, 14), (x, 9.6, 32), "alu", .1))
@@ -156,23 +158,58 @@ box("lift", (24, 1.3, 2.3), (0, 11.4, 32.9), "alu", .12); joint(9, box("lift", (
 for i in range(8): joint(9, disc("lift", .62, ((i - 3.5) * 2.4, 8.74, 36.2), "hole", "-Y", 12))
 for x, r, h, m in ((7.95, 1.85, 2, "grey"), (4.75, 1.8, 4.4, "alu"), (1.85, 1.55, 1.4, "black"), (12.3, 1.3, .8, "dark"), (10.2, .4, 5, "alu")): cyl("lift", r, h, (x, 13.25, 11.2), m, "X", 24, .15)
 box("lift", (.4, 5, 5), (9.15, 12.6, 11.2), "alu", .06)
-for s in (-1, 1): joint(9, box("servo", (.45, 10.5, 2.3), (s * 2.9, 3.65, 36.2), "alu", .08))
-joint(9, box("servo", (9.6, 5.8, .45), (0, -3.5, 35.2), "dark", .1), box("servo", (2.1, 4.2, 3.7), (0, 1.5, 35.4), "black", .2), box("servo", (2.1, 5.6, .4), (0, 1.5, 36), "black", .1)); joint(7, cyl("servo", .75, .7, (0, -.05, 37.5), "orange"))
-for y in (-.95, 3.95): joint(9, box("servo", (5.4, .7, .4), (0, y, 35.6), "alu", .06))
-def bar(a, b, z, m): a, b = Vector(a), Vector(b); d = b - a; return box("servo", (d.length + .75, .75, .3), (*(a + b) / 2, z), m, .12, (0, 0, math.degrees(math.atan2(d.y, d.x))))
-# The horn pulls the link, the link turns the right gear, and the right gear turns the left one: both fingers move.
-horn, pin = (2.2, -.05), (3.95, -4); joint(7, bar((0, -.05), horn, 37.98, "white"), cyl("servo", .24, .75, (*horn, 38.15), "black", seg=10, bevel=0)); joint(8, bar(horn, pin, 38.3, "orange")); joint(6, cyl("servo", .24, 1.2, (*pin, 37.95), "black", seg=10, bevel=0))
-def gear(n, r, turn): return [((r + d) * math.cos(a), (r + d) * math.sin(a)) for i in range(n) for k, d in ((-.32, -.3), (-.14, .28), (.14, .28), (.32, -.3)) for a in [(i + k + turn) * math.tau / n]]
-for s in (-1, 1):
-    J = 5 if s < 0 else 6; joint(J, cyl("servo", 1.15, 1.7, (s * 2.4, -4.4, 36.2), "green")); f = [(0, .9), (1.9, -.6), (3, -3.6), (2.6, -6.6), (.6, -8.6), (.1, -7.7), (1.35, -6), (1.6, -3.9), (.8, -1.9), (-.9, -.7)]
-    joint(J, plate("servo", [(s * x, y) for x, y in (f if s > 0 else f[::-1])], 1.3, (s * 2.4, -4.4, 35.55), "green", bevel=.14))
-    joint(J, plate("servo", gear(16, 2.4, .5 if s > 0 else 0), .55, (s * 2.4, -4.4, 37.05), "green", bevel=0), cyl("servo", .5, .3, (s * 2.4, -4.4, 37.7), "alu", seg=6, bevel=0))
+joint(9, box("lift", (10.4, 11.6, .4), (4.4, 2.8, 36.6), "dark", .1, (-6, 0, 0)), box("lift", (10.4, .4, 2.6), (4.4, -2.9, 37), "alu", .08))
+for s in (-1, 1): joint(9, box("lift", (.4, 11.6, 4.6), (4.4 + s * 5.2, 2.8, 38), "alu", .1))
+
+# ---- Shooter: a flywheel, a curved hood behind it and a stopper that holds the next ball. All balls run in the plane x = SX
+SX, WY, WZ, WR, BALL = -7.2, -5, 20, 4.1, 3.55
+def ball(part, n, c, r, m):
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=r); joint(n, put(part, bm, m, c, smooth=80))
+def side(part, outline, x, thick, m): return plate(part, outline, thick, (x, 0, 0), m, (90, 0, 90))  # outline in y and z
+def shell(part, cy, cz, r, a, b, x, width, m, thick=.35):
+    """A bent plate: a part of a tube around the axis X. Angles in degrees, 0 looks to the back, 90 up."""
+    n = 14; pts = [(math.cos(math.radians(a + (b - a) * i / n)), math.sin(math.radians(a + (b - a) * i / n))) for i in range(n + 1)]
+    return side(part, [(cy + c * (r + thick), cz + s * (r + thick)) for c, s in pts] + [(cy + c * r, cz + s * r) for c, s in pts[::-1]], x - width / 2, width, m)
+side("shooter", [(-13.4, 8.55), (6.3, 8.55), (6.3, 23), (3.6, 28.2), (-3, 24.6), (-8, 23), (-9, 15), (-13.4, 13)], -11.35, .4, "alu")
+side("shooter", [(-13.4, 8.55), (6.3, 8.55), (6.3, 23), (3.6, 28.2), (1.6, 26.6), (2.6, 20.5), (.6, 15.2), (-1.4, 10.8), (-13.4, 10.8)], -3.4, .4, "alu")
+side("shooter", [(3.4, 21.4), (5.4, 18.2), (-4.4, 18.6), (-6.3, 19.4), (-6.3, 20.8), (-4.6, 21.6)], -3.6, .8, "alu")
+box("shooter", (7.6, 7.2, .3), (SX, -8.2, 9.0), "dark", .05)
+shell("shooter", WY, WZ, WR + 2 * BALL - .35, -91, 36, SX, 7.6, "dark")
+joint(5, cyl("shooter", WR, 2.2, (SX, WY, WZ), "green", "X", 36, .3), cyl("shooter", 1.5, 2.9, (SX, WY, WZ), "dark", "X", 18))
+for i in range(6):
+    for s in (-1, 1): joint(5, disc("shooter", .62, (SX + s * 1.12, WY + 2.7 * math.cos(i * math.pi / 3), WZ + 2.7 * math.sin(i * math.pi / 3)), "white" if not i else "hole", "X" if s > 0 else "-X", 10))
+cyl("shooter", .4, 9.4, (-7, WY, WZ), "alu", "X", 8)
+for x, r, h, m in ((-12.3, 1.85, 1.6, "grey"), (-15, 1.8, 3.8, "alu"), (-17.4, 1.55, 1, "black")): cyl("shooter", r, h, (x, WY, WZ), m, "X", 24, .15)
+# The servo stands beside the channel. Its arm closes the way to the flywheel and swings back to open it.
+PX, PY = -1.75, -5
+box("servo", (2.1, 4.2, 3.4), (PX, PY + 1.15, 10.6), "black", .2); box("servo", (2.2, 5.6, .4), (PX, PY + 1.15, 11.1), "black", .1); box("servo", (2.4, 4.6, .35), (PX, PY + 1.15, 8.75), "alu", .06)
+joint(7, cyl("servo", .8, .7, (PX, PY, 12.6), "orange"), box("servo", (8.6, 1.1, .5), (PX - 3.7, PY, 13.05), "orange", .15), box("servo", (3.2, .9, 2.6), (PX - 6.2, PY, 12.6), "orange", .2), cyl("servo", .3, .25, (PX, PY, 13.4), "alu", seg=6, bevel=0))
+# The balls move, so no shadow of the robot may be baked into them: they wait in corners of the floor, and the site puts them into the robot (src/moves.ts).
+ball("shooter", 8, (-55, 47, BALL), BALL, "yellow")
+
+# ---- Intake: two rollers pull the balls from the floor up a bent plate
+IY, IZ, IR, JY, JZ, JR = -21.9, 8.7, 2.2, -16.4, 14.1, 1.4
+for s in (-1, 1): side("intake", [(-14.2, 2.7), (-18.5, 1.2), (-23.6, 6.6), (-23.6, 10.4), (-18, 16), (-14.8, 16), (-12.4, 9)], s * 11.8 - .2, .4, "alu")
+shell("intake", IY, IZ, 8.9, -74, -22, 0, 23, "dark", .3)
+side("intake", [(-13.65, 5.4), (-11.7, 8.85), (-11.7, 9.15), (-12, 9.15), (-13.95, 5.5)], -11, 7.6, "dark")
+box("intake", (.35, 5, 7), (-2.9, -14.4, 9.4), "alu", .08)
+def rubber(n, y, z, r, xs, long, mid):
+    joint(n, cyl("intake", .5, long, (mid, y, z), "alu", "X", 8))
+    for x in xs:
+        joint(n, cyl("intake", r * .62, 1.5, (x, y, z), "green", "X", 14, .1))
+        for k in range(6): a = k * math.pi / 3; joint(n, box("intake", (1.4, r * .55, .5), (x, y + r * .72 * math.cos(a), z + r * .72 * math.sin(a)), "green", .1, (k * 60, 0, 0)))
+rubber(6, IY, IZ, IR, (-9.6, -6.4, -3.2, 0, 3.2, 6.4, 9.6), 23, 0); rubber(26, JY, JZ, JR, (-9.2, -5.2), 8.6, -7.2)
+box("intake", (.35, 3.4, 4), (-2.9, -16.2, 13.9), "alu", .08)
+for x, r, h, m in ((-12.9, 1.75, 1.5, "grey"), (-14.9, 1.7, 2.6, "alu"), (-16.6, 1.45, .9, "black")): cyl("intake", r, h, (x, JY, JZ), m, "X", 24, .15)
+ball("intake", 24, (55, 47, BALL), BALL, "yellow"); ball("intake", 25, (45, 47, BALL), BALL, "yellow")
+ball("lift", 9, (4.4, 2.3, 41.35), 4.55, "red")
 
 # ---- Camera and colour sensor at the front
-box("frame", (.9, .9, 5.4), (10, -18.6, 9.8), "alu", .08); joint(12, box("camera", (8.4, 2.5, 3), (10, -19, 13.6), "black", .85, seg=4), cyl("camera", 1.25, .7, (10, -20.4, 13.6), "body", "Y"), cyl("camera", .8, .3, (10, -20.8, 13.6), "lens", "Y"), disc("camera", .28, (9.75, -20.97, 13.85), "white", "-Y", 10), cyl("camera", .17, .2, (12.7, -20.2, 13.6), "blue_lit", "Y", 8, 0))
-box("sensor", (.9, .4, 3.4), (-6, -21.1, 8.6), "alu", .06); box("sensor", (4.2, .35, 3.6), (-6, -21.5, 10.8), "pcb", .1); cyl("sensor", .75, .5, (-6, -21.8, 11.3), "lens", "Y", 16); 
-for x in (-7.3, -4.7): cyl("sensor", .28, .3, (x, -21.75, 9.7), "yellow", "Y", 10, 0)
-box("sensor", (2, .6, .7), (-6, -21.1, 12.4), "white", .06)
+box("frame", (15, .9, .9), (4.3, -16.6, 11.6), "alu", .08); box("frame", (.9, 2.4, .9), (10, -17.6, 11.6), "alu", .08)
+joint(12, box("camera", (8.4, 2.5, 3), (7.6, -18.6, 13.6), "black", .85, seg=4), cyl("camera", 1.25, .7, (7.6, -20, 13.6), "body", "Y"), cyl("camera", .8, .3, (7.6, -20.4, 13.6), "lens", "Y"), disc("camera", .28, (7.35, -20.57, 13.85), "white", "-Y", 10), cyl("camera", .17, .2, (10.3, -19.8, 13.6), "blue_lit", "Y", 8, 0))
+box("sensor", (4.2, .35, 3.6), (0, -17.3, 13.6), "pcb", .1); cyl("sensor", .75, .5, (0, -17.6, 14.1), "lens", "Y", 16)
+for x in (-1.3, 1.3): cyl("sensor", .28, .3, (x, -17.55, 12.5), "yellow", "Y", 10, 0)
+box("sensor", (2, .6, .7), (0, -16.9, 15.2), "white", .06)
 
 # ---- What the drivers hold: Driver Hub and gamepad. They float a little, because the floor moves away under the robot when it drives.
 HELD = 6
@@ -193,18 +230,21 @@ tilt(G, *made)
 
 # ---- Wires. Colour: red and black for power, the rest for signals
 p0, p1 = port(HUB, 22, 108, 2.2), port(HUB, 40, 108, 2.2)
-wire("battery", "switch", [(-9, -6, 10.4), (-9.5, -6.9, 10.1), (-9.2, -7.1, 9.2), (-8.3, -7.05, 9.05), (-3.4, -7.05, 9.1), (-2.2, -7, 9.3), (-.8, -7, 10.2)], "red", .24)
-wire("battery", "switch", [(-4, -6, 10.7), (-4.3, -6.9, 10.5), (-4.7, -6.8, 9.5), (-4, -6.5, 9.1), (-2.9, -6.5, 9.1), (-1.9, -6.4, 9.5), (-.8, -6.4, 10.4)], "black", .24)
+wire("battery", "switch", [(-1.2, -11.6, 6.9), (-2.3, -11.4, 7.4), (-2.6, -10, 8.1), (-2.2, -9.4, 8.4), (-1.6, -9.4, 8.4)], "red", .24)
+wire("battery", "switch", [(.9, -9.4, 8.4), (1.9, -9.1, 8.8), (1.9, -7.4, 9.2), (.9, -6.4, 9.7)], "red", .24)
+wire("battery", "switch", [(-1.2, -10, 5.6), (-2.2, -8.6, 6), (-2, -7.2, 8.9), (-.7, -6.2, 9.7)], "black", .24)
 wire("switch", "hub", [(.8, -6.8, 10.9), (1.8, -7, 11.5), (3, -7.2, 12), (p0[0], -6.8, 11.8), p0], "red", .24, .3)
-e0 = port(EXP, 22, 108, 2.2); wire("hub", "expansion", [p1, (p1[0] - .3, p1[1] + .1, 11.9), (1.4, -4.7, 12.1), (-1.2, -2.6, 11), (-1.6, 3, 10.4), (-2.6, 7.6, 11), (-6.8, 8.2, 11.4), (-8.6, 7.9, 13.6), (-8.6, 7.2, 19), (-7.9, 6.6, 21.3), e0], "red", .22, .28)
+e0 = port(EXP, 22, 108, 2.2); wire("hub", "expansion", [p1, (p1[0] - .3, p1[1] + .1, 11.9), (1.3, -4.7, 11.4), (.5, -2.6, 9.2), (.3, 3, 9), (-.4, 7.9, 9.2), (-5.5, 8.3, 10), (-8.2, 8.3, 13.6), (-8.6, 7.9, 19), (-7.9, 7.2, 21.3), e0], "red", .22, .28)
 for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
-    q = port(HUB, 19, 143 + 39 * i, 2); start = (sx * 4, sy * 14.5, 6.6)
-    way = [start, (sx * 3.6, -13.4, 8.2), (q[0] - .8 + i * .3, -10.2, 9.6 + i * .25), (q[0], -7.9, 11.6), q] if sy < 0 else [start, (sx * 3.2, 12.6, 7.4), (sx * 3 + .4, 4, 6.4), (q[0], -6, 6.6), (q[0] + .2, -9.4, 8.6), (q[0], -8.2, 11.4), q]
+    q = port(HUB, 19, 143 + 39 * i, 2); start = (sx * 4, MOTOR[sy], 6.6)
+    way = [start, (sx * 3 + .4, -5, 6.9), (q[0], -7, 6.9), (q[0] + .2, -8.2, 8.6), (q[0], -7.8, 11.4), q] if sy < 0 else [start, (sx * 3.2, 12.6, 7.4), (sx * 3 + .4, 4, 6.4), (q[0], -6, 6.6), (q[0] + .2, -9.4, 8.6), (q[0], -8.2, 11.4), q]
     wire("hub", "motor", way[::-1], "red", .17, .2)
 q = port(EXP, 19, 182, 2); wire("expansion", "lift", [q, (-7.4, 6.9, 18.2), (-7.6, 7.2, 14.4), (-6.6, 9, 12.4), (-3, 11.6, 11.6), (1.3, 13.25, 11.4)], "red", .17, .2)
-q = port(HUB, 118, 312, 3.1); wire("hub", "servo", [q, (q[0] + .7, q[1], 13.6), (12.3, 2, 14.5), (12.9, 8.6, 18), (12.9, 9, 30), (10.5, 8, 38.2), (5, 7.4, 38.4), (1.6, 5.4, 37.5), (0, 3.5, 36.7)], "yellow", .2)
-q = port(HUB, 240, 40, 2.2); wire("hub", "camera", [q, (q[0] - .6, q[1] - 1.2, 11), (.2, -3.4, 12.6), (1.6, -8, 13.1), (6.6, -13.6, 12.9), (9.6, -16.6, 13.4), (10, -17.9, 13.6)], "blue", .2)
-q = port(HUB, 348, 180, 2); wire("hub", "sensor", [q, (q[0], q[1] + .9, 11.4), (4.4, 8.3, 10.8), (-3, 8.2, 9.8), (-10.6, 7.8, 9.2), (-11.3, 0, 9), (-11, -8, 9.4), (-9, -14, 9), (-6.8, -19, 9.6), (-6, -20.4, 11.6), (-6, -20.7, 12.4)], "white", .17)
+q = port(EXP, 19, 143, 2); wire("expansion", "shooter", [q, (-8.6, 7.4, q[2]), (-11, 7, 19), (-12.6, 4, 20.6), (-14.4, -1.4, 22.4), (-14.6, WY, WZ + 1.7)], "red", .17, .2)
+q = port(EXP, 19, 221, 2); wire("expansion", "intake", [q, (-8.4, 7.4, q[2]), (-10.8, 7.2, 14), (-12, 5.5, 9.6), (-12.3, -4, 9), (-12.8, -11, 10.4), (-14.2, -14.6, 14.6), (-14.6, JY, JZ + 1.6)], "red", .17, .2)
+q = port(HUB, 118, 312, 3.1); wire("hub", "servo", [q, (q[0] + .7, q[1], 13.2), (12.4, 1, 12), (12.4, 6.4, 10), (10.6, 8.2, 9.2), (3, 8.2, 9.1), (-.6, 6.4, 9.1), (-1.6, 2, 9.5), (-1.7, -1.7, 10.4)], "yellow", .2)
+q = port(HUB, 240, 40, 2.2); wire("hub", "camera", [q, (q[0] - .3, q[1] - 1.2, 11.4), (q[0] - .2, -8.8, 11), (7.6, -13, 10.8), (7.6, -16.4, 12.6), (7.6, -17.6, 13.6)], "blue", .2)
+q = port(HUB, 348, 180, 2); wire("hub", "sensor", [q, (q[0], q[1] + .9, 11.2), (12.2, 8, 9.6), (12.6, 3, 9), (12.2, -7, 9), (10, -14, 10.6), (4, -15.8, 12.4), (.5, -16.3, 14.6), (0, -16.8, 15.2)], "white", .17)
 q, e = port(HUB, 348, 116, 2), port(EXP, 348, 116, 2); wire("hub", "expansion", [q, (q[0] + .9, q[1] + .4, 11.7), (6.3, 7.1, 13), (6.9, 7, 16), (6.7, 6.8, 19), (6, 6.7, 20.6), e], "green", .17)
 wire("gamepad", "driver", [(-11, -31.9, 2.4 + HELD), (-9.9, -29.6, 1 + HELD), (-5, -28.9, .1 + HELD), (-1.8, -31.6, .4 + HELD), (-1.3, -34.6, 1.4 + HELD), (.6, -36, 2.7 + HELD)], "black", .24)
 wire("driver", "hub", [(10.2, -35.6, 5.2 + HELD), (12.4, -30, 17), (11.5, -18, 23), (8.5, -7, 21.5), (6.5, .5, 12.2)], "green_lit", .3, part="wifi")

@@ -7,7 +7,7 @@ import { findChecks } from './find.ts'
 import { findRepairs, health, mergeLogs, parseLog, type Repair, showDate, today, tr } from './log.ts'
 import { type Event, inLog, KINDS, opened, readLog, shows } from './log-reader.ts'
 import { rank } from './match.ts'
-import { JOINTS, MOVES, REST, skeleton } from './moves.ts'
+import { ballAt, JOINTS, MOVES, REST, skeleton } from './moves.ts'
 import { PARTS, partOf } from './parts.ts'
 import { LESSONS } from './practice.ts'
 import { LIGHTS, problem, PROBLEMS, proof, SOURCES } from './problems.ts'
@@ -106,6 +106,10 @@ test('words that name a fault lead to it, and ordinary sentences do not', () => 
     slips: ['the chain came off', 'belt slipping', 'string came off the linear slide pulley', 'слетела цепь', 'ремень проскальзывает', 'слетела нить лифта', 'шынжыр түсіп қалды', 'лифттің жібі шатасып қалды'],
     falls: ['lift falls down when power off', 'slides wont stay up', 'лифт падает когда выключаем', 'подъёмник сам опускается', 'лифт түсіп кетеді', 'қол орнында тұрмайды'],
     drifts: ['auto is different every run', 'pinpoint odometry drifts', 'автономка каждый раз едет по разному', 'одометрия врёт', 'автономды режим әр жолы басқа жерге барады'],
+    servo: ['the stopper shakes', 'стопер дёргается', 'стопер дірілдейді'],
+    leaks: ['the stopper lets balls through', 'стоппер не открывается', 'стопер ашылмайды'],
+    jam: ['balls get stuck in the intake', 'мяч застрял', 'мячи не заходят в интейк', 'доп тұрып қалды'],
+    short: ['shooter is inconsistent', 'balls fall short', 'мяч недолетает', 'шутер каждый раз бросает по-разному', 'доп жетпей түседі'],
     static: ['ESD'],
     late: ['loop times are super slow'],
   }
@@ -228,14 +232,15 @@ test('every problem has a move of the robot, which is short and ends where it be
   }
 })
 
-test('the claw does not come apart, however far it opens', () => {
-  const put = (m: number[], [x, y, z]: number[]) => [0, 1, 2].map((r) => m[r] * x + m[4 + r] * y + m[8 + r] * z + m[12 + r])
-  for (let claw = -1.2; claw <= 1.2; claw += 0.1) {
-    const joints = skeleton({ ...REST, claw, lift: 0.5 }, [0, 0, 0, 0])
-    assert.equal(joints.length, JOINTS)
-    // The link joins the horn of the servo with the pin on the right gear.
-    for (const [a, b, at] of [[7, 8, [2.2, 38, 0.05]], [8, 6, [3.95, 38, 4]]] as const) put(joints[a], [...at]).forEach((v, i) => assert.ok(Math.abs(v - put(joints[b], [...at])[i]) < 0.02, `claw ${claw}: ${v}`))
-  }
+test('a ball does not jump on its way, and the balls do not touch each other', () => {
+  const far = (a: number[], b: number[]) => Math.hypot(...a.map((v, i) => v - b[i]))
+  for (const weak of [0, 1])
+    for (let way = 0; way < 3; way += 0.01) {
+      const [[a, sizeA], [b, sizeB]] = [ballAt(way, weak), ballAt(way + 0.01, weak)]
+      assert.ok(far(a, b) < 3.2 || !sizeA || !sizeB, `${weak} ${way}: ${far(a, b)}`)
+      if (way < 2) assert.ok(far(a, ballAt(way + 1, weak)[0]) > 7, `${weak} ${way}: ${far(a, ballAt(way + 1, weak)[0])}`)
+    }
+  assert.equal(skeleton(REST, [0, 0, 0, 0, 0, 0]).length, JOINTS)
 })
 
 test('a word that stands in a check is found, in every language and with other endings', () => {

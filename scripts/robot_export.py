@@ -3,7 +3,7 @@ import bpy, json, math, struct, array
 from pathlib import Path
 from mathutils import Vector
 OUT = Path(globals().get("root", Path.home() / "ftc-repair")) / "src/robot"; OUT.mkdir(parents=True, exist_ok=True); SIZE = 2048
-PARTS = ["frame", "battery", "switch", "hub", "expansion", "motor", "servo", "lift", "camera", "sensor", "driver", "gamepad"]
+PARTS = ["frame", "battery", "switch", "hub", "expansion", "motor", "servo", "lift", "camera", "sensor", "driver", "gamepad", "shooter", "intake"]
 S = bpy.context.scene
 for n in ("robot", "key", "fill", "cam", "floor"):
     if n in bpy.data.objects: bpy.data.objects.remove(bpy.data.objects[n], do_unlink=True)
@@ -23,7 +23,7 @@ for o in src:
     c.select_set(True); copies.append(c)
 bpy.context.view_layer.objects.active = copies[0]
 with bpy.context.temp_override(**view()):
-    bpy.ops.object.join(); R = bpy.context.view_layer.objects.active; R.name = "robot"; bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.quads_convert_to_tris(); bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.0012, area_weight=.2, scale_to_bounds=False); bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.ops.object.join(); R = bpy.context.view_layer.objects.active; R.name = "robot"; bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.quads_convert_to_tris(); bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.0024, area_weight=.2, scale_to_bounds=False); bpy.ops.object.mode_set(mode="OBJECT")
 for o in src: o.hide_render = True; o.hide_set(True)
 # Light: a bright soft sky, a warm key from the front left, a floor that throws light back.
 W = S.world or bpy.data.worlds.new("w"); S.world = W; W.use_nodes = True; bg = W.node_tree.nodes["Background"]; bg.inputs[0].default_value = (.80, .88, 1, 1); bg.inputs[1].default_value = .62
@@ -32,7 +32,7 @@ sun("key", (42, 0, -28), 2.5, .22, (1, .97, .92)); sun("fill", (58, 0, 62), .7, 
 me = bpy.data.meshes.new("floor"); me.from_pydata([(-60, -68, 0), (60, -68, 0), (60, 52, 0), (-60, 52, 0)], [], [(0, 1, 2, 3)]); me.uv_layers.new(name="u"); me.uv_layers[0].data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1]); F = bpy.data.objects.new("floor", me); S.collection.objects.link(F); fm = bpy.data.materials.new("floor"); fm.use_nodes = True; fm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.5, .5, .5, 1); fm.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0; me.materials.append(fm)
 S.render.engine = "CYCLES"; P = bpy.context.preferences.addons["cycles"].preferences; P.compute_device_type = "OPTIX"; P.get_devices()
 for d in P.devices: d.use = d.type == "OPTIX"
-S.cycles.device = "GPU"; S.cycles.samples = 160; S.cycles.max_bounces = 5; S.render.bake.margin = 3; S.render.bake.use_pass_direct = S.render.bake.use_pass_indirect = True; S.render.bake.use_pass_glossy = S.render.bake.use_pass_transmission = False; S.render.bake.use_pass_diffuse = S.render.bake.use_pass_emit = S.render.bake.use_pass_color = True
+S.cycles.device = "GPU"; S.cycles.samples = 160; S.cycles.max_bounces = 5; S.render.bake.margin = 6; S.render.bake.margin_type = "EXTEND"; S.render.bake.use_pass_direct = S.render.bake.use_pass_indirect = True; S.render.bake.use_pass_glossy = S.render.bake.use_pass_transmission = False; S.render.bake.use_pass_diffuse = S.render.bake.use_pass_emit = S.render.bake.use_pass_color = True
 def bake(o, size, name):
     img = bpy.data.images.new(name, size, size, alpha=False, float_buffer=True)
     for m in {s.material for s in o.material_slots}: t = m.node_tree.nodes.get("bake") or m.node_tree.nodes.new("ShaderNodeTexImage"); t.name = "bake"; t.image = img; m.node_tree.nodes.active = t
@@ -59,6 +59,7 @@ info = {"limit": LIM, "order": PARTS, "wires": wires, "parts": {}}
 for p, vs in boxes.items():
     if p == "motor": vs = [v for v in vs if v.x > 15 and v.y < 0]
     if p == "lift": vs = [v for v in vs if v.x > 8 and v.z > 14]
+    if p in ("intake", "shooter"): vs = [v for v in vs if v.y < 30]  # Without the balls that wait in the corners.
     lo, hi = (Vector([f(v[k] for v in vs) for k in range(3)]) for f in (min, max)); m = (lo + hi) / 2; info["parts"][p] = {"at": [round(m.x, 1), round(m.z, 1), round(-m.y, 1)]}
 (OUT / "robot.json").write_text(json.dumps(info) + "\n")
 print(len(index), "vertices", len(tri) // 3, "triangles |", *(f"{f.name} {f.stat().st_size // 1024} KB" for f in OUT.iterdir()), "|", info["wires"])
