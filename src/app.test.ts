@@ -269,7 +269,7 @@ test('every lesson of the practice can be solved: its cause is a simple check of
   }
 })
 
-test('the checks for experienced teams come after the simple ones', () => {
+test('the deeper checks come after the simple ones', () => {
   for (const p of PROBLEMS) {
     const first = p.checks.findIndex((c) => c.deep)
     if (first < 0) continue

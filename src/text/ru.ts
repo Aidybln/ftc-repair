@@ -488,7 +488,8 @@ export const ru = {
   'With your own robot you save here what helped, and the next time the site reminds you of it.': 'Со своим роботом вы запишете здесь, что помогло, и в следующий раз сайт об этом напомнит.',
   'Another fault': 'Другая поломка',
   'I know the basics': 'Простое уже проверили',
-  'For experienced teams': 'Для опытных команд',
+  'Deeper checks': 'Углублённые проверки',
+  'Deeper check': 'Углублённая проверка',
   'Back to the simple checks': 'К простым проверкам',
   'Next time it happens, look at the light on the Control Hub at once and count the seconds. If the light goes out or turns blue and the robot needs 30 to 45 seconds to come back, the hub or its app started again. If the light stays green, usually only the radio link broke.': 'Когда это случится снова, сразу посмотрите на огонёк на Control Hub и считайте секунды. Если огонёк погас или стал синим и роботу нужно от 30 до 45 секунд, чтобы вернуться, перезапустился хаб или его приложение. Если огонёк остаётся зелёным, обычно прервалась только радиосвязь.',
   'A restart usually means a loose power cable, too little voltage or a crash of the app. A broken radio link with a green light means a weak signal, a busy channel or static electricity. The two need different repairs.': 'Перезапуск обычно значит, что кабель питания сидит свободно, не хватает напряжения или упало приложение. Если связь прервалась при зелёном огоньке, дело в слабом сигнале, занятом канале или статическом электричестве. Чинить это нужно по-разному.',
@@ -532,5 +533,5 @@ export const ru = {
   'After STOP a program has about 1 second to end. If it does not, the app writes down what every part of the program was doing and starts itself again. If you only see the window "OpMode Force-Stopped", the app could stop the program without a restart. Then the log has no such list, but a loop without opModeIsActive() is still the likely cause.': 'После STOP у программы есть около 1 секунды, чтобы закончить работу. Если она не закончила, приложение записывает, что делала каждая часть программы, и перезапускается. Если вы видите только окно «OpMode Force-Stopped», приложение смогло остановить программу без перезапуска. Тогда такого списка в журнале нет, но вероятная причина всё та же: цикл без opModeIsActive().',
   'telemetry': 'телеметрия',
   'the lines of text that your program writes on the Driver Station': 'строки текста, которые ваша программа пишет на Driver Station',
-  'These checks go deeper. Do the simple ones first if you have not.': 'Эти проверки сложнее. Если простые вы ещё не делали, начните с них.',
+  'They help when the simple ones did not.': 'Они пригодятся, если простые не помогли.',
 }

@@ -490,7 +490,8 @@ export const kk: Record<Text, string> = {
   'With your own robot you save here what helped, and the next time the site reminds you of it.': 'Өз роботыңызбен жұмыс істегенде не көмектескенін осында сақтайсыз, келесі жолы сайт соны еске салады.',
   'Another fault': 'Басқа ақау',
   'I know the basics': 'Қарапайымын тексеріп қойдық',
-  'For experienced teams': 'Тәжірибелі командаларға',
+  'Deeper checks': 'Тереңдетілген тексерулер',
+  'Deeper check': 'Тереңдетілген тексеру',
   'Back to the simple checks': 'Қарапайым тексерулерге оралу',
   'Next time it happens, look at the light on the Control Hub at once and count the seconds. If the light goes out or turns blue and the robot needs 30 to 45 seconds to come back, the hub or its app started again. If the light stays green, usually only the radio link broke.': 'Бұл қайталанғанда, бірден Control Hub шамына қарап, секундтарды санаңыз. Шам сөніп қалса немесе көк болып жанса және робот 30–45 секундтан кейін ғана қайта қосылса, хаб немесе ондағы қолданба қайта іске қосылған. Шам жасыл күйінде қалса, әдетте тек радиобайланыс үзілген.',
   'A restart usually means a loose power cable, too little voltage or a crash of the app. A broken radio link with a green light means a weak signal, a busy channel or static electricity. The two need different repairs.': 'Қайта іске қосылу әдетте қуат кабелі бос тұрғанын, кернеу аз екенін немесе қолданба істен шыққанын білдіреді. Шам жасыл тұрғанда байланыс үзілсе, себебі әлсіз сигнал, бос емес арна немесе статикалық электр. Бұл екеуі екі түрлі жөнделеді.',
@@ -534,5 +535,5 @@ export const kk: Record<Text, string> = {
   'After STOP a program has about 1 second to end. If it does not, the app writes down what every part of the program was doing and starts itself again. If you only see the window "OpMode Force-Stopped", the app could stop the program without a restart. Then the log has no such list, but a loop without opModeIsActive() is still the likely cause.': 'STOP басылғаннан кейін бағдарламаның аяқталуына шамамен 1 секунд беріледі. Аяқталмаса, қолданба бағдарламаның әр бөлігі не істеп жатқанын жазып алып, өзі қайта іске қосылады. Тек «OpMode Force-Stopped» терезесін көрсеңіз, қолданба қайта іске қосылмай-ақ бағдарламаны тоқтата алған. Ондайда логта мұндай тізім болмайды, бірақ себебі бәрібір opModeIsActive() жоқ цикл болуы әбден мүмкін.',
   'telemetry': 'телеметрия',
   'the lines of text that your program writes on the Driver Station': 'бағдарламаңыз Driver Station-ға жазатын мәтін жолдары',
-  'These checks go deeper. Do the simple ones first if you have not.': 'Бұл тексерулер күрделірек. Қарапайымдарын әлі жасамасаңыз, алдымен солардан бастаңыз.',
+  'They help when the simple ones did not.': 'Қарапайымдары көмектеспегенде керек болады.',
 }

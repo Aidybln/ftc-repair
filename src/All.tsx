@@ -48,12 +48,12 @@ export function Deep() {
   const rows = PROBLEMS.flatMap((p) => p.checks.flatMap((c, i) => (c.deep ? [{ href: link('fix', p.id, i + 1), text: split(t(c.do))[0], hint: t(p.title), act: p.id }] : [])))
   return (
     <div className="flex flex-col lg:block">
-      <title>{`${t('For experienced teams')} - Solid Green`}</title>
+      <title>{`${t('Deeper checks')} - Solid Green`}</title>
       <div className="px-4.5 pt-4 pb-14 lg:relative lg:z-10 lg:ml-10 lg:w-[38rem] lg:px-0 lg:pt-6">
         <h1 tabIndex={-1} data-focus className="text-[2.5rem] leading-none tracking-tight outline-none lg:text-6xl">
-          {t('For experienced teams')}
+          {t('Deeper checks')}
         </h1>
-        <p className="mt-4 mb-6">{t('These checks go deeper. Do the simple ones first if you have not.')}</p>
+        <p className="mt-4 mb-6">{t('They help when the simple ones did not.')}</p>
         <Rows rows={rows} />
       </div>
       <div className={`max-lg:-order-1 ${STAGE}`}>

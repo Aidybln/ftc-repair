@@ -1,5 +1,6 @@
 import exam from './ai-exam.json'
 import { PROBLEMS, proof } from './problems.ts'
+import { useRelease } from './release.ts'
 import { Robot } from './Robot.tsx'
 import { t } from './t.ts'
 import trained from './trained.json'
@@ -11,6 +12,7 @@ const percent = (part: number, all: number) => Math.round((100 * part) / all)
 const kind = (sure: ReturnType<typeof proof>) => checks.filter((c) => proof(c) === sure).length
 
 export function About() {
+  const saved = useRelease() !== 'saving'
   return (
     <div className="flex flex-col lg:block">
       <div className="space-y-11 px-4.5 pb-16 lg:relative lg:z-10 lg:ml-10 lg:w-[42rem] lg:px-0 lg:pt-6 [&_h2]:text-2xl [&_p]:mt-3">
@@ -20,6 +22,7 @@ export function About() {
             Solid Green
           </h1>
           <p className="!mt-6 text-xl">{t('A healthy Control Hub shows a solid green light. This site helps an FTC team to get back to it.')}</p>
+          {saved && <p>{t('The site is saved on this device and opens without internet.')}</p>}
         </section>
         <section>
           <h2>{t('Where the checks come from')}</h2>

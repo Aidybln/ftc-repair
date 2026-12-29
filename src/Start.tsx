@@ -9,7 +9,6 @@ import { rank } from './match.ts'
 import { onRobot, PARTS, partOf } from './parts.ts'
 import type { Practice } from './practice.ts'
 import { lightOf, LIGHTS, problem } from './problems.ts'
-import { useRelease } from './release.ts'
 import { Robot } from './Robot.tsx'
 import { PART_IDS, readyRobot, theRobot } from './robot.ts'
 import { go, link } from './route.ts'
@@ -30,7 +29,6 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
   const open = !!(part || chosen || query)
   const beside = open ? 'hidden' : ''
   const wide = useMedia(WIDE)
-  const saved = useRelease() !== 'saving'
 
   // The AI listens while the user writes. As soon as it is sure, the robot shows the fault.
   const [asked, setAsked] = useState(query)
@@ -65,7 +63,7 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
   const search = <Search words={words} write={setWords} />
   return (
     <div className="flex flex-col lg:block">
-      <div className="contents lg:relative lg:z-10 lg:ml-10 lg:flex lg:w-[29rem] lg:flex-col lg:gap-6 lg:pb-8">
+      <div className="contents lg:relative lg:z-10 lg:ml-10 lg:flex lg:w-[29rem] lg:flex-col lg:gap-5 lg:pb-2">
         <div className={`px-4.5 pt-1 lg:px-0 lg:pt-5 ${beside}`}>
           <h1 tabIndex={-1} data-focus className="text-[2.5rem] leading-none tracking-tight outline-none lg:text-6xl">
             {t('What broke?')}
@@ -110,7 +108,7 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
         )}
         <section className={`order-4 px-4.5 pt-5 lg:p-0 ${beside}`}>
           {!lesson && (
-            <ButtonLink href={link('box')} className="mb-7 w-full lg:mb-6">
+            <ButtonLink href={link('box')} className="mb-7 w-full lg:hidden">
               {t('Black box: the log of the robot')}
             </ButtonLink>
           )}
@@ -120,12 +118,11 @@ export function Start({ view, id, log, lesson }: { view: string; id: string; log
           <Rows
             rows={[
               { href: link('part', 'program'), text: t('A problem in the program') },
-              { href: link('deep'), text: t('For experienced teams') },
+              { href: link('deep'), text: t('Deeper checks') },
               { href: link('all'), text: t('All problems') },
               { href: link('fix', 'other'), text: t('Something else is wrong') },
             ]}
           />
-          {saved && <p className="mt-4 text-base text-soft">{t('The site is saved on this device and opens without internet.')}</p>}
         </section>
       </div>
 

@@ -17,7 +17,7 @@ addEventListener('activate', (event) => {
   event.waitUntil(clean())
 })
 
-// A new release waits until the reader asks for it (src/release.ts): a page must not change in the middle of a repair.
+// A new release waits for a page that nobody has touched yet, or until the reader asks for it (src/release.ts).
 addEventListener('message', (event) => {
   if (event.data === 'start') skipWaiting()
 })

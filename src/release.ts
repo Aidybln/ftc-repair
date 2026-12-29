@@ -28,11 +28,15 @@ export const start = () => {
 /** Saves the site on the device. */
 export async function saveSite() {
   if (!import.meta.env.PROD || !navigator.serviceWorker) return
+  // A page must not change in the middle of a repair. But as long as nobody has touched it, a new version takes its place at once.
+  let used = false
+  for (const event of ['pointerdown', 'keydown', 'wheel']) addEventListener(event, () => (used = true), { once: true, passive: true, capture: true })
   const site = await navigator.serviceWorker.register('./sw.js')
   const look = () => {
     if (site.waiting && site.active) {
       next = site.waiting
       tell('new')
+      if (!used) start()
     } else if (site.active) tell('saved')
   }
   const watch = () => site.installing?.addEventListener('statechange', look)

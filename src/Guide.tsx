@@ -105,7 +105,7 @@ export function Guide({ p, step, fixed, log, save, practice }: Props) {
           </div>
           <p className="mt-3 flex flex-wrap gap-x-4 text-base leading-snug">
             <span className="font-semibold">{t('Check {n} of {all}', { n: step, all: p.checks.length })}</span>
-            {check.deep && <span className="font-semibold text-go">{t('For experienced teams')}</span>}
+            {check.deep && <span className="font-semibold text-go">{t('Deeper check')}</span>}
             <Mark of={check} />
           </p>
           {deep > 0 && !lesson && step <= deep && (

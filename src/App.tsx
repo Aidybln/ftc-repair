@@ -14,9 +14,11 @@ import { flushSync } from 'react-dom'
 import { readyRobot } from './robot.ts'
 import { leave, link, onRoute, useRoute } from './route.ts'
 import { Start } from './Start.tsx'
-import { firstLang, LANGS, type Lang, setLang, t } from './t.ts'
+import { firstLang, LANGS, type Lang, setLang, t, type Text } from './t.ts'
 
 const KEY = 'ftc-repair-lang'
+/** The pages in the header. On a phone there is no room for the black box: its button stands on the start page. */
+const PAGES: Record<string, Text> = { box: 'Black box', log: 'History', about: 'About' }
 const stored = () => {
   try {
     return localStorage.getItem(KEY)
@@ -141,9 +143,9 @@ export default function App() {
         <a href={link('danger', 'fire')} aria-label={t('Smoke, fire or an injury')} aria-current={alarm && 'page'} className="flex min-h-11 items-center rounded border-2 border-bad px-2 font-bold text-bad lg:hidden">
           SOS
         </a>
-        {(['log', 'about'] as const).map((to) => (
-          <a key={to} href={`#/${to}`} aria-current={page === to ? 'page' : undefined} className="flex min-h-11 items-center px-1 whitespace-nowrap underline-offset-8 min-[24rem]:px-2 hover:underline aria-[current]:underline lg:px-3">
-            {t(to === 'log' ? 'History' : 'About')}
+        {Object.entries(PAGES).map(([to, name]) => (
+          <a key={to} href={`#/${to}`} aria-current={page === to ? 'page' : undefined} className={`flex min-h-11 items-center px-1 whitespace-nowrap underline-offset-8 min-[24rem]:px-2 hover:underline aria-[current]:underline lg:px-3 ${to === 'box' ? 'max-lg:hidden' : ''}`}>
+            {t(name)}
           </a>
         ))}
         <select aria-label={t('Language')} value={lang} onChange={(e) => choose(e.target.value as Lang)} className="h-11 rounded border-2 border-edge bg-ground px-2 font-semibold max-lg:w-13 max-lg:appearance-none max-lg:text-center lg:ml-1 lg:min-w-20">
