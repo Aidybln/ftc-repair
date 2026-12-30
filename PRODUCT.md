@@ -11,7 +11,7 @@
 **Main features**
 
 - Describe the fault in your own words, tap a part of the 3D robot, or choose the color of the status light. The robot on the screen acts the fault out, so that a beginner can compare it with the robot on the table.
-- When the words do not name one fault, the site asks up to five questions, for example what happened just before. After every answer fewer faults are left, and at the end it says which one fits and why.
+- When the words do not name one fault, the site asks up to five questions, for example what happened just before. Every answer changes what is still possible, and at the end it says which fault fits best and why.
 - 201 checks, one at a time, for 37 problems and for the case that none of them fits: what to do, where to look, and which page says so. Every check is marked as official, a conclusion, a tip from the forum or a suggestion of an AI. 43 of them go deeper, for teams that know the basics.
 - A history of repairs: what broke, what the cause was, what helped, how long it took, and which part keeps breaking.
 - The black box reads the log file of the robot in the browser and plays it on the 3D robot.

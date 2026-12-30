@@ -32,7 +32,7 @@ export function Start({ view, id, answers, log, lesson }: { view: string; id: st
   const ranked = query ? rank(query).filter((m) => !named.includes(m.id) && !(named.includes('no-motors') && m.id === 'moves-on-init')).slice(0, 3 - named.length) : []
   const found = named.length && !(ranked[0]?.score >= SURE) ? [] : ranked
   // Words that do not name one fault: then the site asks, instead of guessing.
-  const path = view === 'ask' ? answers.split(',') : []
+  const path = view === 'ask' ? answers.split(',').filter((step) => step.includes('.')) : []
   const talk = view === 'ask' ? ask(id, path) : query && (named.includes('cuts-out') || halted(query).length || (!named.length && !(ranked[0]?.score >= SURE))) ? ask(query, []) : undefined
   useEffect(() => {
     if (talk) Object.assign(told, { words: id, path })

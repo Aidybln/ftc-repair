@@ -35,7 +35,10 @@ const flood = onRoute((change) => {
   const [x, y] = lamp?.canvas.isConnected ? lamp.lamp() : [innerWidth / 2, innerHeight]
   page.style.setProperty('--lamp', `${x}px ${y}px`)
   page.classList.add('flood')
-  void document.startViewTransition(() => flushSync(change)).finished.finally(() => page.classList.remove('flood'))
+  const flow = document.startViewTransition(() => flushSync(change))
+  // A second one that begins meanwhile ends the first: that is no error.
+  flow.ready.catch(() => {})
+  void flow.finished.finally(() => page.classList.remove('flood'))
 })
 
 /** One mistake of ours must not leave a black page between two matches. Another address is a new try. */

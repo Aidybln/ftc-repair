@@ -9,7 +9,7 @@ type Talk = ReturnType<typeof ask>
 export const told: { words: string; path: string[] } = { words: '', path: [] }
 
 /** So likely that the site names one fault and says why. The checks for motors that stop now and then go through all causes by themselves. */
-const clearly = ([best]: Talk['possible']) => best.p >= 0.35 || best.id === 'cuts-out'
+const clearly = (possible: Talk['possible']) => possible[0].p >= 0.35 || possible[0].id === 'cuts-out' || possible.length === 1
 const title = ({ id }: { id: string }) => t(problem(id)!.title)
 /** The question, or after the last answer the fault. */
 export const heading = ({ done, next, possible }: Talk) => (!done && next ? t(next.ask) : clearly(possible) ? title(possible[0]) : t('It can be one of these'))

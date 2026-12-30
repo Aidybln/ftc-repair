@@ -255,7 +255,7 @@ function Fixed({ id, check, add, finish, practice }: { id: string; check: Check;
           {t('Fixed!')}
         </h1>
         <div className="order-3 px-4.5 pb-12 lg:px-0">
-        <p className="mt-6 text-xl font-semibold">{practice ? t('This was the cause: {fix}', { fix: t(check.do) }) : helped({ fix: check.do })}</p>
+        <p className="mt-6 text-xl font-semibold">{practice ? t('The cause is found. {fix}', { fix: t(practice.lesson?.cause === check.do ? practice.lesson.was : check.do) }) : helped({ fix: check.do })}</p>
         {practice ? (
           <>
             <p className="mt-4">{t('With your own robot you save here what helped, and the next time the site reminds you of it.')}</p>

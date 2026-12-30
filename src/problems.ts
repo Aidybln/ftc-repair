@@ -211,6 +211,7 @@ const PINS: Check = {
   source: 'revControl',
   quote: 'The most common cause of a loose or wiggly XT30 port is compressed pins within the male XT30 connector on your Hub.',
   off: true,
+  looks: true,
 }
 const VOLTAGE: Check = {
   do: 'Run the robot and watch the voltage on the Driver Station. If it falls to 9 V or lower, the battery probably cannot keep up.',
@@ -474,7 +475,7 @@ export const PROBLEMS: Problem[] = [
         quote: 'Please check the Control Hub permissions: Plug the Control Hub into a monitor via HDMI. Plug a mouse into the Control Hub USB port. Check for Prompts',
       },
       {
-        do: 'Reset the hub to its factory settings, together with a mentor. First copy the folder FIRST from the hub to a laptop. Connect a monitor and a mouse to the hub, open the Android settings and delete the Robot Controller app, but no other app. Then choose the factory reset under Storage. Afterwards put all software on it again with the REV Hardware Client.',
+        do: 'Reset the hub to its factory settings, together with a mentor. First copy the folder FIRST and the file robotControllerLog.txt from the hub to a laptop: the last check shows where the log is. Connect a monitor and a mouse to the hub, open the Android settings and delete the Robot Controller app, but no other app. Then choose the factory reset under Storage. Afterwards put all software on it again with the REV Hardware Client.',
         why: 'This erases every program and configuration on the hub, so save them first. In the forum thread only this helped. Installing the app again did not.',
         at: ['usbc', 'hdmi'],
         source: 'forumBlue',
@@ -521,6 +522,7 @@ export const PROBLEMS: Problem[] = [
         at: ['battery'],
         source: 'forumBlinking',
         quote: 'If everything still is not working after unplugging everything else, after you try different power inputs, and after making sure there aren’t broken connectors, I’d move onto software problems.',
+        looks: true,
       },
       {
         ...UPDATE,
@@ -692,6 +694,7 @@ export const PROBLEMS: Problem[] = [
         why: 'When a spark hits a cable, a strong current shoots through it to the hub. The choke blocks a large part of it.',
         source: 'static',
         quote: 'Install snap-on ferrite chokes onto your signal cables',
+        off: true,
       },
       {
         do: 'Check with a multimeter that the grounding strap really touches the frame. Unplug the battery. Set the multimeter to continuity (the beep) and hold one tip on the metal ring of the strap. Hold the other tip on different parts of the frame, each time on a spot where you have scratched the surface down to bare metal. No beep means that this part is not grounded.',
@@ -716,13 +719,15 @@ export const PROBLEMS: Problem[] = [
         source: 'wireless',
         quote: 'running an improperly written OpMode that blocks the main program thread and prevents other background tasks from running, the Robot Controller can become unresponsive and the team will experience control issues',
         ours: true,
+        laptop: true,
       },
-      { do: 'Try the last working version of the program. If the robot is quick again, look at what has changed in the code since then.', source: 'mentor', quote: 'A copy of the last working version should always be available, in case of a broken program.', ours: true },
+      { do: 'Try the last working version of the program. If the robot is quick again, look at what has changed in the code since then.', source: 'mentor', quote: 'A copy of the last working version should always be available, in case of a broken program.', ours: true, laptop: true },
       {
         do: 'Look for two if statements that set the same motor, for example one for each button. Join them into one: if, then else if, then else.',
         why: 'With two of them the motor gets two different orders in every turn of the loop. So it jerks or does not do what the stick says.',
         source: 'forumJerky',
         quote: 'more than one “if” statement that can possibly control the same piece of hardware',
+        laptop: true,
       },
       {
         do: 'Show the time of one turn of the driving loop in the telemetry (the text on the Driver Station). Then switch off the lines that read I2C sensors (color, distance), one sensor at a time. If the time falls a lot after one of them, that sensor slows down the whole robot. Check its cable, and read it only once per loop or only when you need it.',
@@ -1103,9 +1108,10 @@ export const PROBLEMS: Problem[] = [
         part: 'motor',
         source: 'sample',
         quote: 'Reverse the direction (flip FORWARD <-> REVERSE ) of any wheel that runs backward',
+        laptop: true,
       },
       {
-        do: 'Start the motors one by one with the program Test Hardware. The wheel that turns must be the one that its name says. If another one turns, exchange the two plugs or the two names in the configuration.',
+        do: 'Start the motors one by one with the program Test Hardware. The wheel that turns must be the one that its name says. If another one turns, turn the robot off and exchange the two plugs, or exchange the two names in the configuration.',
         ...TEST_HARDWARE,
         source: 'testHardware',
         quote: 'Remember to also look at the physical robot and make sure your motors and servos are moving as expected.',
@@ -1166,8 +1172,9 @@ export const PROBLEMS: Problem[] = [
         at: ['encoder 0', 'encoder 3'],
         source: 'hubTips',
         quote: 'higher counts-per-revolution encoders (like the REV Through-Bore Encoder) should be placed on Ports 0 or 3 to ensure counts aren’t missed',
+        off: true,
       },
-      { do: 'With RUN_TO_POSITION, set the power to a positive number. The target decides the direction.', part: 'hub', source: 'motorModes', quote: 'in RUN_TO_POSITION mode, the value is intended to be unsigned' },
+      { do: 'With RUN_TO_POSITION, set the power to a positive number. The target decides the direction.', part: 'hub', source: 'motorModes', quote: 'in RUN_TO_POSITION mode, the value is intended to be unsigned', laptop: true },
       {
         do: 'Search the code for setPower() on motors in the mode RUN_USING_ENCODER. Use setVelocity() there: it takes a speed in encoder counts per second. Show getVelocity() next to the speed you asked for in the telemetry. If the motor always stays below it, choose a lower speed that it reaches also with a half empty battery.',
         why: 'In this mode setPower(1) does not mean full power. The software asks for a speed, usually about 85 percent of the top speed of the motor type in the configuration. So a shooter or a drive looks weak although the motor is good.',
@@ -1202,6 +1209,7 @@ export const PROBLEMS: Problem[] = [
         part: 'hub',
         source: 'common',
         quote: 'the setPosition() method for Servo can only be passed a value from 0 to 1',
+        laptop: true,
       },
       {
         do: 'When a servo dies in a match, look at once whether the servo on the port next to it is dead too. Ports 0-1, 2-3 and 4-5 are pairs. If both are dead and work again after a few minutes of rest, the pair has probably switched itself off because of too much current. Find out which of the two pushes against something all the time, and change its position in the program so that it stops earlier.',
@@ -1618,6 +1626,7 @@ export const PROBLEMS: Problem[] = [
         part: 'hub',
         source: 'webcam',
         quote: 'If you change the webcam name, make sure your Op Modes refer to this new name.',
+        laptop: true,
       },
       ACTIVE_CONFIG,
       {
@@ -1652,7 +1661,7 @@ export const PROBLEMS: Problem[] = [
       { do: 'Choose the IMU in the program Test Hardware and turn the robot on the floor. The numbers after Yaw Pitch Roll must change.', ...TEST_HARDWARE, test: 'sensor', part: 'hub', ways: [['The numbers change there, so look at the program', 'fix/imu/5']], looks: true },
       I2C0,
       {
-        do: 'Push the battery plug in all the way and swap in a charged battery. This needs no laptop, so do it at once. If the IMU still fails, update the operating system of the Control Hub after the matches with the REV Hardware Client. It must be version 1.1.4 or newer.',
+        do: 'Push the battery plug in all the way and swap in a charged battery. Do this at once: the warnings about the laptop and about erasing are only for the update. If the IMU still fails, update the operating system of the Control Hub after the matches with the REV Hardware Client. It must be version 1.1.4 or newer.',
         why: 'A hit with static electricity, a loose battery plug or low voltage can reset the IMU. The update makes this rarer. If it keeps failing, write to REV.',
         source: 'revImu',
         quote: 'Unexpected IMU Resets have also occurred due to poor battery connection or low voltage',
@@ -1817,6 +1826,7 @@ export const PROBLEMS: Problem[] = [
         part: 'hub',
         source: 'opModes',
         quote: 'comment out this line to enable the OpMode and allow it to be run on the Robot Controller',
+        laptop: true,
       },
       {
         do: 'In OnBot Java press the button with the wrench and wait for the words Build succeeded. In Android Studio connect the laptop to the hub and press Run. If an error comes instead, read which file and which line it names, repair this line and build again.',
@@ -1831,6 +1841,7 @@ export const PROBLEMS: Problem[] = [
         part: 'hub',
         source: 'common',
         quote: 'If they created the OpMode but did not register it, it will not be visible on the Driver Station.',
+        laptop: true,
       },
       {
         do: 'If all programs from Android Studio are gone at once, ask who updated the Control Hub. Open the project on the laptop with the newest code and press Run in Android Studio to install it again. From now on update the Robot Controller app only through Android Studio.',
@@ -1904,6 +1915,7 @@ export const PROBLEMS: Problem[] = [
         part: 'hub',
         source: 'common',
         quote: 'Remember: the setPower() method for DcMotor can only be passed a value from -1 to 1, and the setPosition() method for Servo can only be passed a value from 0 to 1.',
+        laptop: true,
       },
       {
         do: 'Find in the log file which line of your program has the error. Join the Wi-Fi of the robot with a laptop and open http://192.168.43.1:8080 in the browser. Then press Manage and Download Logs.',
@@ -1920,6 +1932,7 @@ export const PROBLEMS: Problem[] = [
         part: 'hub',
         source: 'common',
         quote: 'make sure the object was instantiated with objectname = new ElapsedTimer(); somewhere in the code before that line',
+        laptop: true,
       },
       {
         do: 'Read how the red text begins. If it is "System exception: NullPointerException" right after INIT, look for hardwareMap outside of a method, in the lines where variables are declared. Move the hardwareMap.get() into init() or runOpMode(). Look at your own classes for the arm or the claw too. Then choose Restart Robot in the menu.',
@@ -1944,6 +1957,7 @@ export const PROBLEMS: Problem[] = [
         part: 'hub',
         source: 'common',
         quote: 'If the programmer forgot to include a waitForStart() statement, the robot might behave unpredictably — for example, it might start moving instantly as soon as the OpMode is selected.',
+        laptop: true,
       },
       {
         do: 'Search the code that runs before START for RUN_TO_POSITION together with setPower(). Look into your classes for the arm and the lift too. Put the mechanism into its start position by hand while the robot is off. In the code first set the counter to zero with STOP_AND_RESET_ENCODER, and give power only after START.',
@@ -1975,6 +1989,7 @@ export const PROBLEMS: Problem[] = [
         part: 'hub',
         source: 'common',
         quote: 'The correct way to prevent a runaway or unresponsive OpMode is to use an interruptible method as the loop condition, such as opModeIsActive()',
+        laptop: true,
       },
       {
         do: 'If the app started itself again after STOP, open the log file of the robot and search for "stuck in stop". Below it look for "Begin thread dump" and then for the name of your own file with a number after it. The number is the line where your program was at that moment. Look for a loop there, or in the method that called it, that does not end after STOP.',

@@ -203,7 +203,7 @@ export function ask(words: string, path: string[]) {
         : without.flatMap((id) => problem(id)?.related ?? []).map((id) => ({ id, score: 1 }))
   // What the words and our AI say before the first question, and a little of everything, because both can be wrong.
   const sum = guesses.reduce((s, g) => s + g.score, 0)
-  let belief = share(IDS.map((id) => (without.includes(id) ? 0.02 : 1) * (0.35 / IDS.length + (sum ? (0.65 * (guesses.find((g) => g.id === id)?.score ?? 0)) / sum : 0))))
+  let belief = share(IDS.map((id) => (without.includes(id) ? 1e-9 : 1) * (0.35 / IDS.length + (sum ? (0.65 * (guesses.find((g) => g.id === id)?.score ?? 0)) / sum : 0))))
   const given: { q: Question; a: number }[] = []
   const asked = new Set<string>()
   for (const step of path) {

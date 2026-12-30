@@ -125,7 +125,8 @@ export function readLog(text: string): { runs: Run[]; between: Event[] } {
       if (!k.has.some((h) => line.includes(h))) continue
       const names = k.find.exec(words) ?? k.find.exec(line)
       if (!names) continue
-      const name = (names.slice(1).find((n) => n !== undefined) ?? '').replace(/^ONE$/, '1').replace(/^TWO$/, '2')
+      let name = names.slice(1).find((n) => n !== undefined) ?? ''
+      if (kind === 'pad') name = name === 'ONE' ? '1' : '2'
       // Every hub reports a reset when the robot is switched on. Only in a running program it means trouble.
       if (kind === 'reset' && !name && !(run && now - run.init > 3000)) continue
       // Before START somebody chooses the gamepads, and the line stands there too.

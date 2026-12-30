@@ -142,6 +142,10 @@ test('the questions find every fault with the answers that fit it, and with no a
     assert.equal(possible[0].id, id, path.join(' '))
   }
   assert.equal(talk('', () => UNKNOWN).path.length, MOST)
+  // A fault whose checks have not helped does not come back, however sure the words are.
+  const ids = PROBLEMS.map((p) => p.id).filter((id) => id !== 'other')
+  for (const words of ['servo shakes', 'the robot stopped', 'не едет', '']) for (const id of ids) assert.ok(!ask(words, [`not.${id}`]).possible.some((x) => x.id === id), `${words}: ${id}`)
+  assert.ok(ask('servo', ids.map((id) => `not.${id}`)).possible.length > 0, 'even when nothing is left the page has something to show')
 })
 
 test('motors that stop now and then: the site asks about the moment and names a cause (the test of a team)', () => {
@@ -232,6 +236,7 @@ test('the log reader knows the messages of the FTC software, old and new', () =>
     ['stuck', 'loop', "E RobotCore: OpMode 'Drive' stuck in loop(). Restarting robot controller app."],
     ['link', 'TeleOp Drive', 'I EventLoopManager: Lost connection while running OpMode: TeleOp Drive'],
     ['pad', '1', 'V EventLoopManager: synthetic gamepad received: id=-2 user=ONE atRest=true'],
+    ['device', 'ONE', 'D RobotCore: system telemetry: key=$System$Error$ msg="User code threw an uncaught exception: IllegalArgumentException - Unable to find a hardware device with the name "ONE""'],
     ['battery', 'Expansion Hub 2', warning('Expansion Hub 2 temporarily reported that the battery was too low to run motors and servos while an OpMode was running. Check your wiring, battery, and power switch.')],
     ['hub', 'Expansion Hub 2', warning('Expansion Hub 2 temporarily stopped responding to commands while an OpMode was running.')],
     // Older ones, from logs of teams.
