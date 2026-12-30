@@ -31,11 +31,11 @@ const BATTERY = 'batter(?:y|ies)|charger|(?:батаре|аккум|акум)\\S
 const CABLE = '(?:wire|cable|plug|connector)s?|xt30|(?:провод|кабел|разъем)\\S*|сым\\S*|кабель\\S*'
 /** Smoke, fire, a damaged battery. */
 const FIRE = [
-  word('smok\\S*|smoek|somke|fumes|flames?|sparking|sparks?(?! mini| max| flex)|melt(?:s|ed|ing)?|smell?(?:s|ing|ed)?(?! fine| good| ok)|stinks?|reeks|glowing red|fizz\\S*|(?:too )?hot to touch|swell\\S*|swollen|bulging|bloated|puff(?:y|ed)|hiss\\S*|explo\\S*|(?<!program is on |code is on )fire(?! up| the)'),
+  word('smok\\S*|smoek|somke|fumes|flames?|sparking|sparks?(?! mini| max| flex)|melt(?:s|ed|ing)?|smell?(?:s|ing|ed)?(?! fine| good| ok)|stinks?|reeks|glowing red|fizz\\S*|(?:too )?hot to touch|swell\\S*|swoll?en|bulging|bloated|puff(?:y|ed)|hiss\\S*|explo\\S*|(?<!program is on |code is on |press(?:|ed|ing) |push(?:|ed|ing) |кнопк\\S* |нажим\\S* |нажал\\S* |батырма\\S* )fire(?! up| the| buttons?| balls?| rate| mode)'),
   near(BATTERY, 'leak\\S*(?! voltage| current| charge)|hot|warm|burn\\S*|crack\\S*|dent\\S*|punctur\\S*|squish\\S*|damaged|popped|inflat\\S*|expand\\S*|fat|overheat\\S*|acid|liquid|coming out|crush\\S*|squash\\S*|pierc\\S*|запах\\S*|вон[ья]\\S*|вытек\\S*|течет|течь|тек(?:ла|ут|ли)|потек\\S*|протек\\S*|горяч\\S*|раскал\\S*|надул\\S*|опухл\\S*|набухл\\S*|греет\\S*|нагре\\S*|перегре\\S*|тресн\\S*|вмят\\S*|помят\\S*|помял\\S*|пробит\\S*|проткн\\S*|поврежд\\S*|бахн\\S*|лопн\\S*|агып|ыстык|кыз(?:ып|ады|ды)|жарыл\\S*|тес(?:ил|ип)\\S*|томпаи\\S*|маиыс\\S*|шыжылда\\S*|суиыктык|домбы\\S*|кампи\\S*|урлен\\S*', 6),
   word(`(?:screws?|drill\\S*|nails?|bolts?|knife) (?:\\S+ ){0,2}(?:through|into) (?:the |our |a )?(?:${BATTERY})`),
   near(CABLE, 'hot|warm|burn\\S*|горяч\\S*|греет\\S*|нагре\\S*|сгорел\\S*|ыстык|кыз(?:ып|ады|ды|арып)|куи(?:ип|ди)', 2),
-  / (?:за|про)?дым(?:а|у|ом|ок|ка|ил\S*|и[тц]\S*|ят\S*)? |пожар|обугл| жжен| плам[яе]|(?<! на) огонь | огн[яе] |искр(?:ы|а|у|ит|ят|ил)|плав(?:ит|ил|ят|лен)|запах г[ао]р|пахн|воня| вон[ьи] | гар(?:ь|и|ью) | палены| раскал(?:ил|ен)|вздул|вздут|раздул|раздут|вспух|распух|взорв|взрыв|шипит|копт(?:ит|ят) /,
+  / (?:за|про)?дым(?:а|у|ом|ок|ка|ил\S*|и[тц]\S*|ят\S*)? |пожар|обугл| жжен| плам[яе]|(?<! на) огонь | огн[яе] |искр(?:ы|а|у|ит|ят|ил)|плав(?:ит|ил|ят|лен)|запах г[ао]р| горел\S* запах|пахн|воня| вон[ьи] | гар(?:ь|и|ью) | палены| раскал(?:ил|ен)|вздул|вздут|раздул|раздут|вспух|распух|взорв|взрыв|шипит|копт(?:ит|ят) /,
   /тутин|тутинд| орт | ортен| жалын| от (?:шык|алды|кет|жан|кор|бар )| иис|ушкын| балкы(?!ма)| ери(?:п|д)[ аи]|жарылыс| куиик | сас(?:ып|ыды) | лап ет/,
   near('ыстык|кызып|ысып', 'кол тигиз\\S*|кол куи\\S*'),
   / (?:батаре|аккум)\S* ис(?:ип|ин)\S* | исип кетти /,
@@ -76,12 +76,13 @@ const HURT = [
   / рук[аи] (?:\S+ )?(?:застр|зажа|затян|защ[ие]м|прищ[ие]м|порез|болит|опух|посин)\S* (?!в (?:верхн|нижн|поднят|крайн|положени))/,
   word(`(?:разби\\S*|слома\\S*) (?:\\S+ )?нос|по носу|${PEOPLE} (?:\\S+ )?(?:ударил(?:о|и|ся|ась|ось)|пострадал\\S*|упал\\S*)`),
   / рук[аи] сломан\S* (?!.*робот)/,
+  / рук[аи] (?:\S+ )?попал\S* (?:в|под|между) (?:колес|шестер|цеп|интеик|ролик|рем[не]|маховик|шутер|механизм|лифт|клешн|захват)/,
   word('жаракат\\S*|жаралан\\S*|аптечк\\S*|есинен танып|тыныс\\S* алма\\S*|(?:адам|бала|досым|окушы|кыз)\\S* (?:\\S+ )?кула(?:п|ды)|жедел жардем|даригер\\S*|бас(?:ым|ы) аиналып|басын (?:\\S+ )?(?:согып|жарып)|басына (?:\\S+ )?(?:тиди|тиип|тусти|тусип|кулады|кулап)|(?:кол|аяг|саусаг|саусактар)(?:ын|ымды) сезбе\\S*|(?:адам|бала|досым|окушы|кыз|биреу|судья|тренер)\\S* (?:\\S+ ){0,2}астында кал\\S*|кан|кол(?: \\S+)? (?:кысылды|кысылып|кесилди)'),
 ]
 
 /** Somebody got a shock. */
 const SHOCK = [
-  word('electric shock|electrocut\\S*|shocked by|got zapped|(?:felt|got) a jolt|(?:i|he|she|we|someone|somebody|teammate|friend|kid|student)(?: \\S+){0,2} (?:shocked|zapped|shock)|(?:gave|gives) (?:me|him|her|us|someone) (?:\\S+ ){0,2}shocks?'),
+  word('electric shock|electrocut\\S*|shocked (?:by|from)|(?:got|felt) (?:an? )?(?:\\S+ )?shock from|got zapped|(?:felt|got) a jolt|(?:i|he|she|we|someone|somebody|teammate|friend|kid|student)(?: \\S+){0,2} (?:shocked|zapped|shock)|(?:gave|gives) (?:me|him|her|us|someone) (?:\\S+ ){0,2}shocks?'),
   near('ток(?:ом)?|элект?ричеств\\S*', 'шибану\\S*|удар\\S*|бьет\\S*|бил|долбан\\S*|шарахн\\S*|шандарахн\\S*|стукн\\S*|трях\\S*|дернул\\S*', 2),
   near('ток|токка|тогы', 'ур(?:ды|ып)|сок(?:ты|кы)|согып|тустим|тусти', 1),
 ]

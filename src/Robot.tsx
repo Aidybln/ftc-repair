@@ -125,9 +125,18 @@ export function Robot({ show, act, from, again, turn, lamp, counts, links, besid
             const corner = small && el.dataset.on === ''
             const at = corner ? { x: left + w / 2 + 12, y: 24, w } : { x: Math.max(left + w / 2, Math.min(width - w / 2, x + dx)), y: y + dy, w }
             if (name !== 'lamp' && !dot && !corner) {
-              // Names must not cover each other, however the robot turns: take the nearest free row.
+              // Names must not cover each other, however the robot turns: take the nearest free row, on a small picture also at its sides.
               const free = (row: number) => row > 18 && row < height - 18 && !taken.some((t) => Math.abs(t.x - at.x) < (t.w + w) / 2 + 4 && Math.abs(t.y - row) < 38)
-              at.y = [0, -1, 1, -2, 2, -3, 3, -4, -5].flatMap((n) => [at.y + n * 38, at.y + n * 38 - 16]).find(free) ?? Math.min(at.y, height - 18)
+              const rows = [0, -1, 1, -2, 2, -3, 3, -4, -5].flatMap((n) => [at.y + n * 38, at.y + n * 38 - 16])
+              const home = at.x
+              let row: number | undefined
+              for (const side of [home, left + w / 2 + 4, width - w / 2 - 4]) {
+                at.x = side
+                row = rows.find(free)
+                if (row !== undefined) break
+              }
+              if (row === undefined) at.x = home
+              at.y = row ?? Math.min(at.y, height - 18)
             }
             if (!dot) taken.push(at)
             el.style.transform = `translate(${at.x}px, ${at.y}px) translate(-50%, -50%)`
@@ -189,8 +198,8 @@ export function Robot({ show, act, from, again, turn, lamp, counts, links, besid
           <path ref={ends} strokeWidth="6" strokeLinecap="round" />
         </svg>
       )}
-      <nav aria-label={t('Parts of the robot')} style={{ '--beside': `${beside}rem` } as CSSProperties}
-        className={robot ? '' : `late relative flex-wrap gap-2 p-4 lg:flex lg:pl-(--beside) [&_.tag]:static [&_.tag]:transform-none! ${links ? 'hidden' : 'flex'}`}>
+      <nav aria-label={t('Parts of the robot')} style={{ '--beside': `${beside || 1}rem`, '--panel': `${panel ? panel + 4 : 1}rem` } as CSSProperties}
+        className={robot ? '' : `late relative flex-wrap gap-2 p-4 lg:flex lg:pl-(--beside) lg:pr-(--panel) [&_.tag]:static [&_.tag]:transform-none! ${links ? 'hidden' : 'flex'}`}>
         {PART_IDS.map((id, i) => {
           const name = t(PARTS[id].name)
           // Hidden until the first picture has given it its place: otherwise it would flash in the corner.

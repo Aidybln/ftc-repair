@@ -92,6 +92,9 @@ test('words about danger are caught before the AI, and ordinary faults are not d
   const lights = ['огонёк горит синим', 'на хабе ничего не горит', 'light burns blue', 'сервомотор сгорел', 'fuse blew', 'the claw caught the game piece', 'they hit us and our robot turned off', 'көк шам жанып тұр', 'роботтың қолы кептеліп қалды', 'кодым тізімде жоқ, таппадым', 'static shock when the robot drives on the carpet']
   // In doubt the red page comes first: from there one tap leads to the usual checks.
   const inDoubt = ['рука застряла', 'I get a shock when I touch the robot']
+  for (const text of ['got shocked from the charger', 'got a shock from the charger', 'рука попала в колесо']) assert.equal(danger(text), 'hurt', text)
+  for (const text of ['battery is swolen', 'горелый запах', 'the robot is on fire', 'fire!']) assert.equal(danger(text), 'fire', text)
+  for (const text of ['the fire button doesnt work', 'we press fire and nothing happens', 'кнопка fire не работает', 'нажимаю fire и ничего', 'we fire balls and they miss']) assert.equal(danger(text), undefined, text)
   for (const text of [...harmless, ...lights, ...NOT_ROBOTS, ...Object.values(PHRASES).flatMap((by) => langs.flatMap((l) => by[l]))]) if (!inDoubt.includes(text)) assert.equal(danger(text), undefined, text)
 })
 
@@ -119,7 +122,7 @@ test('words that name a fault lead to it, and ordinary sentences do not', () => 
     late: ['loop times are super slow'],
   }
   for (const [id, texts] of Object.entries(named)) for (const text of texts) assert.equal(byTerms(text)[0], id, text)
-  for (const text of ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection', 'camera does not see the balls', 'датчик не видит мяч', 'voltage drops when the shooter spins', 'клешня дёргается', 'робот теряет связь', 'лифт не поднимается', 'рука застряла', 'автономка не запускается', 'the arm is stuck', 'робот не едет прямо', 'robot moves as soon as we press INIT']) assert.deepEqual(byTerms(text), [], text)
+  for (const text of ['the claw shakes', 'a wheel turns backwards', 'the robot loses connection', 'camera does not see the balls', 'датчик не видит мяч', 'voltage drops when the shooter spins', 'клешня дёргается', 'робот теряет связь', 'лифт не поднимается', 'рука застряла', 'автономка не запускается', 'the arm is stuck', 'робот не едет прямо', 'robot moves as soon as we press INIT', 'the lift wont come down', 'лифт не опускается', 'error in the auto every time', 'auto does not start every time', 'the motor of the belt does not spin']) assert.deepEqual(byTerms(text), [], text)
 })
 
 test('the questions find every fault with the answers that fit it, and with no answers they still end', () => {
@@ -178,6 +181,11 @@ test('an imported log cannot bring broken or foreign data', () => {
 
 test('logs of two devices join without doubles, newest first', () => {
   assert.deepEqual(mergeLogs([repair('1', '2026-12-27')], [repair('1', '2026-12-27'), repair('2', '2026-12-28')]).map((r) => r.id), ['2', '1'])
+})
+
+test('strange entries of an opened history do no harm', () => {
+  assert.deepEqual(mergeLogs([repair('1', '2026-12-27', { note: 'ours' })], [repair('1', '2026-12-27'), repair('2', '2026-12-28'), repair('2', '2026-12-28')]).map((r) => [r.id, r.note]), [['2', 'claw'], ['1', 'ours']])
+  assert.deepEqual(health([1, 2, 3].map((d) => repair(String(d), `2030-01-0${d}`)), '2026-12-28').again, [], 'the clock of a device was wrong')
 })
 
 test('the log is searched by every word, in any order', () => {
@@ -245,6 +253,11 @@ test('the log reader knows the messages of the FTC software, old and new', () =>
     ['device', 'tilt', 'D RobotCore: system telemetry: key=$System$Error$ msg="User code threw an uncaught exception: IllegalArgumentException - Unable to find a hardware device with the name "tilt""'],
   ]
   for (const [kind, name, ...text] of lines) assert.deepEqual(readLog([...START, ...text.map((l) => at('15:00:20', l))].join('\n')).runs[0].events.map((e) => [e.kind, e.name]), kind ? [[kind, name]] : [], text[0])
+})
+
+test('a clock that is set back while a program runs puts no event before INIT', () => {
+  const { runs } = readLog([...START, at('14:00:10', 'W RobotCore: Expansion Hub 2 is currently unresponsive.'), at('14:00:20', 'I RobotCore: Attempting to switch to OpMode $Stop$Robot$')].join('\n'))
+  assert.ok(runs[0].end >= runs[0].init && runs[0].events[0].at >= runs[0].init)
 })
 
 test('a lost link does not blame a line of the program', () => {

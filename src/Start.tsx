@@ -133,7 +133,7 @@ export function Start({ view, id, answers, log, lesson }: { view: string; id: st
               {t('Black box: the log of the robot')}
             </ButtonLink>
           )}
-          <Lights now={chosen?.id} />
+          <Lights now={chosen?.id} top="h2" />
         </section>
         <section className={`order-5 px-4.5 pt-7 pb-10 lg:p-0 ${beside}`}>
           <Rows
@@ -283,9 +283,9 @@ function PartInfo({ id, log, rest }: { id: keyof typeof PARTS; log: Repair[]; re
 }
 
 /** The question about the status light, with a link for every color. */
-export const Lights = ({ now }: { now?: string }) => (
+export const Lights = ({ now, top: Top = 'h3' }: { now?: string; top?: 'h2' | 'h3' }) => (
   <div className="@container">
-    <h3 className="text-xl">{t('Which light is on the Control Hub?')}</h3>
+    <Top className="text-xl">{t('Which light is on the Control Hub?')}</Top>
     <p className="mt-1 text-base text-soft">{t('It is on the right side of the hub, above the small button.')}</p>
     <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(10.4rem,1fr))] gap-x-3 @min-[26rem]:grid-cols-[repeat(auto-fill,minmax(12.4rem,1fr))]">
       {LIGHTS.map((l) => (

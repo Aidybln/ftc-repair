@@ -4,7 +4,7 @@ import { MOVES } from './moves.ts'
 import { Robot } from './Robot.tsx'
 import { link } from './route.ts'
 import { t } from './t.ts'
-import { Button, STAGE } from './ui.tsx'
+import { Button, STAGE, toHeading } from './ui.tsx'
 
 /** Made up by us with the messages of the FTC software 12.0, for those who have no log at hand. */
 const EXAMPLE = `11-08 15:00:01.000  2471  2855 V Robocol : received command: CMD_INIT_OP_MODE(7) TeleOp Drive
@@ -23,7 +23,7 @@ export function Box() {
   const [log, setLog] = useState(opened.log)
   const [wrong, setWrong] = useState(false)
   const bad = log?.runs.filter((r) => r.events.length) ?? []
-  const [chosen, choose] = useState(0)
+  const [chosen, choose] = useState(opened.log?.chosen ?? 0)
   const run = bad[chosen]
   const length = run ? Math.max(1000, run.end - run.init) : 1
   const [now, setNow] = useState(0)
@@ -89,7 +89,7 @@ export function Box() {
                 <select
                   value={chosen}
                   onChange={(e) => {
-                    choose(+e.target.value)
+                    choose((opened.log!.chosen = +e.target.value))
                     setNow(0)
                     setStep(-1)
                     play(true)
@@ -119,9 +119,11 @@ export function Box() {
                   <i key={i} aria-hidden className="pointer-events-none absolute top-0 h-3.5 w-1 -translate-x-1/2 rounded bg-warn" style={{ left: `${(since(e) / length) * 100}%` }} />
                 ))}
                 <input type="range" aria-label={t('Time since INIT')} aria-valuetext={clock(now)} min={0} max={length} step={100} value={now} onChange={(e) => {
+                    // The slider moves in steps of 100 ms and stops just before the end, where a dying robot leaves its last message.
+                    const to = +e.target.value > length - 100 ? length : +e.target.value
                     play(false)
-                    setNow(+e.target.value)
-                    setStep(run.events.findLastIndex((x) => since(x) <= +e.target.value))
+                    setNow(to)
+                    setStep(run.events.findLastIndex((x) => since(x) <= to))
                   }} className="h-11 w-full cursor-pointer accent-go" />
               </div>
               <output className="w-12 text-right text-xl font-bold tabular-nums">{clock(now)}</output>
@@ -169,7 +171,10 @@ export function Box() {
             />
           </label>
           {!log && (
-            <Button look="text" onClick={() => show('example', EXAMPLE, true)}>
+            <Button look="text" onClick={() => {
+                show('example', EXAMPLE, true)
+                toHeading()
+              }}>
               {t('Show an example')}
             </Button>
           )}

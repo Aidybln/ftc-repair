@@ -73,7 +73,7 @@ npm run dev
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | 34 tests |
+| `npm test` | 36 tests |
 | `npm run build` | Type check and build into `dist` |
 | `npm run check-sources` | Opens every page that we cite and looks for every quote on it |
 | `npm run ai` | Teaches the AI again and tests it on the open questions. Needed after every change of problems or phrases, takes one or two minutes |

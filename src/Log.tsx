@@ -1,19 +1,18 @@
 import { type ChangeEvent, useState } from 'react'
 import { type Change, findRepairs, health, helped, mergeLogs, parseLog, type Repair, showDate, today, tr } from './log.ts'
 import { onRobot, PARTS } from './parts.ts'
+import { problem } from './problems.ts'
 import { Robot } from './Robot.tsx'
 import type { PartId } from './robot.ts'
 import { link } from './route.ts'
 import { t } from './t.ts'
-import { Button, STAGE } from './ui.tsx'
-
-/** The button under the keyboard is gone after an answer, so the reader goes on from the heading. */
-const toHeading = () => document.querySelector<HTMLElement>('[data-focus]')?.focus({ preventScroll: true })
+import { Button, STAGE, toHeading } from './ui.tsx'
 
 /** The medical card of the robot: what broke, how often, and what helped. */
 export function Log({ log, save }: { log: Repair[]; save: (change: Change) => boolean }) {
   const [query, setQuery] = useState('')
-  const [message, setMessage] = useState('')
+  // The sentence and not its translation: the language can change while it stands there.
+  const [message, setMessage] = useState<() => string>()
   const [asked, setAsked] = useState('')
   const shown = query.trim() ? findRepairs(log, query.trim()) : log
   const { counts, again, fixed, open, minutes, days } = health(log)
@@ -32,9 +31,10 @@ export function Log({ log, save }: { log: Repair[]; save: (change: Change) => bo
     try {
       const theirs = parseLog(await file.text())
       const n = mergeLogs(log, theirs).length - log.length
-      setMessage(save((all) => mergeLogs(all, theirs)) ? t('Entries added: {n}.', { n }) : t('This browser does not let the site store anything. Turn off private mode and try again.'))
+      const saved = save((all) => mergeLogs(all, theirs))
+      setMessage(() => () => (saved ? t('Entries added: {n}.', { n }) : t('This browser does not let the site store anything. Turn off private mode and try again.')))
     } catch {
-      setMessage(t('This file is not a robot history. Choose a file that this site saved.'))
+      setMessage(() => () => t('This file is not a robot history. Choose a file that this site saved.'))
     }
     input.value = ''
   }
@@ -88,7 +88,7 @@ export function Log({ log, save }: { log: Repair[]; save: (change: Change) => bo
           </label>
         </div>
         <p role="status" className="mt-2 min-h-7 font-semibold">
-          {message}
+          {message?.()}
         </p>
         <p className="mb-6 text-base text-soft">{t('The history is stored only on this device. Save it to a file to share it with your team.')}</p>
         {shown.length > 0 ? (
@@ -99,7 +99,7 @@ export function Log({ log, save }: { log: Repair[]; save: (change: Change) => bo
                   <time dateTime={r.date}>{showDate(r.date)}</time>
                   {r.minutes && <span className="ml-5">{t('{n} min', { n: r.minutes })}</span>}
                 </p>
-                <a href={link('fix', r.problem)} className="flex min-h-11 items-center text-xl leading-snug font-semibold hover:text-go">
+                <a href={link('fix', problem(r.problem) ? r.problem : 'other')} className="flex min-h-11 items-center text-xl leading-snug font-semibold hover:text-go">
                   {tr(r.title)}
                 </a>
                 <p>{r.fix ? helped(r) : t('Not fixed')}</p>

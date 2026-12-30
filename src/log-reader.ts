@@ -63,8 +63,8 @@ const SAME = 10_000 // The robot repeats a message again and again. Within ten s
 /** Here the line of the team's own program that follows says where to look. After a lost link it only says what the program was doing when it was stopped. */
 const IN_PROGRAM: Event['kind'][] = ['device', 'error', 'stuck', 'crash']
 
-/** The last log that was read. It stays while the reader goes to the checks and back. `example`: we made it up. */
-export const opened: { log?: ReturnType<typeof readLog> & { file: string; example: boolean } } = {}
+/** The last log that was read, and the program that the reader has chosen in it. They stay while the reader goes to the checks and back. `example`: we made it up. */
+export const opened: { log?: ReturnType<typeof readLog> & { file: string; example: boolean; chosen?: number } } = {}
 /** Does the log speak for this problem too? Our own example says nothing about the robot of the reader. */
 export const inLog = (problem: string) => !!opened.log && !opened.log.example && [...opened.log.runs.flatMap((r) => r.events), ...opened.log.between].some((e) => shows(e).open === problem)
 
@@ -103,7 +103,8 @@ export function readLog(text: string): { runs: Run[]; between: Event[] } {
       read.add(line)
       const time = () => Date.UTC(year, +m[1] - 1, +m[2], +m[3], +m[4], +m[5], +m[6])
       if (now - time() > HALF_YEAR) year++
-      now = time()
+      // A clock can be set back in the middle of a program. An event never lies before INIT.
+      now = run ? Math.max(now, time()) : time()
     }
     // What a team lets its own program print is no message of the FTC software. In a match its lines begin with {number of the match, seconds}.
     const words = m ? (/^(?:RobotCore|HubPowerCycle|DriverStation)\s*: (?:\{[^}]*\} )?(.*)$/.exec(line.slice(m[0].length).trimEnd())?.[1] ?? line) : line.trim()

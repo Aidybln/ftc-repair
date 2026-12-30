@@ -192,7 +192,7 @@ export function Guide({ p, step, fixed, log, save, practice }: Props) {
         </>
       ) : (
         <>
-          <NothingHelped p={p} results={work.results} add={add} />
+          <NothingHelped p={p} results={work.results} add={add} practice={!!lesson} />
           {picture}
         </>
       )}
@@ -314,10 +314,12 @@ const NoStorage = () => (
   </p>
 )
 
-function NothingHelped({ p, results, add }: { p: Problem; results: Record<number, Result>; add: (fix: string, note: string) => boolean }) {
+function NothingHelped({ p, results, add, practice }: { p: Problem; results: Record<number, Result>; add: (fix: string, note: string) => boolean; practice: boolean }) {
   const [copied, setCopied] = useState<'yes' | 'no'>()
   const [failed, setFailed] = useState(false)
-  const tried = Object.values(results).includes('no')
+  // In the practice the fault is always among the checks, and it does not belong into the history.
+  const tried = !practice && Object.values(results).includes('no')
+  const all = tried && p.checks.every((_, i) => results[i + 1] && results[i + 1] !== 'skipped')
   // The answers from before go on here, if they had led to this problem.
   const { words, path } = told.path.some(Boolean) && ask(told.words, told.path).possible.some((x) => x.id === p.id) ? told : { words: '', path: [] }
   const report = (say: (text: Text) => string) => [say(p.title), '', say('What we tried:'), ...p.checks.map((c, i) => `- ${say(c.do)} (${say(results[i + 1] ? RESULT[results[i + 1]] : 'not done')})`)].join('\n')
@@ -334,9 +336,9 @@ function NothingHelped({ p, results, add }: { p: Problem; results: Record<number
   return (
     <div>
       <h2 tabIndex={-1} data-focus className="mt-6 text-[1.875rem] leading-tight outline-none lg:text-[2.5rem]">
-        {t(tried ? 'None of the checks helped' : 'Some checks are still open')}
+        {t(all ? 'None of the checks helped' : 'Some checks are still open')}
       </h2>
-      <p className="mt-4">{t(tried ? 'Then it is probably another fault. Answer a few questions, or open the log file of the robot.' : 'Go back to the ones that you can do, or show the list to a mentor.')}</p>
+      <p className="mt-4">{t(all ? 'Then it is probably another fault. Answer a few questions, or open the log file of the robot.' : 'Go back to the ones that you can do, or show the list to a mentor.')}</p>
       {tried && (
         <div className="mt-5 mb-10 flex flex-wrap gap-2">
           <ButtonLink look="main" href={link('ask', words, [...path, `not.${p.id}`].join(','))}>{t(path.length ? 'Show the next cause that fits' : 'Answer a few questions')}</ButtonLink>
@@ -347,6 +349,7 @@ function NothingHelped({ p, results, add }: { p: Problem; results: Record<number
       <Checks p={p} results={results} />
       {tried && <p className="mt-4">{t('Show this list to the FTA or CSA, the volunteers who help with robots at an event. After the event, send it to REV support.')}</p>}
       {failed && <NoStorage />}
+      {!practice && (
       <div className="mt-5 flex flex-wrap gap-2">
         <Button look={tried ? 'other' : 'main'} onClick={copy}>
           {t(copied === 'yes' ? 'The list is copied' : 'Copy the list')}
@@ -356,6 +359,7 @@ function NothingHelped({ p, results, add }: { p: Problem; results: Record<number
           {t('Save as not fixed')}
         </Button>
       </div>
+      )}
       <p role="status" className="mt-3 font-semibold text-bad empty:hidden">
         {copied === 'no' && t('The browser does not allow copying. Select the list with your finger and copy it.')}
       </p>

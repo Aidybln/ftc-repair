@@ -15,6 +15,7 @@ import { readyRobot } from './robot.ts'
 import { leave, link, onRoute, useRoute } from './route.ts'
 import { Start } from './Start.tsx'
 import { firstLang, LANGS, type Lang, setLang, t, type Text } from './t.ts'
+import { toHeading } from './ui.tsx'
 
 const KEY = 'ftc-repair-lang'
 /** The pages in the header. On a phone there is no room for the black box, but it has a button on the start page too. */
@@ -72,7 +73,7 @@ export default function App() {
   const practice = usePractice()
   const { lesson } = practice
   const p = page === 'fix' ? problem(id) : undefined
-  const fixed = !!p && end === 'fixed'
+  const fixed = !!p?.checks[Math.max(1, Math.trunc(Number(step)) || 1) - 1] && end === 'fixed'
   // Smoke or an injury comes before every search result. "all" in the address: the reader said that it is not about danger.
   const alarm = page === 'danger' ? (id === 'hurt' ? 'hurt' : 'fire') : page === 'find' && step !== 'all' ? danger(id) : undefined
 
@@ -118,6 +119,7 @@ export default function App() {
             onClick={() => {
               practice.end()
               leave()
+              toHeading()
             }}
             className="min-h-11 cursor-pointer font-semibold underline underline-offset-4"
           >

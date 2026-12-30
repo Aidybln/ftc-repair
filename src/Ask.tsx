@@ -58,7 +58,7 @@ export function Questions({ talk, words, path }: { talk: Talk; words: string; pa
           {best.id === 'cuts-out' ? (
             <p className="mt-4">{t('Your answers do not point to one cause. These checks go through all of them, the quick ones first.')}</p>
           ) : (
-            <h3 className="mt-4 text-lg text-soft">{t(why.length ? 'This fits your answers best' : 'This fits your words best')}</h3>
+            <h3 className="mt-4 text-lg text-soft">{t(why.length || !words ? 'This fits your answers best' : 'This fits your words best')}</h3>
           )}
           <dl className="mt-2 space-y-2">
             {why.map((w) => (

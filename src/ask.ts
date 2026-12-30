@@ -211,7 +211,7 @@ export function ask(words: string, path: string[]) {
     const q = QUESTIONS.find((x) => x.id === id)
     if (!q || asked.has(id)) continue
     asked.add(id)
-    if (!q.answers[+a]) continue
+    if (!a || !q.answers[+a]) continue
     given.push({ q, a: +a })
     belief = share(belief.map((b, i) => b * chance(q, +a, IDS[i])))
   }

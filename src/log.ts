@@ -33,7 +33,7 @@ export function parseLog(text: string): Repair[] {
 
 /** Repairs of another device join ours. The same repair is not added twice. Newest first. */
 export const mergeLogs = (ours: Repair[], theirs: Repair[]) =>
-  [...ours, ...theirs.filter((r) => !ours.some((o) => o.id === r.id))].sort((a, b) => b.date.localeCompare(a.date))
+  [...new Map([...theirs, ...ours].map((r) => [r.id, r])).values()].sort((a, b) => b.date.localeCompare(a.date))
 
 export const findRepairs = (log: Repair[], query: string) => {
   const words = query.toLowerCase().split(/\s+/)
@@ -86,6 +86,7 @@ export const helped = (r: Pick<Repair, 'fix'>) => t(finds(r.fix) ? 'This check f
 export const lastTime = (r: Repair) => [t(finds(r.fix) ? 'Last time this check found it ({date}): {fix}' : 'Last time this helped ({date}): {fix}', { date: showDate(r.date), fix: tr(r.fix) }), r.note].filter(Boolean).join(' ')
 
 const DAYS = 14
+/** Below 0: a device with a wrong clock, or one day ahead of us in another time zone. */
 const age = (date: string, now: string) => (Date.parse(now) - Date.parse(date)) / 86_400_000
 
 /** What the history says: how often each part broke, what keeps breaking, and how long a repair takes. Plain counting, no AI. */
@@ -99,7 +100,7 @@ export function health(log: Repair[], now = today()) {
     }
     return counts
   }
-  const again = Object.entries(count(log.filter((r) => age(r.date, now) <= DAYS))).filter(([, n]) => n >= 3) as [Part, number][]
+  const again = Object.entries(count(log.filter((r) => age(r.date, now) <= DAYS && age(r.date, now) >= -1))).filter(([, n]) => n >= 3) as [Part, number][]
   const fixed = log.filter((r) => r.fix)
   const times = fixed.flatMap((r) => r.minutes ?? [])
   return {

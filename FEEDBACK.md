@@ -78,4 +78,13 @@ The reviewers here were new sessions of Claude, the same AI that wrote the check
 | The questions took a weak battery for something else as soon as the team saw no message | New weights and four new answers, for example "Another battery" |
 | One Kazakh answer had said the opposite of the English one | Corrected, with 22 more Kazakh and 9 Russian sentences |
 
+**30 December, morning: a full run.** Four testers and a script went through every page, the ways of a user, the code and the texts, also in the engines of Safari and Firefox. They found 34 bugs, none of them broke the site, and all are repaired.
+
+| What they found | What we changed |
+| --- | --- |
+| "Show the next cause that fits" could lead back to the fault whose checks had just failed | A fault that was ruled out stays away. A test holds it for all 37 |
+| "The fire button does not work" opened the page for a fire, and "got a shock from the charger" opened nothing | Both corrected. All other sentences about danger give the same answer as before |
+| Three steps with hands in the robot did not say that it must be off, 13 steps in the code did not name the laptop | They do now |
+| In three lessons of the practice the cause did not fit what the robot had shown | It fits, and a lesson ends with the cause in one sentence |
+
 </details>

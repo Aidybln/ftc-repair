@@ -10,6 +10,8 @@ const LOOK = {
   other: 'px-6 border-2 border-edge hover:border-ink',
   text: 'underline underline-offset-4 hover:decoration-2',
 }
+/** The button under the keyboard is gone after an answer, so the reader goes on from the heading. */
+export const toHeading = () => document.querySelector<HTMLElement>('[data-focus]')?.focus({ preventScroll: true })
 /** Place of the robot on a wide screen: under the header, behind the text. */
 export const STAGE = 'lg:fixed lg:inset-x-0 lg:top-(--top) lg:bottom-0'
 export const WIDE = '(min-width: 64rem)'
